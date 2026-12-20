@@ -89,6 +89,7 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       margin: 0;
+      overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -470,18 +471,17 @@
         const pngUrl = canvas.toDataURL('image/png');
         const appleIcon = document.getElementById('appleTouchIcon');
         if (appleIcon) appleIcon.href = pngUrl;
+        const favicon = document.getElementById('faviconLink');
+        if (favicon) favicon.href = pngUrl;
 
         const manifest = {
           name: 'Bíblia Sagrada',
           short_name: 'Bíblia',
-          start_url: './',
+          start_url: '.',
           display: 'standalone',
-          background_color: '#1d4ed8',
-          theme_color: '#2563eb',
-          icons: [
-            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any' },
-            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-          ]
+          background_color: '#f8fafc',
+          theme_color: '#f1f5f9',
+          icons: [{ src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
         };
         const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
         const manifestLink = document.getElementById('manifestLink');
@@ -546,7 +546,7 @@
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
       document.body.setAttribute('data-theme', theme);
-      const barColor = THEME_COLORS[theme] || '#e2e8f0';
+      const barColor = THEME_COLORS[theme] || '#f1f5f9';
       document.documentElement.style.backgroundColor = barColor;
       document.documentElement.style.colorScheme = theme === 'black' ? 'dark' : 'light';
 
@@ -573,8 +573,6 @@
     }
 
     function applyFontSize() {
-      const fontLabel = document.getElementById('fontSizeLabel');
-      if (fontLabel) fontLabel.textContent = state.fontSize;
       const content = document.getElementById('chapterContent');
       content.style.fontSize = state.fontSize + 'px';
       content.style.lineHeight = '1.85';
@@ -973,7 +971,6 @@
     async function loadVersion(version) {
       state.version = version;
       saveState();
-
       if (BIBLE_CACHE[version]) {
         renderBooksList(document.getElementById('bookFilterInput').value);
         renderChaptersGrid();
@@ -981,16 +978,17 @@
         return;
       }
 
-      document.getElementById('loadingState').classList.remove('hidden');
-      document.getElementById('loadingText').textContent = `Carregando versão ${version.toUpperCase()}...`;
-      document.getElementById('errorState').classList.add('hidden');
       document.getElementById('chapterContent').classList.add('hidden');
+      document.getElementById('searchResults').classList.add('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('loadingText').textContent = `Carregando Bíblia (${version.toUpperCase()})...`;
 
       const url = VERSION_URLS[version];
       try {
         let data = null;
 
-        // Tenta carregar do Cache persistente primeiro (muito mais rápido)
+        // Tenta carregar do Cache persistente primeiro (instantâneo)
         if ('caches' in window) {
           const cache = await caches.open('biblia-versoes-v1');
           const cached = await cache.match(url);
