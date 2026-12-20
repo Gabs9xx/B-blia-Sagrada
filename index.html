@@ -1,1526 +1,1122 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bíblia Sagrada — Leitura Pessoal</title>
-  <!-- Meta tags para modo aplicativo (PWA / Tela cheia no celular) -->
-  <meta name="theme-color" content="#2563eb" id="metaThemeColor" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bíblia Sagrada</title>
+  <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bíblia Sagrada" />
+  <meta name="apple-mobile-web-app-title" content="Bíblia" />
+
+  <!-- Ícone oficial (SVG otimizado com margem de segurança para Android/iOS) -->
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23bg)'/%3E%3Cg transform='translate(256 256) scale(0.72) translate(-256 -256)'%3E%3Crect x='116' y='64' width='280' height='368' rx='28' fill='%23ffffff'/%3E%3Cpath d='M116 384 h280 v20 a28 28 0 0 1 -28 28 H144 a28 28 0 0 1 -28 -28 z' fill='%23e2e8f0'/%3E%3Crect x='116' y='64' width='44' height='368' rx='18' fill='%23f1f5f9'/%3E%3Crect x='238' y='136' width='36' height='164' rx='10' fill='url(%23gold)'/%3E%3Crect x='190' y='184' width='132' height='36' rx='10' fill='url(%23gold)'/%3E%3Cpath d='M238 432 h36 v48 l-18 -14 l-18 14 z' fill='url(%23gold)'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Merriweather', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
   <style>
-    /* Variáveis de tema para transição suave entre Claro, Sépia e Escuro */
     :root {
       --bg-page: #f8fafc;
       --bg-card: #ffffff;
+      --bg-bar: #f1f5f9;
       --bg-sidebar: #ffffff;
-      --bg-header: rgba(255, 255, 255, 0.94);
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
+      --bg-muted: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --highlight-bg: #fef3c7;
-      --highlight-border: #f59e0b;
+      --accent-soft: #dbeafe;
+      --verse-num: #2563eb;
     }
 
-    body[data-theme="sepia"] {
-      --bg-page: #f4ecd8;
-      --bg-card: #fbf6e9;
-      --bg-sidebar: #f6eedc;
-      --bg-header: rgba(246, 238, 220, 0.94);
-      --text-main: #433422;
-      --text-muted: #7c6548;
-      --border-color: #e1d4b5;
-      --accent: #9a5b13;
-      --accent-soft: #efe2c6;
-      --highlight-bg: #fde68a;
-      --highlight-border: #b45309;
+    /* Tema Amarelo (Leitura) */
+    [data-theme="sepia"] {
+      --bg-page: #fbf3d5;
+      --bg-card: #fdf8e7;
+      --bg-bar: #f4e6b8;
+      --bg-sidebar: #f6ecc6;
+      --bg-muted: #e8d59b;
+      --text-main: #3e2f1c;
+      --text-muted: #6b5335;
+      --border: #d9c382;
+      --accent: #b45309;
+      --accent-soft: #fde68a;
+      --verse-num: #b45309;
     }
 
-    body[data-theme="dark"] {
-      --bg-page: #0f172a;
-      --bg-card: #1e293b;
-      --bg-sidebar: #162032;
-      --bg-header: rgba(15, 23, 42, 0.94);
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
-      --accent: #60a5fa;
-      --accent-soft: #1e3a5f;
-      --highlight-bg: #423310;
-      --highlight-border: #eab308;
+    /* Tema Rosa */
+    [data-theme="pink"] {
+      --bg-page: #fdf2f8;
+      --bg-card: #ffffff;
+      --bg-bar: #fce7f3;
+      --bg-sidebar: #fce7f3;
+      --bg-muted: #f5d0e3;
+      --text-main: #4a0621;
+      --text-muted: #831843;
+      --border: #f0b6d3;
+      --accent: #be185d;
+      --accent-soft: #fbcfe8;
+      --verse-num: #be185d;
     }
 
-    body[data-theme="amoled"] {
+    /* Tema Escuro */
+    [data-theme="black"] {
       --bg-page: #000000;
-      --bg-card: #121417;
-      --bg-input: #1c1f24;
-      --bg-sidebar: #0a0b0d;
-      --bg-header: rgba(0, 0, 0, 0.94);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-color: #272b33;
-      --accent: #60a5fa;
-      --accent-soft: #162235;
-      --highlight-bg: #2e2408;
-      --highlight-border: #eab308;
+      --bg-card: #18181b;
+      --bg-bar: #0f0f12;
+      --bg-sidebar: #111114;
+      --bg-muted: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #32323c;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.25);
+      --verse-num: #60a5fa;
     }
+
+    * { box-sizing: border-box; }
 
     body {
+      font-family: 'Lora', Georgia, serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      transition: background-color 0.25s ease, color 0.25s ease;
+      margin: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .theme-card {
+    .surface {
       background-color: var(--bg-card);
-      border-color: var(--border-color);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      border-color: var(--border);
     }
 
-    .theme-sidebar {
+    .surface-bar {
+      background-color: var(--bg-bar);
+      border-color: var(--border);
+    }
+
+    .surface-sidebar {
       background-color: var(--bg-sidebar);
-      border-color: var(--border-color);
-      transition: transform 0.25s ease, width 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      border-color: var(--border);
     }
 
-    .theme-header {
-      background-color: var(--bg-header);
-      border-color: var(--border-color);
-      backdrop-filter: blur(10px);
-      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease, border-color 0.25s ease;
+    .muted-bg {
+      background-color: var(--bg-muted);
     }
 
-    .theme-header.header-hidden {
-      transform: translateY(-100%);
-    }
-
-    .theme-input {
-      background-color: var(--bg-input, var(--bg-card));
-      color: var(--text-main);
-      border-color: var(--border-color);
-    }
-
-    /* Dropdown personalizado alinhado à esquerda e integrado ao tema */
-    .custom-dropdown-menu {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-color);
-    }
-
-    .custom-dropdown-item {
-      text-align: left;
-      color: var(--text-main);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .custom-dropdown-item:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .custom-dropdown-item.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .theme-muted {
+    .text-muted {
       color: var(--text-muted);
     }
 
-    .verse-item {
-      text-align: left;
-      border-left: 3px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+    .border-theme {
+      border-color: var(--border);
     }
 
-    .verse-item:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .verse-item.favorited {
-      background-color: var(--highlight-bg);
-      border-left-color: var(--highlight-border);
-    }
-
-    .sidebar-item {
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .sidebar-item:hover {
-      background-color: var(--accent-soft);
-    }
-
-    .sidebar-item.active {
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
+    /* Estilo unificado para TODAS as abas e caixas selecionadas */
+    .theme-btn.active,
+    .sidebar-tab.active,
+    .sidebar-item.active,
+    .chapter-btn.active {
+      background-color: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 2px 10px var(--accent-soft);
     }
 
     .chapter-btn {
-      border-color: var(--border-color);
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
     }
 
-    .chapter-btn:hover {
-      background-color: var(--accent-soft);
+    .chapter-btn:hover:not(.active) {
       border-color: var(--accent);
     }
 
-    .chapter-btn.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+    .verse-num {
+      color: var(--verse-num);
       font-weight: 700;
+      font-size: 0.72em;
+      min-width: 1.5rem;
+      flex-shrink: 0;
+      line-height: 1;
+      text-align: center;
     }
 
-    /* Comportamento recolhível no desktop */
-    @media (min-width: 1024px) {
-      .sidebar-collapsed {
-        transform: translateX(-100%);
-        width: 0 !important;
-        min-width: 0 !important;
-        border-right-width: 0 !important;
-        overflow: hidden;
-        padding: 0 !important;
-      }
+    .verse-row {
+      transition: background-color 0.15s ease;
     }
 
-    mark.search-hit {
+    .verse-row:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .verse-row.favorited {
+      background-color: rgba(234, 179, 8, 0.16);
+      border-left: 3px solid #eab308;
+    }
+
+    .search-highlight {
       background-color: #fde047;
-      color: #1e293b;
-      padding: 0 2px;
+      color: #0f172a;
       border-radius: 3px;
+      padding: 0 2px;
     }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
   </style>
 </head>
-<body data-theme="light" class="min-h-screen font-sans antialiased selection:bg-blue-200 selection:text-slate-900">
+<body data-theme="light" class="min-h-screen flex flex-col">
 
-  <!-- Cabeçalho ultra-compacto com auto-ocultação ao rolar -->
-  <header id="topHeader" class="theme-header fixed left-0 right-0 top-0 z-40 border-b">
-    <div class="flex flex-col justify-center gap-1.5 px-3 py-2 sm:px-5">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex min-w-0 items-center gap-2.5">
-          <button
-            id="btnToggleSidebar"
-            title="Abrir/ocultar menu, livros e configurações"
-            aria-label="Abrir menu lateral"
-            class="theme-card flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border hover:opacity-85"
-          >
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
-            </svg>
-          </button>
+  <!-- Overlay do menu lateral no celular -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
 
-          <div class="flex min-w-0 items-center gap-2">
-            <h1 id="headerTitle" class="truncate font-serif text-sm font-extrabold leading-tight sm:text-base">Gênesis 1</h1>
-            <span id="headerVersionBadge" class="shrink-0 rounded-md bg-blue-600/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-blue-600">NVI</span>
-          </div>
+  <!-- Menu Lateral (Sidebar) -->
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-[100dvh] w-80 max-w-[88vw] surface-sidebar border-r flex flex-col transform -translate-x-full transition-transform duration-200 ease-out shadow-2xl">
+    <!-- Topo do Menu com Logo Oficial -->
+    <div class="p-4 border-b border-theme flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl overflow-hidden shadow-sm shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+            <defs>
+              <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" fill="url(#logoBg)"/>
+            <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+              <rect x="116" y="64" width="280" height="368" rx="28" fill="#ffffff"/>
+              <path d="M116 384 h280 v20 a28 28 0 0 1 -28 28 H144 a28 28 0 0 1 -28 -28 z" fill="#e2e8f0"/>
+              <rect x="116" y="64" width="44" height="368" rx="18" fill="#f1f5f9"/>
+              <rect x="238" y="136" width="36" height="164" rx="10" fill="url(#logoGold)"/>
+              <rect x="190" y="184" width="132" height="36" rx="10" fill="url(#logoGold)"/>
+              <path d="M238 432 h36 v48 l-18 -14 l-18 14 z" fill="url(#logoGold)"/>
+            </g>
+          </svg>
         </div>
+        <h2 class="font-bold text-lg tracking-tight">Bíblia Sagrada</h2>
+      </div>
+      <button id="btnCloseSidebar" class="p-2 rounded-lg text-muted hover:opacity-80" aria-label="Fechar menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
 
-        <div class="flex shrink-0 items-center gap-2">
-          <span id="headerSubtitle" class="theme-muted hidden text-[11px] sm:inline">Leitura pessoal</span>
-          <button
-            id="btnHeaderThemeToggle"
-            title="Alternar modo claro/escuro"
-            aria-label="Alternar modo claro/escuro"
-            class="theme-card flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition hover:opacity-85"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="currentColor" stroke-width="1.8" />
-              <path d="M12 2.5a9.5 9.5 0 0 1 0 19V2.5z" fill="#0f172a" />
-            </svg>
+    <!-- Controles: Tamanho da Fonte, Favoritos e Cor da Página -->
+    <div class="p-3.5 border-b border-theme space-y-2.5">
+      <div class="flex items-center gap-2">
+        <div class="flex items-center border border-theme rounded-xl overflow-hidden surface h-10 shrink-0">
+          <button id="btnFontDec" class="px-3 h-full text-base font-bold hover:opacity-70" title="Diminuir fonte" aria-label="Diminuir fonte">A-</button>
+          <span id="fontSizeLabel" class="px-1.5 text-sm font-semibold text-muted select-none">18</span>
+          <button id="btnFontInc" class="px-3 h-full text-base font-bold hover:opacity-70" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+        </div>
+        <button id="btnOpenFavorites" class="flex-1 h-10 flex items-center justify-center gap-1.5 px-3 rounded-xl border border-theme surface text-[15px] font-semibold hover:opacity-85">
+          <span>⭐</span>
+          <span>Favoritos</span>
+          <span id="favCountBadge" class="px-1.5 py-0.5 text-xs rounded-full muted-bg font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Cor da Página compacta em 1 linha -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-muted mb-1 flex items-center gap-1">
+          <span>◐</span> Cor da página
+        </p>
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-xl border border-theme surface">
+          <button data-set-theme="light" class="theme-btn px-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center transition">
+            <span>Claro</span>
+          </button>
+          <button data-set-theme="black" class="theme-btn px-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center transition">
+            <span>Escuro</span>
+          </button>
+          <button data-set-theme="pink" class="theme-btn px-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center transition">
+            <span>Rosa</span>
+          </button>
+          <button data-set-theme="sepia" class="theme-btn px-1 py-1.5 rounded-lg text-[13px] font-semibold flex items-center justify-center transition">
+            <span>Amarelo</span>
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- Barra rápida de capítulos abaixo do nome do livro -->
-      <div class="flex items-center justify-center gap-1.5">
-        <button
-          id="btnHeaderPrevChapter"
-          title="Capítulo anterior"
-          class="theme-card flex h-7 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <span>←</span>
-          <span>Cap.</span>
-        </button>
+    <!-- Abas: Livros / Capítulos -->
+    <div class="p-3 pb-2 grid grid-cols-2 gap-2">
+      <button id="tabBooks" class="sidebar-tab active py-2 rounded-xl text-[15px] font-bold border border-theme transition">
+        Livros
+      </button>
+      <button id="tabChapters" class="sidebar-tab py-2 rounded-xl text-[15px] font-bold border border-theme transition">
+        Capítulos
+      </button>
+    </div>
 
-        <button
-          id="btnHeaderChapterPicker"
-          title="Escolher capítulo"
-          class="theme-card flex h-7 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-extrabold text-blue-600 transition hover:opacity-85"
-        >
-          <span id="headerChapterLabel">Cap. 1 / 50</span>
-          <span class="text-[9px] opacity-80">▾</span>
-        </button>
+    <!-- Conteúdo da Aba Livros -->
+    <div id="booksPanel" class="flex-1 flex flex-col min-h-0 px-3 pb-3">
+      <div class="relative mb-2">
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+        </svg>
+        <input id="bookFilterInput" type="text" placeholder="Filtrar livro..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-theme surface text-[15px] focus:outline-none" />
+      </div>
+      <div id="booksList" class="flex-1 overflow-y-auto space-y-1 pr-1"></div>
+    </div>
 
-        <button
-          id="btnHeaderNextChapter"
-          title="Próximo capítulo"
-          class="theme-card flex h-7 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <span>Cap.</span>
-          <span>→</span>
+    <!-- Conteúdo da Aba Capítulos -->
+    <div id="chaptersPanel" class="hidden flex-1 flex flex-col min-h-0 px-3 pb-3">
+      <div class="flex items-center justify-between mb-2 px-1">
+        <span id="selectedBookName" class="font-bold text-base truncate">Gênesis</span>
+        <button id="btnBackToBooks" class="text-sm font-semibold text-muted underline">Trocar</button>
+      </div>
+      <div id="chaptersGrid" class="flex-1 overflow-y-auto grid grid-cols-5 gap-2 content-start pr-1"></div>
+    </div>
+  </aside>
+
+  <!-- Cabeçalho Principal -->
+  <header class="sticky top-0 z-30 surface-bar border-b border-theme backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-between gap-2 relative">
+      <button id="btnOpenSidebar" class="h-9 w-9 rounded-xl border border-theme muted-bg flex items-center justify-center shrink-0" aria-label="Abrir menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <button id="btnHeaderTitle" class="absolute left-1/2 -translate-x-1/2 max-w-[46%] font-bold text-lg sm:text-xl truncate px-2 py-0.5 rounded-lg hover:opacity-80 text-center">
+        <span id="headerTitle">Gênesis 1</span>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative shrink-0">
+          <button id="headerVersion" type="button" class="h-9 px-2.5 rounded-xl border border-theme muted-bg text-xs font-bold uppercase flex items-center justify-center hover:opacity-85 transition" title="Alterar versão da Bíblia" aria-label="Alterar versão da Bíblia">
+            <span id="headerVersionText">NVI</span>
+          </button>
+          <div id="headerVersionMenu" class="hidden absolute right-0 top-11 w-48 surface border border-theme rounded-2xl shadow-xl p-1.5 z-50 space-y-1">
+            <button type="button" data-quick-version="nvi" class="quick-version-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between">
+              <span>NVI</span>
+              <span class="text-[10px] font-medium opacity-75">Nova Versão Int.</span>
+            </button>
+            <button type="button" data-quick-version="acf" class="quick-version-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between">
+              <span>ACF</span>
+              <span class="text-[10px] font-medium opacity-75">Corrigida Fiel</span>
+            </button>
+            <button type="button" data-quick-version="aa" class="quick-version-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between">
+              <span>AA</span>
+              <span class="text-[10px] font-medium opacity-75">Almeida Atual.</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btnQuickTheme" class="h-9 w-9 rounded-xl border border-theme muted-bg flex items-center justify-center shrink-0" title="Mudar cor da página" aria-label="Mudar cor da página">
+          <span class="text-sm leading-none">◐</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Overlay escuro para o drawer no mobile -->
-  <div id="sidebarOverlay" class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-[1px] lg:hidden"></div>
+  <!-- Área Principal de Leitura -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-2.5 sm:px-4 py-1.5 sm:py-3">
+    <!-- Buscador na Página Inicial -->
+    <div class="relative mb-1.5">
+      <svg class="w-4 h-4 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+      </svg>
+      <input id="mainSearchInput" type="search" placeholder="Buscar palavra ou versículo neste livro..." class="w-full pl-8 pr-7 py-1.5 rounded-xl border border-theme surface text-[13px] focus:outline-none shadow-sm" />
+      <button id="btnClearSearch" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted text-sm font-bold px-1">✕</button>
+    </div>
 
-  <!-- Layout principal: Sidebar à esquerda + Área de leitura -->
-  <div class="flex min-h-screen pt-[78px]">
-    <!-- Aba lateral (Sidebar) fixa no desktop / drawer no mobile -->
-    <aside
-      id="sidebar"
-      class="theme-sidebar fixed left-0 top-0 z-50 flex h-screen w-80 max-w-[88vw] shrink-0 -translate-x-full flex-col border-r lg:sticky lg:top-[78px] lg:z-30 lg:h-[calc(100vh-78px)] lg:w-72 lg:translate-x-0"
-    >
-      <!-- Cabeçalho interno do drawer (mobile) -->
-      <div class="flex items-center justify-between border-b px-3 py-2.5 lg:hidden" style="border-color: var(--border-color);">
-        <div class="flex items-center gap-2">
-          <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
-          </div>
-          <span class="text-sm font-bold">Bíblia Sagrada</span>
-        </div>
-        <button id="btnCloseSidebarMobile" aria-label="Fechar menu" class="theme-muted rounded-lg p-1.5 text-base hover:opacity-80">✕</button>
-      </div>
+    <!-- Estado de Carregamento -->
+    <div id="loadingState" class="py-16 text-center space-y-3">
+      <div class="w-8 h-8 border-4 border-current border-t-transparent rounded-full animate-spin mx-auto opacity-50"></div>
+      <p id="loadingText" class="text-sm text-muted">Carregando a Bíblia...</p>
+    </div>
 
-      <!-- Configurações / Opções dentro da aba lateral -->
-      <div class="space-y-2.5 border-b p-3" style="border-color: var(--border-color);">
-        <div class="relative">
-          <span class="theme-muted mb-1 block text-left text-[10px] font-bold uppercase tracking-wider">Versão da Bíblia</span>
-          <button
-            id="versionDropdownBtn"
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            class="theme-input flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <span id="versionDropdownLabel" class="truncate text-left">NVI — Nova Versão Internacional</span>
-            <svg class="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div
-            id="versionDropdownMenu"
-            role="listbox"
-            class="custom-dropdown-menu absolute left-0 right-0 z-50 mt-1 hidden overflow-hidden rounded-xl border p-1 shadow-xl"
-          >
-            <button type="button" data-version="nvi" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs">
-              <span>NVI — Nova Versão Internacional</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-version="acf" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs">
-              <span>ACF — Almeida Corrigida Fiel</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-version="aa" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs">
-              <span>AA — Almeida Revisada (ARA)</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-          </div>
-          <!-- Select oculto mantido para compatibilidade -->
-          <select id="versionSelect" class="hidden" aria-hidden="true">
-            <option value="nvi">NVI — Nova Versão Internacional</option>
-            <option value="acf">ACF — Almeida Corrigida Fiel</option>
-            <option value="aa">AA — Almeida Revisada (ARA)</option>
-          </select>
-        </div>
+    <!-- Estado de Erro -->
+    <div id="errorState" class="hidden py-12 text-center space-y-3 surface border border-theme rounded-2xl p-6">
+      <p class="font-bold text-base">Não foi possível carregar a Bíblia</p>
+      <p id="errorMessage" class="text-sm text-muted">Verifique sua conexão com a internet e tente novamente.</p>
+      <button id="btnRetry" class="px-5 py-2.5 rounded-xl text-white text-sm font-bold" style="background-color: var(--accent);">Tentar novamente</button>
+    </div>
 
-        <div class="relative">
-          <label for="searchInput" class="sr-only">Buscar no livro</label>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Buscar no livro..."
-            class="theme-input w-full rounded-xl border py-1.5 pl-8 pr-7 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <svg class="theme-muted pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-          <button id="btnClearSearch" title="Limpar busca" class="theme-muted absolute right-2 top-1.5 hidden text-xs hover:opacity-80">✕</button>
-        </div>
+    <!-- Resultados de Busca -->
+    <div id="searchResults" class="hidden space-y-1.5"></div>
 
-        <!-- Tamanho da Fonte e Favoritos -->
-        <div class="flex items-center justify-between gap-2">
-          <div class="theme-card flex items-center rounded-xl border p-0.5 text-xs font-semibold">
-            <button id="btnFontDec" title="Diminuir fonte" class="rounded-lg px-2.5 py-1 hover:bg-black/5">A-</button>
-            <span id="fontSizeLabel" class="theme-muted min-w-[2rem] text-center text-[11px]">18</span>
-            <button id="btnFontInc" title="Aumentar fonte" class="rounded-lg px-2.5 py-1 hover:bg-black/5">A+</button>
-          </div>
-          <button
-            id="btnOpenFavs"
-            title="Ver versículos favoritos"
-            class="theme-card flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition hover:opacity-85"
-          >
-            <span class="text-amber-500">★</span>
-            <span>Favoritos</span>
-            <span id="favCount" class="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-600">0</span>
-          </button>
-        </div>
+    <!-- Conteúdo do Capítulo -->
+    <article id="chapterContent" class="hidden surface border border-theme rounded-2xl px-2 py-2 sm:p-4 shadow-sm space-y-0.5"></article>
+  </main>
 
-        <!-- Tema Claro / Modo leitura / Escuro / Preto -->
-        <div>
-          <div class="mb-1 flex items-center gap-1.5">
-            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="currentColor" stroke-width="1.8" />
-              <path d="M12 2a10 10 0 0 1 0 20V2z" fill="#0f172a" />
-            </svg>
-            <span class="theme-muted text-[10px] font-bold uppercase tracking-wider">Cor da página</span>
-          </div>
-          <div class="theme-card grid grid-cols-2 gap-1 rounded-xl border p-1 text-[11px] font-semibold">
-            <button data-set-theme="light" title="Modo claro" class="theme-btn flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 transition">
-              <span class="theme-dot hidden h-1.5 w-1.5 rounded-full bg-white"></span>
-              <span>Claro</span>
-            </button>
-            <button data-set-theme="sepia" title="Modo leitura" class="theme-btn flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 transition">
-              <span class="theme-dot hidden h-1.5 w-1.5 rounded-full bg-white"></span>
-              <span>Modo leitura</span>
-            </button>
-            <button data-set-theme="dark" title="Modo escuro" class="theme-btn flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 transition">
-              <span class="theme-dot hidden h-1.5 w-1.5 rounded-full bg-white"></span>
-              <span>Escuro</span>
-            </button>
-            <button data-set-theme="amoled" title="Modo preto" class="theme-btn flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 transition">
-              <span class="theme-dot hidden h-1.5 w-1.5 rounded-full bg-white"></span>
-              <span>Preto</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Seletor de Estilo de Fonte -->
-        <div class="relative">
-          <span class="theme-muted mb-1 block text-left text-[10px] font-bold uppercase tracking-wider">Estilo da Fonte</span>
-          <button
-            id="fontDropdownBtn"
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            class="theme-input flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <span id="fontDropdownLabel" class="truncate text-left">Merriweather</span>
-            <svg class="h-3.5 w-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div
-            id="fontDropdownMenu"
-            role="listbox"
-            class="custom-dropdown-menu absolute left-0 right-0 z-50 mt-1 hidden max-h-72 overflow-y-auto rounded-xl border p-1.5 shadow-xl"
-          >
-            <p class="theme-muted px-2 pb-1 pt-1 text-left text-[10px] font-bold uppercase tracking-wider">Serifadas (Leitura / Bíblia)</p>
-            <button type="button" data-font="'Merriweather', Georgia, serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Merriweather', Georgia, serif;">
-              <span>Merriweather</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Lora', Georgia, serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Lora', Georgia, serif;">
-              <span>Lora</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Source Serif 4', Georgia, serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Source Serif 4', Georgia, serif;">
-              <span>Source Serif 4</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Libre Baskerville', Georgia, serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Libre Baskerville', Georgia, serif;">
-              <span>Libre Baskerville</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="Georgia, 'Times New Roman', serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: Georgia, 'Times New Roman', serif;">
-              <span>Georgia (Clássica)</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-
-            <p class="theme-muted px-2 pb-1 pt-2 text-left text-[10px] font-bold uppercase tracking-wider">Sem Serifa (Modernas / Limpas)</p>
-            <button type="button" data-font="'Inter', system-ui, sans-serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Inter', system-ui, sans-serif;">
-              <span>Inter</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Roboto', system-ui, sans-serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Roboto', system-ui, sans-serif;">
-              <span>Roboto</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Open Sans', system-ui, sans-serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Open Sans', system-ui, sans-serif;">
-              <span>Open Sans</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Nunito', system-ui, sans-serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Nunito', system-ui, sans-serif;">
-              <span>Nunito</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-            <button type="button" data-font="'Atkinson Hyperlegible', system-ui, sans-serif" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;">
-              <span>Atkinson Hyperlegible (Acessível)</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-
-            <p class="theme-muted px-2 pb-1 pt-2 text-left text-[10px] font-bold uppercase tracking-wider">Monoespaçada</p>
-            <button type="button" data-font="'Courier New', Courier, monospace" class="custom-dropdown-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs" style="font-family: 'Courier New', Courier, monospace;">
-              <span>Courier New</span>
-              <span class="check-icon hidden text-[11px]">✓</span>
-            </button>
-          </div>
-          <!-- Select oculto mantido para compatibilidade -->
-          <select id="fontFamilySelect" class="hidden" aria-hidden="true">
-            <option value="'Merriweather', Georgia, serif">Merriweather</option>
-            <option value="'Lora', Georgia, serif">Lora</option>
-            <option value="'Source Serif 4', Georgia, serif">Source Serif 4</option>
-            <option value="'Libre Baskerville', Georgia, serif">Libre Baskerville</option>
-            <option value="Georgia, 'Times New Roman', serif">Georgia (Clássica)</option>
-            <option value="'Inter', system-ui, sans-serif">Inter</option>
-            <option value="'Roboto', system-ui, sans-serif">Roboto</option>
-            <option value="'Open Sans', system-ui, sans-serif">Open Sans</option>
-            <option value="'Nunito', system-ui, sans-serif">Nunito</option>
-            <option value="'Atkinson Hyperlegible', system-ui, sans-serif">Atkinson Hyperlegible (Acessível)</option>
-            <option value="'Courier New', Courier, monospace">Courier New</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Abas internas da lateral: Livros / Capítulos -->
-      <div class="grid grid-cols-2 border-b p-2 gap-1" style="border-color: var(--border-color);">
-        <button
-          id="tabBooks"
-          class="sidebar-tab rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition"
-        >
-          Livros (66)
-        </button>
-        <button
-          id="tabChapters"
-          class="sidebar-tab theme-muted rounded-lg px-3 py-1.5 text-xs font-semibold transition hover:bg-black/5"
-        >
-          Capítulos
-        </button>
-      </div>
-
-      <!-- Painel: Lista de Livros -->
-      <div id="panelBooks" class="flex min-h-0 flex-1 flex-col">
-        <div class="border-b p-2.5" style="border-color: var(--border-color);">
-          <div class="relative">
-            <input
-              id="bookFilterInput"
-              type="text"
-              placeholder="Filtrar livro..."
-              class="theme-input w-full rounded-lg border py-1.5 pl-8 pr-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-            <svg class="theme-muted pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-          </div>
-        </div>
-        <div id="booksListContainer" class="flex-1 overflow-y-auto p-2 space-y-3">
-          <p class="theme-muted p-4 text-center text-xs">Carregando livros...</p>
-        </div>
-      </div>
-
-      <!-- Painel: Grade de Capítulos -->
-      <div id="panelChapters" class="hidden min-h-0 flex-1 flex-col">
-        <div class="flex items-center justify-between border-b px-3 py-2.5" style="border-color: var(--border-color);">
-          <div>
-            <p class="theme-muted text-[10px] font-semibold uppercase tracking-wide">Livro selecionado</p>
-            <h3 id="sidebarBookName" class="text-sm font-bold leading-tight">Gênesis</h3>
-          </div>
-          <button id="btnBackToBooks" class="text-xs font-medium text-blue-600 hover:underline">
-            Trocar
-          </button>
-        </div>
-        <div id="chaptersGridContainer" class="flex-1 overflow-y-auto p-3">
-          <div id="chaptersGrid" class="grid grid-cols-5 gap-1.5"></div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Conteúdo principal de leitura -->
-    <main class="min-w-0 flex-1 px-1.5 py-3 sm:px-6 sm:py-8">
-      <div class="mx-auto max-w-4xl">
-        <!-- Estado de carregamento -->
-        <div id="loadingState" class="theme-card flex flex-col items-center justify-center rounded-2xl border p-12 text-center shadow-sm">
-          <div class="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600"></div>
-          <p id="loadingText" class="text-sm font-medium">Carregando versão selecionada...</p>
-          <p class="theme-muted mt-1 text-xs">Na primeira vez pode levar alguns segundos. Depois fica salvo em cache.</p>
-        </div>
-
-        <!-- Estado de erro -->
-        <div id="errorState" class="theme-card hidden rounded-2xl border border-red-300 p-8 text-center shadow-sm">
-          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-            </svg>
-          </div>
-          <h2 class="text-base font-bold">Não foi possível carregar o texto</h2>
-          <p id="errorMessage" class="theme-muted mt-1 text-sm">Verifique sua conexão com a internet ou se requisições externas estão liberadas.</p>
-          <button id="btnRetry" class="mt-4 rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-            Tentar novamente
-          </button>
-        </div>
-
-        <!-- Resultados da busca no livro -->
-        <section id="searchResultsBox" class="theme-card mb-6 hidden rounded-2xl border p-5 shadow-sm">
-          <div class="mb-3 flex items-center justify-between gap-2">
-            <h3 id="searchResultsTitle" class="text-sm font-bold">Resultados da busca</h3>
-            <button id="btnCloseSearch" class="theme-muted text-xs font-medium hover:underline">Fechar busca</button>
-          </div>
-          <div id="searchResultsList" class="max-h-72 space-y-2 overflow-y-auto pr-1"></div>
-        </section>
-
-        <!-- Área de leitura do capítulo -->
-        <article id="readerCard" class="theme-card hidden rounded-xl border p-3 shadow-sm sm:rounded-2xl sm:p-8 lg:p-10">
-          <!-- Cabeçalho do capítulo -->
-          <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b pb-4" style="border-color: var(--border-color);">
-            <div class="text-left">
-              <span id="chapterVersionBadge" class="rounded-lg bg-blue-600/10 px-2.5 py-0.5 text-xs font-bold uppercase text-blue-600">NVI</span>
-              <h2 id="chapterTitle" class="mt-2 font-serif text-2xl font-extrabold sm:text-3xl">Gênesis 1</h2>
-            </div>
-            <p class="theme-muted text-xs">Clique em um versículo para destacar ou copiar</p>
-          </div>
-
-          <!-- Lista de versículos estritamente alinhados à esquerda e separados -->
-          <div id="versesContainer" class="font-serif space-y-2 text-left leading-relaxed" style="font-size: 18px;"></div>
-
-          <!-- Navegação inferior -->
-          <div class="mt-10 flex items-center justify-between gap-3 border-t pt-6" style="border-color: var(--border-color);">
-            <button
-              id="btnPrevChapter"
-              class="theme-card flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold shadow-sm hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <span>←</span>
-              <span>Anterior</span>
-            </button>
-
-            <span id="bottomProgress" class="theme-muted text-xs font-medium">Cap. 1 de 50</span>
-
-            <button
-              id="btnNextChapter"
-              class="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <span>Próximo</span>
-              <span>→</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </main>
-  </div>
+  <!-- Rodapé de Navegação -->
+  <footer class="sticky bottom-0 z-20 surface-bar border-t border-theme backdrop-blur-md">
+    <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-between gap-2">
+      <button id="btnPrevChapter" class="flex-1 max-w-[160px] py-2 px-3 rounded-xl border border-theme muted-bg text-[15px] font-semibold flex items-center justify-center gap-1.5 leading-none disabled:opacity-40">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6l-6 6 6 6"/>
+        </svg>
+        <span>Anterior</span>
+      </button>
+      <button id="btnNextChapter" class="flex-1 max-w-[160px] py-2 px-3 rounded-xl border border-theme muted-bg text-[15px] font-semibold flex items-center justify-center gap-1.5 leading-none disabled:opacity-40">
+        <span>Próximo</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
 
   <!-- Modal de Favoritos -->
-  <div id="favModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-    <div class="theme-card flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border shadow-2xl">
-      <div class="flex items-center justify-between border-b px-5 py-4" style="border-color: var(--border-color);">
-        <div>
-          <h2 class="text-base font-bold">Versículos Favoritos</h2>
-          <p class="theme-muted text-xs">Salvos automaticamente neste navegador</p>
-        </div>
-        <button id="btnCloseFavs" class="theme-muted rounded-lg p-1.5 text-lg hover:opacity-75">✕</button>
+  <div id="favoritesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="surface border border-theme rounded-2xl w-full max-w-lg max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-theme flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><span>⭐</span> Versículos Favoritos</h3>
+        <button id="btnCloseFavorites" class="p-1.5 rounded-lg text-muted font-bold">✕</button>
       </div>
-      <div id="favListContainer" class="flex-1 space-y-3 overflow-y-auto p-5 text-left"></div>
-      <div class="flex items-center justify-between border-t px-5 py-3" style="border-color: var(--border-color);">
-        <button id="btnClearAllFavs" class="text-xs font-medium text-red-500 hover:underline">Limpar todos</button>
-        <button id="btnCloseFavsFooter" class="rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">Fechar</button>
-      </div>
+      <div id="favoritesList" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
     </div>
   </div>
 
-  <!-- Toast de notificação -->
-  <div
-    id="toast"
-    class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200"
-  >
-    Ação concluída
-  </div>
+  <!-- Toast (notificação discreta) -->
+  <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="btnScrollTop" type="button" class="fixed bottom-16 right-3 z-30 h-10 w-10 rounded-full border border-theme surface shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200" title="Voltar ao topo" aria-label="Voltar ao topo" style="color: var(--accent);">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6l6-6 6 6"/>
+    </svg>
+  </button>
 
   <script>
-    /**
-     * Versões públicas da Bíblia hospedadas no repositório thiagobodruk/biblia (GitHub Raw).
-     */
-    const BASE_URL = 'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json';
-    const VERSION_SOURCES = {
-      nvi: { label: 'NVI', name: 'Nova Versão Internacional', url: `${BASE_URL}/nvi.json` },
-      acf: { label: 'ACF', name: 'Almeida Corrigida Fiel', url: `${BASE_URL}/acf.json` },
-      aa: { label: 'AA', name: 'Almeida Revisada (ARA)', url: `${BASE_URL}/aa.json` },
-    };
-
-    // Estado da aplicação
-    const state = {
-      version: localStorage.getItem('biblia_version') || 'nvi',
-      bookIndex: parseInt(localStorage.getItem('biblia_book_index') || '0', 10),
-      chapterIndex: parseInt(localStorage.getItem('biblia_chapter_index') || '0', 10),
-      fontSize: parseInt(localStorage.getItem('biblia_font_size') || '18', 10),
-      fontFamily: localStorage.getItem('biblia_font_family') || "'Merriweather', Georgia, serif",
-      theme: localStorage.getItem('biblia_theme') || 'light',
-      favorites: JSON.parse(localStorage.getItem('biblia_favorites') || '[]'),
-      cache: {},
-      sidebarOpenDesktop: true,
-    };
-
-    // Garante que a versão salva ainda exista no mapa
-    if (!VERSION_SOURCES[state.version]) {
-      state.version = 'nvi';
-    }
-
-    // Referências do DOM
-    const el = {
-      topHeader: document.getElementById('topHeader'),
-      headerTitle: document.getElementById('headerTitle'),
-      headerVersionBadge: document.getElementById('headerVersionBadge'),
-      btnHeaderThemeToggle: document.getElementById('btnHeaderThemeToggle'),
-      btnHeaderPrevChapter: document.getElementById('btnHeaderPrevChapter'),
-      btnHeaderChapterPicker: document.getElementById('btnHeaderChapterPicker'),
-      headerChapterLabel: document.getElementById('headerChapterLabel'),
-      btnHeaderNextChapter: document.getElementById('btnHeaderNextChapter'),
-      btnToggleSidebar: document.getElementById('btnToggleSidebar'),
-      btnCloseSidebarMobile: document.getElementById('btnCloseSidebarMobile'),
-      sidebar: document.getElementById('sidebar'),
-      sidebarOverlay: document.getElementById('sidebarOverlay'),
-      tabBooks: document.getElementById('tabBooks'),
-      tabChapters: document.getElementById('tabChapters'),
-      panelBooks: document.getElementById('panelBooks'),
-      panelChapters: document.getElementById('panelChapters'),
-      bookFilterInput: document.getElementById('bookFilterInput'),
-      booksListContainer: document.getElementById('booksListContainer'),
-      sidebarBookName: document.getElementById('sidebarBookName'),
-      btnBackToBooks: document.getElementById('btnBackToBooks'),
-      chaptersGrid: document.getElementById('chaptersGrid'),
-      headerSubtitle: document.getElementById('headerSubtitle'),
-      versionSelect: document.getElementById('versionSelect'),
-      versionDropdownBtn: document.getElementById('versionDropdownBtn'),
-      versionDropdownLabel: document.getElementById('versionDropdownLabel'),
-      versionDropdownMenu: document.getElementById('versionDropdownMenu'),
-      searchInput: document.getElementById('searchInput'),
-      btnClearSearch: document.getElementById('btnClearSearch'),
-      searchResultsBox: document.getElementById('searchResultsBox'),
-      searchResultsTitle: document.getElementById('searchResultsTitle'),
-      searchResultsList: document.getElementById('searchResultsList'),
-      btnCloseSearch: document.getElementById('btnCloseSearch'),
-      loadingState: document.getElementById('loadingState'),
-      loadingText: document.getElementById('loadingText'),
-      errorState: document.getElementById('errorState'),
-      errorMessage: document.getElementById('errorMessage'),
-      btnRetry: document.getElementById('btnRetry'),
-      readerCard: document.getElementById('readerCard'),
-      chapterVersionBadge: document.getElementById('chapterVersionBadge'),
-      chapterTitle: document.getElementById('chapterTitle'),
-      versesContainer: document.getElementById('versesContainer'),
-      btnPrevChapter: document.getElementById('btnPrevChapter'),
-      btnNextChapter: document.getElementById('btnNextChapter'),
-      bottomProgress: document.getElementById('bottomProgress'),
-      btnFontDec: document.getElementById('btnFontDec'),
-      btnFontInc: document.getElementById('btnFontInc'),
-      fontSizeLabel: document.getElementById('fontSizeLabel'),
-      fontFamilySelect: document.getElementById('fontFamilySelect'),
-      fontDropdownBtn: document.getElementById('fontDropdownBtn'),
-      fontDropdownLabel: document.getElementById('fontDropdownLabel'),
-      fontDropdownMenu: document.getElementById('fontDropdownMenu'),
-      btnOpenFavs: document.getElementById('btnOpenFavs'),
-      favCount: document.getElementById('favCount'),
-      favModal: document.getElementById('favModal'),
-      favListContainer: document.getElementById('favListContainer'),
-      btnCloseFavs: document.getElementById('btnCloseFavs'),
-      btnCloseFavsFooter: document.getElementById('btnCloseFavsFooter'),
-      btnClearAllFavs: document.getElementById('btnClearAllFavs'),
-      toast: document.getElementById('toast'),
-    };
-
-    // Utilitário de notificação (Toast)
-    let toastTimer = null;
-    function showToast(msg) {
-      el.toast.textContent = msg;
-      el.toast.classList.remove('opacity-0', 'translate-y-4');
-      el.toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.toast.classList.remove('opacity-100', 'translate-y-0');
-        el.toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2200);
-    }
-
-    // Copiar texto para a área de transferência
-    function copyText(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
+    // Gera ícone PNG de alta definição (512x512) com área de segurança (maskable)
+    (function setupHighResAppIcon() {
       try {
-        document.execCommand('copy');
-        showToast('Versículo copiado!');
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo azul em degradê preenchendo todo o quadrado (sem corte nas bordas)
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#3b82f6');
+        bgGrad.addColorStop(1, '#1d4ed8');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Desenha a Bíblia centralizada em 70% do tamanho (safe zone do Android)
+        ctx.save();
+        ctx.translate(256, 256);
+        ctx.scale(0.7, 0.7);
+        ctx.translate(-256, -256);
+
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 12;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(116, 64, 280, 368, 28);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+
+        ctx.fillStyle = '#f1f5f9';
+        ctx.beginPath();
+        ctx.roundRect(116, 64, 42, 368, [28, 0, 0, 28]);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.roundRect(116, 386, 280, 46, [0, 0, 28, 28]);
+        ctx.fill();
+
+        const goldGrad = ctx.createLinearGradient(0, 130, 0, 480);
+        goldGrad.addColorStop(0, '#fde047');
+        goldGrad.addColorStop(1, '#d97706');
+        ctx.fillStyle = goldGrad;
+
+        ctx.beginPath();
+        ctx.roundRect(238, 136, 36, 168, 10);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(188, 186, 136, 36, 10);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(238, 432);
+        ctx.lineTo(274, 432);
+        ctx.lineTo(274, 480);
+        ctx.lineTo(256, 465);
+        ctx.lineTo(238, 480);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.getElementById('appleTouchIcon');
+        if (appleIcon) appleIcon.href = pngUrl;
+
+        const manifest = {
+          name: 'Bíblia Sagrada',
+          short_name: 'Bíblia',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#1d4ed8',
+          theme_color: '#2563eb',
+          icons: [
+            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: pngUrl, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.getElementById('manifestLink');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
       } catch (e) {
-        showToast('Não foi possível copiar.');
+        console.warn('Não foi possível gerar o ícone em alta definição:', e);
       }
-      document.body.removeChild(textarea);
+    })();
+
+    // Fontes de dados das versões (com cache persistente)
+    const VERSION_URLS = {
+      nvi: 'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/nvi.json',
+      acf: 'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/acf.json',
+      aa:  'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/aa.json'
+    };
+
+    const BIBLE_CACHE = {};
+    const THEME_ORDER = ['light', 'black', 'pink', 'sepia'];
+    const THEME_COLORS = {
+      light: '#f1f5f9',
+      black: '#0f0f12',
+      pink: '#fce7f3',
+      sepia: '#f4e6b8'
+    };
+    const STORAGE_KEY = 'biblia_sagrada_state_v1';
+    let searchScope = 'book'; // 'book' | 'all'
+    let state = {
+      version: 'nvi',
+      bookIndex: 0,
+      chapterIndex: 0,
+      fontSize: 18,
+      theme: 'light',
+      favorites: []
+    };
+
+    // Carrega preferências salvas
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = { ...state, ...saved };
+      if (!THEME_ORDER.includes(state.theme)) state.theme = 'light';
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
-    // Alternar abas da sidebar (Livros / Capítulos)
-    function switchSidebarTab(tab) {
-      const isBooks = tab === 'books';
-      el.panelBooks.classList.toggle('hidden', !isBooks);
-      el.panelBooks.classList.toggle('flex', isBooks);
-      el.panelChapters.classList.toggle('hidden', isBooks);
-      el.panelChapters.classList.toggle('flex', !isBooks);
-
-      el.tabBooks.classList.toggle('bg-blue-600', isBooks);
-      el.tabBooks.classList.toggle('text-white', isBooks);
-      el.tabBooks.classList.toggle('theme-muted', !isBooks);
-
-      el.tabChapters.classList.toggle('bg-blue-600', !isBooks);
-      el.tabChapters.classList.toggle('text-white', !isBooks);
-      el.tabChapters.classList.toggle('theme-muted', isBooks);
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2000);
     }
 
-    // Abrir/fechar sidebar no mobile e recolher no desktop
-    function toggleSidebar() {
-      if (window.innerWidth < 1024) {
-        const isHidden = el.sidebar.classList.contains('-translate-x-full');
-        el.sidebar.classList.toggle('-translate-x-full', !isHidden);
-        el.sidebarOverlay.classList.toggle('hidden', !isHidden);
-      } else {
-        state.sidebarOpenDesktop = !state.sidebarOpenDesktop;
-        el.sidebar.classList.toggle('sidebar-collapsed', !state.sidebarOpenDesktop);
-      }
-    }
-
-    function closeMobileSidebar() {
-      if (window.innerWidth < 1024) {
-        el.sidebar.classList.add('-translate-x-full');
-        el.sidebarOverlay.classList.add('hidden');
-      }
-    }
-
-    // Aplicar tema (Claro / Modo leitura / Escuro / Preto)
     function applyTheme(theme) {
       state.theme = theme;
       document.body.setAttribute('data-theme', theme);
-      localStorage.setItem('biblia_theme', theme);
-
-      // Atualiza a cor da barra de status no celular quando instalado como app
-      const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) {
-        const themeColors = {
-          light: '#ffffff',
-          sepia: '#f6eedc',
-          dark: '#0f172a',
-          amoled: '#000000',
-        };
-        metaTheme.setAttribute('content', themeColors[theme] || '#2563eb');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && THEME_COLORS[theme]) {
+        metaTheme.setAttribute('content', THEME_COLORS[theme]);
       }
-
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        const active = btn.dataset.setTheme === theme;
-        btn.classList.toggle('bg-blue-600', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('ring-2', active);
-        btn.classList.toggle('ring-blue-400/60', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        const dot = btn.querySelector('.theme-dot');
-        if (dot) dot.classList.toggle('hidden', !active);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const isActive = btn.dataset.setTheme === theme;
+        btn.classList.toggle('active', isActive);
       });
+      saveState();
     }
 
-    // Aplicar tamanho da fonte
-    function applyFontSize(size) {
-      const clamped = Math.max(14, Math.min(30, size));
-      state.fontSize = clamped;
-      el.versesContainer.style.fontSize = `${clamped}px`;
-      el.fontSizeLabel.textContent = clamped;
-      localStorage.setItem('biblia_font_size', clamped);
+    function applyFontSize() {
+      document.getElementById('fontSizeLabel').textContent = state.fontSize;
+      const content = document.getElementById('chapterContent');
+      content.style.fontSize = state.fontSize + 'px';
+      content.style.lineHeight = '1.85';
+      saveState();
     }
 
-    // Aplicar estilo da fonte
-    function applyFontFamily(family) {
-      state.fontFamily = family;
-      el.versesContainer.style.fontFamily = family;
-      el.chapterTitle.style.fontFamily = family;
-      el.headerTitle.style.fontFamily = family;
-      if (el.fontFamilySelect) {
-        el.fontFamilySelect.value = family;
-      }
-      if (el.fontDropdownMenu) {
-        el.fontDropdownMenu.querySelectorAll('[data-font]').forEach((item) => {
-          const isActive = item.dataset.font === family;
-          item.classList.toggle('active', isActive);
-          const check = item.querySelector('.check-icon');
-          if (check) check.classList.toggle('hidden', !isActive);
-          if (isActive && el.fontDropdownLabel) {
-            el.fontDropdownLabel.textContent = item.querySelector('span').textContent;
-          }
-        });
-      }
-      localStorage.setItem('biblia_font_family', family);
+    function openSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.remove('hidden');
     }
 
-    // Atualizar visual do dropdown personalizado de versão
-    function syncVersionDropdown(versionKey) {
-      if (!el.versionDropdownMenu) return;
-      el.versionDropdownMenu.querySelectorAll('[data-version]').forEach((item) => {
-        const isActive = item.dataset.version === versionKey;
-        item.classList.toggle('active', isActive);
-        const check = item.querySelector('.check-icon');
-        if (check) check.classList.toggle('hidden', !isActive);
-        if (isActive && el.versionDropdownLabel) {
-          el.versionDropdownLabel.textContent = item.querySelector('span').textContent;
-        }
-      });
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.add('hidden');
     }
 
-    // Chave única de favorito para cada versículo
-    function getVerseKey(version, bookIndex, chapterIndex, verseNum) {
-      return `${version}:${bookIndex}:${chapterIndex}:${verseNum}`;
+    function switchSidebarTab(tab) {
+      const isBooks = tab === 'books';
+      document.getElementById('tabBooks').classList.toggle('active', isBooks);
+      document.getElementById('tabChapters').classList.toggle('active', !isBooks);
+      document.getElementById('booksPanel').classList.toggle('hidden', !isBooks);
+      document.getElementById('chaptersPanel').classList.toggle('hidden', isBooks);
+      if (!isBooks) renderChaptersGrid();
     }
 
-    // Atualizar contador de favoritos na barra lateral
-    function updateFavCount() {
-      if (el.favCount) {
-        el.favCount.textContent = state.favorites.length;
-      }
+    function updateFavBadge() {
+      document.getElementById('favCountBadge').textContent = state.favorites.length;
     }
 
-    // Adicionar ou remover versículo dos favoritos
-    function toggleFavorite(bookName, verseNum, verseText) {
-      const key = getVerseKey(state.version, state.bookIndex, state.chapterIndex, verseNum);
-      const existingIdx = state.favorites.findIndex((f) => f.key === key);
-
-      if (existingIdx >= 0) {
-        state.favorites.splice(existingIdx, 1);
+    function toggleFavorite(bookIndex, chapterIndex, verseIndex, text) {
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[bookIndex];
+      const id = `${state.version}:${bookIndex}:${chapterIndex}:${verseIndex}`;
+      const existing = state.favorites.findIndex(f => f.id === id);
+      if (existing >= 0) {
+        state.favorites.splice(existing, 1);
         showToast('Removido dos favoritos');
       } else {
         state.favorites.unshift({
-          key,
-          version: state.version,
-          versionLabel: VERSION_SOURCES[state.version].label,
-          bookIndex: state.bookIndex,
-          chapterIndex: state.chapterIndex,
-          verseNum,
-          reference: `${bookName} ${state.chapterIndex + 1}:${verseNum}`,
-          text: verseText,
+          id,
+          version: state.version.toUpperCase(),
+          bookIndex,
+          chapterIndex,
+          verseIndex,
+          ref: `${book.name} ${chapterIndex + 1}:${verseIndex + 1}`,
+          text
         });
-        showToast('Salvo nos favoritos!');
+        showToast('Adicionado aos favoritos');
       }
-
-      localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
-      updateFavCount();
+      saveState();
+      updateFavBadge();
       renderChapter();
     }
 
-    // Carregar JSON da versão selecionada (com cache em memória)
-    async function loadVersion(versionKey) {
-      state.version = versionKey;
-      localStorage.setItem('biblia_version', versionKey);
-      el.versionSelect.value = versionKey;
-      syncVersionDropdown(versionKey);
-
-      if (state.cache[versionKey]) {
-        el.loadingState.classList.add('hidden');
-        el.errorState.classList.add('hidden');
-        renderBooksList();
-        renderChaptersGrid();
-        renderChapter();
-        return;
-      }
-
-      el.loadingState.classList.remove('hidden');
-      el.errorState.classList.add('hidden');
-      el.readerCard.classList.add('hidden');
-      el.loadingText.textContent = `Carregando ${VERSION_SOURCES[versionKey].name}...`;
-
-      try {
-        const response = await fetch(VERSION_SOURCES[versionKey].url);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const text = await response.text();
-        const cleanText = text.replace(/^\uFEFF/, '');
-        const data = JSON.parse(cleanText);
-
-        if (!Array.isArray(data) || data.length === 0) {
-          throw new Error('Formato de arquivo inválido');
-        }
-
-        state.cache[versionKey] = data;
-        el.loadingState.classList.add('hidden');
-        if (state.bookIndex >= data.length) state.bookIndex = 0;
-        renderBooksList();
-        renderChaptersGrid();
-        renderChapter();
-      } catch (err) {
-        console.error('Erro ao carregar versão:', err);
-        el.loadingState.classList.add('hidden');
-        el.errorState.classList.remove('hidden');
-        el.errorMessage.textContent = `Não foi possível baixar ${VERSION_SOURCES[versionKey].name} (${err.message}).`;
-      }
-    }
-
-    // Renderizar lista de livros na barra lateral (com filtro ignorando acentuação)
-    function normalizeText(text) {
-      return text
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function renderBooksList() {
-      const bible = state.cache[state.version];
-      if (!bible) return;
-
-      const filter = el.bookFilterInput.value.trim();
-      const normalizedFilter = normalizeText(filter);
-      el.booksListContainer.innerHTML = '';
-
-      const createSection = (title, items) => {
-        if (items.length === 0) return;
-        const section = document.createElement('div');
-        const heading = document.createElement('h4');
-        heading.className = 'theme-muted px-2 pb-1 pt-1 text-[10px] font-bold uppercase tracking-wider';
-        heading.textContent = title;
-        section.appendChild(heading);
-
-        const list = document.createElement('div');
-        list.className = 'space-y-0.5';
-
-        items.forEach(({ book, idx }) => {
-          const btn = document.createElement('button');
-          btn.className = `sidebar-item flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs ${idx === state.bookIndex ? 'active' : ''}`;
-          btn.innerHTML = `
-            <span class="truncate">${book.name}</span>
-            <span class="text-[10px] opacity-70">${book.chapters.length}</span>
-          `;
-          btn.onclick = () => {
-            state.bookIndex = idx;
-            state.chapterIndex = 0;
-            el.searchInput.value = '';
-            el.searchResultsBox.classList.add('hidden');
-            el.btnClearSearch.classList.add('hidden');
-            renderBooksList();
-            renderChaptersGrid();
-            renderChapter();
-            switchSidebarTab('chapters');
-          };
-          list.appendChild(btn);
-        });
-
-        section.appendChild(list);
-        el.booksListContainer.appendChild(section);
-      };
-
-      const mapped = bible.map((book, idx) => ({ book, idx }));
-      const filtered = normalizedFilter
-        ? mapped.filter(({ book }) => normalizeText(book.name).includes(normalizedFilter))
-        : mapped;
-
-      const oldT = filtered.filter(({ idx }) => idx < 39);
-      const newT = filtered.filter(({ idx }) => idx >= 39);
-
-      createSection('Antigo Testamento (39)', oldT);
-      createSection('Novo Testamento (27)', newT);
-
-      if (filtered.length === 0) {
-        el.booksListContainer.innerHTML = `<p class="theme-muted p-4 text-center text-xs">Nenhum livro encontrado para "${filter}".</p>`;
-      }
-    }
-
-    // Renderizar grade de capítulos na barra lateral
-    function renderChaptersGrid() {
-      const bible = state.cache[state.version];
-      if (!bible) return;
-      const book = bible[state.bookIndex];
-      if (!book) return;
-
-      if (state.chapterIndex >= book.chapters.length) state.chapterIndex = 0;
-      el.sidebarBookName.textContent = book.name;
-      el.chaptersGrid.innerHTML = '';
-
-      book.chapters.forEach((_, idx) => {
-        const btn = document.createElement('button');
-        btn.className = `chapter-btn flex h-9 items-center justify-center rounded-lg border text-xs font-medium ${idx === state.chapterIndex ? 'active' : ''}`;
-        btn.textContent = idx + 1;
-        btn.onclick = () => {
-          state.chapterIndex = idx;
-          renderChaptersGrid();
-          renderChapter();
-          closeMobileSidebar();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-        el.chaptersGrid.appendChild(btn);
-      });
-    }
-
-    // Destacar termo de busca no texto
-    function highlightTerm(text, term) {
-      if (!term) return text;
-      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escaped})`, 'gi');
-      return text.replace(regex, '<mark class="search-hit">$1</mark>');
-    }
-
-    // Renderizar o capítulo atual (alinhado à esquerda e separado por versículos)
-    function renderChapter(scrollToVerse = null) {
-      const bible = state.cache[state.version];
-      if (!bible) return;
-
-      const book = bible[state.bookIndex];
-      const verses = book.chapters[state.chapterIndex];
-      const query = el.searchInput.value.trim();
-
-      localStorage.setItem('biblia_book_index', state.bookIndex);
-      localStorage.setItem('biblia_chapter_index', state.chapterIndex);
-
-      el.readerCard.classList.remove('hidden');
-      el.chapterVersionBadge.textContent = VERSION_SOURCES[state.version].label;
-      el.chapterTitle.textContent = `${book.name} ${state.chapterIndex + 1}`;
-      el.headerTitle.textContent = `${book.name} ${state.chapterIndex + 1}`;
-      el.headerVersionBadge.textContent = VERSION_SOURCES[state.version].label;
-      el.headerSubtitle.textContent = VERSION_SOURCES[state.version].name;
-      el.headerChapterLabel.textContent = `Cap. ${state.chapterIndex + 1} / ${book.chapters.length}`;
-      el.bottomProgress.textContent = `Cap. ${state.chapterIndex + 1} de ${book.chapters.length}`;
-
-      const isFirstChapter = state.bookIndex === 0 && state.chapterIndex === 0;
-      const isLastChapter =
-        state.bookIndex === bible.length - 1 && state.chapterIndex === book.chapters.length - 1;
-
-      el.btnPrevChapter.disabled = isFirstChapter;
-      el.btnNextChapter.disabled = isLastChapter;
-      el.btnHeaderPrevChapter.disabled = isFirstChapter;
-      el.btnHeaderNextChapter.disabled = isLastChapter;
-
-      el.versesContainer.innerHTML = '';
-
-      verses.forEach((verseText, vIdx) => {
-        const verseNum = vIdx + 1;
-        const key = getVerseKey(state.version, state.bookIndex, state.chapterIndex, verseNum);
-        const isFav = state.favorites.some((f) => f.key === key);
-
-        const row = document.createElement('div');
-        row.id = `verse-${verseNum}`;
-        row.className = `verse-item group relative flex cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-left sm:gap-3 sm:rounded-xl sm:px-3 ${isFav ? 'favorited' : ''}`;
-
-        const numSpan = document.createElement('span');
-        numSpan.className = 'mt-1 min-w-[1.25rem] select-none text-left font-sans text-xs font-extrabold text-blue-600 sm:min-w-[1.6rem]';
-        numSpan.textContent = verseNum;
-
-        const textSpan = document.createElement('p');
-        textSpan.className = 'flex-1 text-left';
-        textSpan.innerHTML = highlightTerm(verseText, query);
-
-        const actions = document.createElement('div');
-        actions.className = 'flex shrink-0 flex-col items-center gap-0.5 opacity-80 transition-opacity sm:ml-1 sm:opacity-0 sm:group-hover:opacity-100';
-
-        const btnFav = document.createElement('button');
-        btnFav.title = isFav ? 'Remover favorito' : 'Favoritar versículo';
-        btnFav.className = `rounded-lg p-1 text-sm hover:bg-black/5 sm:p-1.5 ${isFav ? 'text-amber-500' : 'theme-muted'}`;
-        btnFav.innerHTML = isFav ? '★' : '☆';
-        btnFav.onclick = (e) => {
-          e.stopPropagation();
-          toggleFavorite(book.name, verseNum, verseText);
-        };
-
-        const btnCopy = document.createElement('button');
-        btnCopy.title = 'Copiar versículo com referência';
-        btnCopy.className = 'theme-muted rounded-lg p-1 hover:bg-black/5 sm:p-1.5';
-        btnCopy.innerHTML = `<svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`;
-        btnCopy.onclick = (e) => {
-          e.stopPropagation();
-          const ref = `${book.name} ${state.chapterIndex + 1}:${verseNum} - ${VERSION_SOURCES[state.version].label}`;
-          copyText(`"${verseText}" (${ref})`);
-        };
-
-        actions.appendChild(btnFav);
-        actions.appendChild(btnCopy);
-
-        row.appendChild(numSpan);
-        row.appendChild(textSpan);
-        row.appendChild(actions);
-
-        row.addEventListener('click', () => {
-          toggleFavorite(book.name, verseNum, verseText);
-        });
-
-        el.versesContainer.appendChild(row);
-      });
-
-      if (scrollToVerse) {
-        const target = document.getElementById(`verse-${scrollToVerse}`);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-
-    // Buscar palavra/trecho em todo o livro atual
-    function runSearch() {
-      const term = el.searchInput.value.trim();
-      el.btnClearSearch.classList.toggle('hidden', term.length === 0);
-
-      if (term.length < 2) {
-        el.searchResultsBox.classList.add('hidden');
-        renderChapter();
-        return;
-      }
-
-      const bible = state.cache[state.version];
-      if (!bible) return;
-      const book = bible[state.bookIndex];
-      const lower = term.toLowerCase();
-      const hits = [];
-
-      book.chapters.forEach((verses, cIdx) => {
-        verses.forEach((text, vIdx) => {
-          if (text.toLowerCase().includes(lower)) {
-            hits.push({ chapterIndex: cIdx, verseNum: vIdx + 1, text });
-          }
-        });
-      });
-
-      el.searchResultsBox.classList.remove('hidden');
-      el.searchResultsTitle.textContent = `${hits.length} resultado(s) em ${book.name} para "${term}"`;
-      el.searchResultsList.innerHTML = '';
-
-      if (hits.length === 0) {
-        el.searchResultsList.innerHTML = `<p class="theme-muted text-sm">Nenhum versículo encontrado neste livro.</p>`;
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('Versículo copiado!'));
       } else {
-        hits.slice(0, 60).forEach((hit) => {
-          const item = document.createElement('button');
-          item.className = 'w-full rounded-xl border px-3 py-2 text-left text-sm transition hover:border-blue-500';
-          item.style.borderColor = 'var(--border-color)';
-          item.innerHTML = `
-            <span class="font-bold text-blue-600">${book.name} ${hit.chapterIndex + 1}:${hit.verseNum}</span>
-            <p class="mt-0.5 line-clamp-2 font-serif text-xs opacity-90">${highlightTerm(hit.text, term)}</p>
-          `;
-          item.onclick = () => {
-            state.chapterIndex = hit.chapterIndex;
-            renderChaptersGrid();
-            renderChapter(hit.verseNum);
-          };
-          el.searchResultsList.appendChild(item);
-        });
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Versículo copiado!');
       }
-
-      renderChapter();
     }
 
-    // Navegar entre capítulos
-    function goPrevChapter() {
-      const bible = state.cache[state.version];
-      if (!bible) return;
-      if (state.chapterIndex > 0) {
-        state.chapterIndex -= 1;
-      } else if (state.bookIndex > 0) {
-        state.bookIndex -= 1;
-        state.chapterIndex = bible[state.bookIndex].chapters.length - 1;
-        renderBooksList();
+    function shareVerse(title, text) {
+      if (navigator.share) {
+        navigator.share({ title, text }).catch(() => {});
+      } else {
+        copyText(text);
       }
-      renderChaptersGrid();
+    }
+
+    function goPrevChapter() {
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      if (state.chapterIndex > 0) {
+        state.chapterIndex--;
+      } else if (state.bookIndex > 0) {
+        state.bookIndex--;
+        state.chapterIndex = data[state.bookIndex].chapters.length - 1;
+      } else {
+        return;
+      }
+      saveState();
       renderChapter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function goNextChapter() {
-      const bible = state.cache[state.version];
-      if (!bible) return;
-      const book = bible[state.bookIndex];
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[state.bookIndex];
       if (state.chapterIndex < book.chapters.length - 1) {
-        state.chapterIndex += 1;
-      } else if (state.bookIndex < bible.length - 1) {
-        state.bookIndex += 1;
+        state.chapterIndex++;
+      } else if (state.bookIndex < data.length - 1) {
+        state.bookIndex++;
         state.chapterIndex = 0;
-        renderBooksList();
+      } else {
+        return;
       }
-      renderChaptersGrid();
+      saveState();
       renderChapter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Modal de favoritos
-    function openFavoritesModal() {
-      el.favListContainer.innerHTML = '';
+    function renderBooksList(filter = '') {
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const list = document.getElementById('booksList');
+      list.innerHTML = '';
+      const q = filter.trim().toLowerCase();
 
-      if (state.favorites.length === 0) {
-        el.favListContainer.innerHTML = `
-          <div class="py-10 text-center">
-            <p class="theme-muted text-sm">Você ainda não favoritou nenhum versículo.</p>
-            <p class="theme-muted mt-1 text-xs">Clique em qualquer versículo durante a leitura para salvá-lo aqui.</p>
-          </div>`;
+      const addSection = (title, start, end) => {
+        const filtered = [];
+        for (let i = start; i < end && i < data.length; i++) {
+          if (!q || data[i].name.toLowerCase().includes(q)) filtered.push({ book: data[i], index: i });
+        }
+        if (!filtered.length) return;
+
+        const label = document.createElement('p');
+        label.className = 'text-[11px] font-bold uppercase tracking-widest px-2.5 pt-4 pb-1.5 mb-1 border-b border-theme';
+        label.style.color = 'var(--accent)';
+        label.textContent = title;
+        list.appendChild(label);
+
+        filtered.forEach(({ book, index }) => {
+          const btn = document.createElement('button');
+          btn.className = 'sidebar-item w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between text-[17px] font-semibold transition hover:opacity-85';
+          if (index === state.bookIndex) btn.classList.add('active');
+          const badgeClass = index === state.bookIndex
+            ? 'min-w-[2.25rem] inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white'
+            : 'min-w-[2.25rem] inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold muted-bg text-muted';
+          btn.innerHTML = `<span>${book.name}</span><span class="${badgeClass}">${book.chapters.length}</span>`;
+          btn.addEventListener('click', () => {
+            state.bookIndex = index;
+            state.chapterIndex = 0;
+            saveState();
+            renderBooksList(document.getElementById('bookFilterInput').value);
+            switchSidebarTab('chapters');
+            renderChapter();
+          });
+          list.appendChild(btn);
+        });
+      };
+
+      addSection('Antigo Testamento', 0, 39);
+      addSection('Novo Testamento', 39, 66);
+    }
+
+    function renderChaptersGrid() {
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[state.bookIndex] || data[0];
+      document.getElementById('selectedBookName').textContent = book.name;
+      const grid = document.getElementById('chaptersGrid');
+      grid.innerHTML = '';
+
+      book.chapters.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'chapter-btn h-11 rounded-xl text-sm font-bold flex items-center justify-center';
+        if (idx === state.chapterIndex) btn.classList.add('active');
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => {
+          state.chapterIndex = idx;
+          saveState();
+          renderChapter();
+          renderChaptersGrid();
+          closeSidebar();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderChapter() {
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[state.bookIndex] || data[0];
+      if (state.chapterIndex >= book.chapters.length) state.chapterIndex = 0;
+      const verses = book.chapters[state.chapterIndex] || [];
+
+      const title = `${book.name} ${state.chapterIndex + 1}`;
+      document.getElementById('headerTitle').textContent = title;
+      document.getElementById('headerVersionText').textContent = state.version.toUpperCase();
+      document.querySelectorAll('.quick-version-btn').forEach(btn => {
+        const active = btn.dataset.quickVersion === state.version;
+        btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? '#ffffff' : 'var(--text-main)';
+      });
+
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('searchResults').classList.add('hidden');
+
+      const content = document.getElementById('chapterContent');
+      content.classList.remove('hidden');
+      content.innerHTML = '';
+
+      verses.forEach((text, idx) => {
+        const favId = `${state.version}:${state.bookIndex}:${state.chapterIndex}:${idx}`;
+        const isFav = state.favorites.some(f => f.id === favId);
+        const refLabel = `${book.name} ${state.chapterIndex + 1}:${idx + 1} - ${state.version.toUpperCase()}`;
+        const formatted = `"${text}" (${refLabel})`;
+
+        const row = document.createElement('div');
+        row.className = 'verse-row flex items-baseline gap-1.5 rounded-lg px-1.5 py-1.5' + (isFav ? ' favorited' : '');
+
+        const num = document.createElement('span');
+        num.className = 'verse-num';
+        num.textContent = idx + 1;
+
+        const p = document.createElement('p');
+        p.className = 'flex-1 m-0';
+        p.textContent = text;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-col gap-2.5 shrink-0 self-start';
+
+        const favBtn = document.createElement('button');
+        favBtn.className = 'p-2 rounded-lg text-lg leading-none hover:opacity-75 flex items-center justify-center';
+        favBtn.title = isFav ? 'Remover dos favoritos' : 'Favoritar versículo';
+        favBtn.textContent = isFav ? '★' : '☆';
+        favBtn.style.color = isFav ? '#eab308' : 'var(--text-muted)';
+        favBtn.addEventListener('click', () => toggleFavorite(state.bookIndex, state.chapterIndex, idx, text));
+
+        const shareBtn = document.createElement('button');
+        shareBtn.className = 'p-2 rounded-lg hover:opacity-75 flex items-center justify-center';
+        shareBtn.title = 'Compartilhar versículo';
+        shareBtn.style.color = 'var(--text-muted)';
+        shareBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
+        shareBtn.addEventListener('click', () => shareVerse(refLabel, formatted));
+
+        actions.appendChild(favBtn);
+        actions.appendChild(shareBtn);
+        row.appendChild(num);
+        row.appendChild(p);
+        row.appendChild(actions);
+        content.appendChild(row);
+      });
+
+      document.getElementById('btnPrevChapter').disabled = (state.bookIndex === 0 && state.chapterIndex === 0);
+      document.getElementById('btnNextChapter').disabled = (state.bookIndex === data.length - 1 && state.chapterIndex === book.chapters.length - 1);
+      applyFontSize();
+    }
+
+    function runBookSearch(query) {
+      const q = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('btnClearSearch');
+      clearBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        searchScope = 'book';
+        renderChapter();
+        return;
+      }
+
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const currentBook = data[state.bookIndex];
+      const results = [];
+
+      if (searchScope === 'all') {
+        for (let bIdx = 0; bIdx < data.length; bIdx++) {
+          const b = data[bIdx];
+          for (let cIdx = 0; cIdx < b.chapters.length; cIdx++) {
+            const verses = b.chapters[cIdx];
+            for (let vIdx = 0; vIdx < verses.length; vIdx++) {
+              const text = verses[vIdx];
+              if (text.toLowerCase().includes(q)) {
+                results.push({ bIdx, bookName: b.name, cIdx, vIdx, text });
+                if (results.length >= 100) break;
+              }
+            }
+            if (results.length >= 100) break;
+          }
+          if (results.length >= 100) break;
+        }
       } else {
-        state.favorites.forEach((fav) => {
-          const card = document.createElement('div');
-          card.className = 'rounded-xl border p-4 text-left';
-          card.style.borderColor = 'var(--border-color)';
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-blue-600">${fav.reference} (${fav.versionLabel})</span>
-              <div class="flex items-center gap-2">
-                <button class="btn-go text-xs font-medium text-blue-600 hover:underline">Abrir</button>
-                <button class="btn-copy text-xs font-medium theme-muted hover:underline">Copiar</button>
-                <button class="btn-del text-xs font-medium text-red-500 hover:underline">Remover</button>
-              </div>
-            </div>
-            <p class="mt-2 font-serif text-sm leading-relaxed">"${fav.text}"</p>
-          `;
+        currentBook.chapters.forEach((verses, cIdx) => {
+          verses.forEach((text, vIdx) => {
+            if (text.toLowerCase().includes(q)) {
+              results.push({ bIdx: state.bookIndex, bookName: currentBook.name, cIdx, vIdx, text });
+            }
+          });
+        });
+      }
 
-          card.querySelector('.btn-go').onclick = () => {
-            el.favModal.classList.add('hidden');
-            el.favModal.classList.remove('flex');
+      document.getElementById('chapterContent').classList.add('hidden');
+      const box = document.getElementById('searchResults');
+      box.classList.remove('hidden');
+      box.innerHTML = '';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2 px-1 mb-2 flex-wrap';
+      const countLabel = document.createElement('p');
+      countLabel.className = 'text-xs font-bold text-muted';
+      countLabel.textContent = searchScope === 'all'
+        ? `${results.length}${results.length === 100 ? '+' : ''} resultado(s) em toda a Bíblia`
+        : `${results.length} resultado(s) em ${currentBook.name}`;
+
+      const toggleScopeBtn = document.createElement('button');
+      toggleScopeBtn.type = 'button';
+      toggleScopeBtn.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border border-theme surface hover:opacity-85';
+      toggleScopeBtn.style.color = 'var(--accent)';
+      toggleScopeBtn.textContent = searchScope === 'all'
+        ? `Buscar só em ${currentBook.name}`
+        : 'Buscar em toda a Bíblia';
+      toggleScopeBtn.addEventListener('click', () => {
+        searchScope = searchScope === 'all' ? 'book' : 'all';
+        runBookSearch(query);
+      });
+
+      header.appendChild(countLabel);
+      header.appendChild(toggleScopeBtn);
+      box.appendChild(header);
+
+      if (!results.length) {
+        const empty = document.createElement('div');
+        empty.className = 'surface border border-theme rounded-2xl p-6 text-center text-sm text-muted space-y-2';
+        empty.textContent = searchScope === 'all'
+          ? 'Nenhum versículo encontrado na Bíblia com esse termo.'
+          : 'Nenhum versículo encontrado neste livro com esse termo.';
+        box.appendChild(empty);
+        return;
+      }
+
+      const safeQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safeQ})`, 'gi');
+
+      results.slice(0, 100).forEach(r => {
+        const card = document.createElement('button');
+        card.className = 'w-full text-left surface border border-theme rounded-2xl p-3.5 hover:opacity-90 transition';
+        const highlighted = r.text.replace(regex, '<mark class="search-highlight">$1</mark>');
+        card.innerHTML = `<p class="text-xs font-bold mb-1" style="color: var(--accent);">${r.bookName} ${r.cIdx + 1}:${r.vIdx + 1}</p><p class="text-sm leading-relaxed">${highlighted}</p>`;
+        card.addEventListener('click', () => {
+          state.bookIndex = r.bIdx;
+          state.chapterIndex = r.cIdx;
+          searchScope = 'book';
+          document.getElementById('mainSearchInput').value = '';
+          clearBtn.classList.add('hidden');
+          saveState();
+          renderChapter();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function openFavoritesModal() {
+      const modal = document.getElementById('favoritesModal');
+      const list = document.getElementById('favoritesList');
+      list.innerHTML = '';
+
+      if (!state.favorites.length) {
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">Você ainda não favoritou nenhum versículo.<br>Toque na ☆ ao lado de um versículo para salvar.</p>`;
+      } else {
+        state.favorites.forEach((fav, idx) => {
+          const item = document.createElement('div');
+          item.className = 'p-3.5 rounded-xl border border-theme muted-bg space-y-1.5';
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <button class="font-bold text-sm hover:underline" style="color: var(--accent);" data-go="${idx}">${fav.ref} (${fav.version})</button>
+              <button class="text-xs text-muted hover:opacity-70" data-remove="${idx}">Remover</button>
+            </div>
+            <p class="text-sm leading-relaxed">${fav.text}</p>
+          `;
+          item.querySelector('[data-go]').addEventListener('click', () => {
             state.bookIndex = fav.bookIndex;
             state.chapterIndex = fav.chapterIndex;
-            loadVersion(fav.version).then(() => renderChapter(fav.verseNum));
-          };
-
-          card.querySelector('.btn-copy').onclick = () => {
-            copyText(`"${fav.text}" (${fav.reference} - ${fav.versionLabel})`);
-          };
-
-          card.querySelector('.btn-del').onclick = () => {
-            state.favorites = state.favorites.filter((f) => f.key !== fav.key);
-            localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
-            updateFavCount();
+            saveState();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            closeSidebar();
+            renderChapter();
+          });
+          item.querySelector('[data-remove]').addEventListener('click', () => {
+            state.favorites.splice(idx, 1);
+            saveState();
+            updateFavBadge();
             openFavoritesModal();
             renderChapter();
-          };
-
-          el.favListContainer.appendChild(card);
+          });
+          list.appendChild(item);
         });
       }
 
-      el.favModal.classList.remove('hidden');
-      el.favModal.classList.add('flex');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    // Eventos
-    el.btnToggleSidebar.addEventListener('click', toggleSidebar);
-    el.btnCloseSidebarMobile.addEventListener('click', closeMobileSidebar);
-    el.sidebarOverlay.addEventListener('click', closeMobileSidebar);
-    el.btnHeaderPrevChapter.addEventListener('click', goPrevChapter);
-    el.btnHeaderNextChapter.addEventListener('click', goNextChapter);
-    el.btnHeaderChapterPicker.addEventListener('click', () => {
+    async function loadVersion(version) {
+      state.version = version;
+      saveState();
+
+      if (BIBLE_CACHE[version]) {
+        renderBooksList(document.getElementById('bookFilterInput').value);
+        renderChaptersGrid();
+        renderChapter();
+        return;
+      }
+
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('loadingText').textContent = `Carregando versão ${version.toUpperCase()}...`;
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('chapterContent').classList.add('hidden');
+
+      const url = VERSION_URLS[version];
+      try {
+        let data = null;
+
+        // Tenta carregar do Cache persistente primeiro (muito mais rápido)
+        if ('caches' in window) {
+          const cache = await caches.open('biblia-versoes-v1');
+          const cached = await cache.match(url);
+          if (cached) {
+            data = await cached.json();
+          } else {
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('Falha ao baixar versão');
+            await cache.put(url, resp.clone());
+            data = await resp.json();
+          }
+        } else {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('Falha ao baixar versão');
+          data = await resp.json();
+        }
+
+        BIBLE_CACHE[version] = data;
+        renderBooksList(document.getElementById('bookFilterInput').value);
+        renderChaptersGrid();
+        renderChapter();
+      } catch (err) {
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('errorState').classList.remove('hidden');
+        document.getElementById('errorMessage').textContent = 'Verifique sua conexão e toque em tentar novamente.';
+      }
+    }
+
+    // Eventos da interface
+    document.getElementById('btnOpenSidebar').addEventListener('click', openSidebar);
+    document.getElementById('btnHeaderTitle').addEventListener('click', () => {
+      openSidebar();
       switchSidebarTab('chapters');
-      if (window.innerWidth < 1024) {
-        el.sidebar.classList.remove('-translate-x-full');
-        el.sidebarOverlay.classList.remove('hidden');
-      } else if (!state.sidebarOpenDesktop) {
-        state.sidebarOpenDesktop = true;
-        el.sidebar.classList.remove('sidebar-collapsed');
-      }
     });
-    el.tabBooks.addEventListener('click', () => switchSidebarTab('books'));
-    el.tabChapters.addEventListener('click', () => switchSidebarTab('chapters'));
-    el.btnBackToBooks.addEventListener('click', () => switchSidebarTab('books'));
-    el.bookFilterInput.addEventListener('input', renderBooksList);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeSidebar);
+    document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
 
-    el.versionSelect.addEventListener('change', (e) => loadVersion(e.target.value));
-    el.btnPrevChapter.addEventListener('click', goPrevChapter);
-    el.btnNextChapter.addEventListener('click', goNextChapter);
-    el.btnRetry.addEventListener('click', () => loadVersion(state.version));
+    document.getElementById('tabBooks').addEventListener('click', () => switchSidebarTab('books'));
+    document.getElementById('tabChapters').addEventListener('click', () => switchSidebarTab('chapters'));
+    document.getElementById('btnBackToBooks').addEventListener('click', () => switchSidebarTab('books'));
 
-    el.searchInput.addEventListener('input', runSearch);
-    el.btnClearSearch.addEventListener('click', () => {
-      el.searchInput.value = '';
-      runSearch();
-    });
-    el.btnCloseSearch.addEventListener('click', () => {
-      el.searchResultsBox.classList.add('hidden');
+    document.getElementById('bookFilterInput').addEventListener('input', (e) => renderBooksList(e.target.value));
+    document.getElementById('bookFilterInput').addEventListener('focus', (e) => {
+      setTimeout(() => e.target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
     });
 
-    el.btnFontDec.addEventListener('click', () => applyFontSize(state.fontSize - 2));
-    el.btnFontInc.addEventListener('click', () => applyFontSize(state.fontSize + 2));
-    el.fontFamilySelect.addEventListener('change', (e) => applyFontFamily(e.target.value));
+    document.getElementById('btnRetry').addEventListener('click', () => loadVersion(state.version));
 
-    // Controle dos dropdowns personalizados (Versão e Estilo da Fonte)
-    function closeAllDropdowns() {
-      if (el.versionDropdownMenu) {
-        el.versionDropdownMenu.classList.add('hidden');
-        el.versionDropdownBtn.setAttribute('aria-expanded', 'false');
+    const headerVersionBtn = document.getElementById('headerVersion');
+    const headerVersionMenu = document.getElementById('headerVersionMenu');
+    headerVersionBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      headerVersionMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.quick-version-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        headerVersionMenu.classList.add('hidden');
+        if (btn.dataset.quickVersion !== state.version) {
+          loadVersion(btn.dataset.quickVersion);
+        }
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!headerVersionMenu.classList.contains('hidden') && !headerVersionMenu.contains(e.target) && !headerVersionBtn.contains(e.target)) {
+        headerVersionMenu.classList.add('hidden');
       }
-      if (el.fontDropdownMenu) {
-        el.fontDropdownMenu.classList.add('hidden');
-        el.fontDropdownBtn.setAttribute('aria-expanded', 'false');
-      }
-    }
+    });
 
-    if (el.versionDropdownBtn && el.versionDropdownMenu) {
-      el.versionDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = el.versionDropdownMenu.classList.contains('hidden');
-        closeAllDropdowns();
-        el.versionDropdownMenu.classList.toggle('hidden', !willOpen);
-        el.versionDropdownBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      });
+    document.getElementById('btnFontInc').addEventListener('click', () => {
+      if (state.fontSize < 30) { state.fontSize += 2; applyFontSize(); }
+    });
+    document.getElementById('btnFontDec').addEventListener('click', () => {
+      if (state.fontSize > 12) { state.fontSize -= 2; applyFontSize(); }
+    });
 
-      el.versionDropdownMenu.querySelectorAll('[data-version]').forEach((item) => {
-        item.addEventListener('click', () => {
-          loadVersion(item.dataset.version);
-          closeAllDropdowns();
-        });
-      });
-    }
-
-    if (el.fontDropdownBtn && el.fontDropdownMenu) {
-      el.fontDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = el.fontDropdownMenu.classList.contains('hidden');
-        closeAllDropdowns();
-        el.fontDropdownMenu.classList.toggle('hidden', !willOpen);
-        el.fontDropdownBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      });
-
-      el.fontDropdownMenu.querySelectorAll('[data-font]').forEach((item) => {
-        item.addEventListener('click', () => {
-          applyFontFamily(item.dataset.font);
-          closeAllDropdowns();
-        });
-      });
-    }
-
-    document.addEventListener('click', closeAllDropdowns);
-
-    document.querySelectorAll('.theme-btn').forEach((btn) => {
+    document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
     });
 
-    if (el.btnHeaderThemeToggle) {
-      el.btnHeaderThemeToggle.addEventListener('click', () => {
-        const isDark = state.theme === 'dark' || state.theme === 'amoled';
-        applyTheme(isDark ? 'light' : 'dark');
-      });
-    }
-
-    // Auto-ocultar barra superior ao rolar para baixo e exibir ao rolar para cima
-    // (Removido para manter a barra principal sempre fixa durante a leitura)
-    el.topHeader.classList.remove('header-hidden');
-
-    el.btnOpenFavs.addEventListener('click', openFavoritesModal);
-    el.btnCloseFavs.addEventListener('click', () => {
-      el.favModal.classList.add('hidden');
-      el.favModal.classList.remove('flex');
+    document.getElementById('btnQuickTheme').addEventListener('click', () => {
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
+      applyTheme(next);
     });
-    el.btnCloseFavsFooter.addEventListener('click', () => {
-      el.favModal.classList.add('hidden');
-      el.favModal.classList.remove('flex');
+
+    document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
+    document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
+
+    // Gestos de deslizar (swipe) para trocar de capítulo
+    const chapterEl = document.getElementById('chapterContent');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    chapterEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    chapterEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+        if (dx < 0) goNextChapter();
+        else goPrevChapter();
+      }
+    }, { passive: true });
+
+    document.getElementById('mainSearchInput').addEventListener('input', (e) => runBookSearch(e.target.value));
+    document.getElementById('btnClearSearch').addEventListener('click', () => {
+      const input = document.getElementById('mainSearchInput');
+      input.value = '';
+      runBookSearch('');
+      input.focus();
     });
-    el.btnClearAllFavs.addEventListener('click', () => {
-      state.favorites = [];
-      localStorage.setItem('biblia_favorites', '[]');
-      updateFavCount();
-      openFavoritesModal();
-      renderChapter();
-      showToast('Favoritos limpos');
+
+    const btnScrollTop = document.getElementById('btnScrollTop');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 320;
+      btnScrollTop.classList.toggle('opacity-0', !show);
+      btnScrollTop.classList.toggle('pointer-events-none', !show);
+      btnScrollTop.classList.toggle('opacity-100', show);
+    }, { passive: true });
+    btnScrollTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnOpenFavorites').addEventListener('click', openFavoritesModal);
+    document.getElementById('btnCloseFavorites').addEventListener('click', () => {
+      const modal = document.getElementById('favoritesModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('favoritesModal').addEventListener('click', (e) => {
+      if (e.target.id === 'favoritesModal') {
+        e.target.classList.add('hidden');
+        e.target.classList.remove('flex');
+      }
     });
 
     // Inicialização
-    // Registra o manifest.json dinâmico e ícone para instalação como app (PWA)
-    (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3b82f6"/>
-            <stop offset="100%" stop-color="#1d4ed8"/>
-          </linearGradient>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde68a"/>
-            <stop offset="50%" stop-color="#eab308"/>
-            <stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-          <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#e2e8f0"/>
-            <stop offset="12%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#f8fafc"/>
-          </linearGradient>
-          <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
-            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.35"/>
-          </filter>
-        </defs>
-        <!-- Fundo azul arredondado -->
-        <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
-        <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="6"/>
-        <!-- Livro (Bíblia branca) -->
-        <g filter="url(#shadow)">
-          <!-- Contracapa / lateral das páginas -->
-          <rect x="148" y="108" width="224" height="296" rx="22" fill="#e2e8f0"/>
-          <!-- Páginas douradas -->
-          <rect x="150" y="346" width="210" height="48" rx="14" fill="#d9b978"/>
-          <path d="M160 362h192M160 374h192M160 384h192" stroke="#b08b43" stroke-width="2" opacity="0.6"/>
-          <!-- Marcador de página dourado -->
-          <path d="M192 380h26v46l-13-10-13 10z" fill="url(#goldGrad)"/>
-          <!-- Capa frontal branca -->
-          <rect x="140" y="96" width="218" height="278" rx="20" fill="url(#coverGrad)"/>
-          <!-- Vinco da lombada -->
-          <rect x="164" y="96" width="4" height="278" fill="#cbd5e1" opacity="0.7"/>
-          <!-- Ornamento superior -->
-          <path d="M210 140h32M278 140h32" stroke="#c29b48" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="260" cy="140" r="4" fill="#c29b48"/>
-          <!-- Cruz dourada central -->
-          <path d="M248 170h24v46h42v24h-42v76h-24v-76h-42v-24h42z" fill="url(#goldGrad)" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Ornamento inferior -->
-          <path d="M210 342h32M278 342h32" stroke="#c29b48" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="260" cy="342" r="4" fill="#c29b48"/>
-        </g>
-      </svg>`;
-      const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
-
-      const appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      appleIcon.href = iconUrl;
-      document.head.appendChild(appleIcon);
-
-      const favicon = document.createElement('link');
-      favicon.rel = 'icon';
-      favicon.type = 'image/svg+xml';
-      favicon.href = iconUrl;
-      document.head.appendChild(favicon);
-
-      const manifest = {
-        name: 'Bíblia Sagrada — Leitura Pessoal',
-        short_name: 'Bíblia',
-        description: 'Aplicativo pessoal de leitura da Bíblia Sagrada em português.',
-        start_url: window.location.href,
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#0f172a',
-        theme_color: '#2563eb',
-        icons: [
-          {
-            src: iconUrl,
-            sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
-          },
-        ],
-      };
-
-      try {
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(blob);
-        document.head.appendChild(manifestLink);
-      } catch (e) {
-        console.warn('Não foi possível gerar o manifest dinâmico:', e);
-      }
-    })();
-
     applyTheme(state.theme);
-    applyFontSize(state.fontSize);
-    applyFontFamily(state.fontFamily);
-    updateFavCount();
+    applyFontSize();
+    updateFavBadge();
     loadVersion(state.version);
   </script>
 </body>
 </html>
+```
