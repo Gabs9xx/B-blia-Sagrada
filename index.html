@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bíblia Sagrada</title>
-  <meta name="theme-color" content="#2563eb" />
+  <meta id="themeColorMeta" name="theme-color" content="#f1f5f9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta id="appleStatusBarMeta" name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bíblia" />
 
   <!-- Ícone oficial (SVG otimizado com margem de segurança para Android/iOS) -->
@@ -84,7 +84,7 @@
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       font-family: 'Lora', Georgia, serif;
       background-color: var(--bg-page);
       color: var(--text-main);
@@ -219,15 +219,10 @@
       </button>
     </div>
 
-    <!-- Controles: Tamanho da Fonte, Favoritos e Cor da Página -->
+    <!-- Controles: Favoritos e Cor da Página -->
     <div class="p-3.5 border-b border-theme space-y-2.5">
       <div class="flex items-center gap-2">
-        <div class="flex items-center border border-theme rounded-xl overflow-hidden surface h-10 shrink-0">
-          <button id="btnFontDec" class="px-3 h-full text-base font-bold hover:opacity-70" title="Diminuir fonte" aria-label="Diminuir fonte">A-</button>
-          <span id="fontSizeLabel" class="px-1.5 text-sm font-semibold text-muted select-none">18</span>
-          <button id="btnFontInc" class="px-3 h-full text-base font-bold hover:opacity-70" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
-        </div>
-        <button id="btnOpenFavorites" class="flex-1 h-10 flex items-center justify-center gap-1.5 px-3 rounded-xl border border-theme surface text-[15px] font-semibold hover:opacity-85">
+        <button id="btnOpenFavorites" class="w-full h-10 flex items-center justify-center gap-1.5 px-3 rounded-xl border border-theme surface text-[15px] font-semibold hover:opacity-85">
           <span>⭐</span>
           <span>Favoritos</span>
           <span id="favCountBadge" class="px-1.5 py-0.5 text-xs rounded-full muted-bg font-bold">0</span>
@@ -290,13 +285,20 @@
   <!-- Cabeçalho Principal -->
   <header class="sticky top-0 z-30 surface-bar border-b border-theme backdrop-blur-md">
     <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-between gap-2 relative">
-      <button id="btnOpenSidebar" class="h-9 w-9 rounded-xl border border-theme muted-bg flex items-center justify-center shrink-0" aria-label="Abrir menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnOpenSidebar" class="h-9 w-9 rounded-xl border border-theme muted-bg flex items-center justify-center shrink-0" aria-label="Abrir menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center border border-theme rounded-xl overflow-hidden muted-bg h-9 shrink-0">
+          <button id="btnQuickFontDec" type="button" class="px-2 h-full text-xs font-bold hover:opacity-75 transition" title="Diminuir fonte" aria-label="Diminuir fonte">A-</button>
+          <span class="w-px h-4 bg-current opacity-20"></span>
+          <button id="btnQuickFontInc" type="button" class="px-2 h-full text-xs font-bold hover:opacity-75 transition" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+        </div>
+      </div>
 
-      <button id="btnHeaderTitle" class="absolute left-1/2 -translate-x-1/2 max-w-[46%] font-bold text-lg sm:text-xl truncate px-2 py-0.5 rounded-lg hover:opacity-80 text-center">
+      <button id="btnHeaderTitle" class="absolute left-1/2 -translate-x-1/2 max-w-[36%] sm:max-w-[46%] font-bold text-lg sm:text-xl truncate px-2 py-0.5 rounded-lg hover:opacity-80 text-center">
         <span id="headerTitle">Gênesis 1</span>
       </button>
 
@@ -335,7 +337,7 @@
       <svg class="w-4 h-4 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
       </svg>
-      <input id="mainSearchInput" type="search" placeholder="Buscar palavra ou versículo neste livro..." class="w-full pl-8 pr-7 py-1.5 rounded-xl border border-theme surface text-[13px] focus:outline-none shadow-sm" />
+      <input id="mainSearchInput" type="search" placeholder="Buscar palavra ou versículo..." class="w-full pl-8 pr-7 py-1.5 rounded-xl border border-theme surface text-[13px] focus:outline-none shadow-sm" />
       <button id="btnClearSearch" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-muted text-sm font-bold px-1">✕</button>
     </div>
 
@@ -542,11 +544,27 @@
 
     function applyTheme(theme) {
       state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
       document.body.setAttribute('data-theme', theme);
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme && THEME_COLORS[theme]) {
-        metaTheme.setAttribute('content', THEME_COLORS[theme]);
+      const barColor = THEME_COLORS[theme] || '#e2e8f0';
+      document.documentElement.style.backgroundColor = barColor;
+      document.documentElement.style.colorScheme = theme === 'black' ? 'dark' : 'light';
+
+      // Recria a meta theme-color para forçar o Chrome/Android a atualizar a barra de status
+      const oldMeta = document.getElementById('themeColorMeta') || document.querySelector('meta[name="theme-color"]');
+      if (oldMeta) oldMeta.remove();
+      const newMeta = document.createElement('meta');
+      newMeta.id = 'themeColorMeta';
+      newMeta.name = 'theme-color';
+      newMeta.content = barColor;
+      document.head.appendChild(newMeta);
+
+      // Atualiza barra de status no iOS
+      const appleStatus = document.getElementById('appleStatusBarMeta');
+      if (appleStatus) {
+        appleStatus.setAttribute('content', theme === 'black' ? 'black-translucent' : 'default');
       }
+
       document.querySelectorAll('.theme-btn').forEach(btn => {
         const isActive = btn.dataset.setTheme === theme;
         btn.classList.toggle('active', isActive);
@@ -555,7 +573,8 @@
     }
 
     function applyFontSize() {
-      document.getElementById('fontSizeLabel').textContent = state.fontSize;
+      const fontLabel = document.getElementById('fontSizeLabel');
+      if (fontLabel) fontLabel.textContent = state.fontSize;
       const content = document.getElementById('chapterContent');
       content.style.fontSize = state.fontSize + 'px';
       content.style.lineHeight = '1.85';
@@ -777,7 +796,7 @@
         p.textContent = text;
 
         const actions = document.createElement('div');
-        actions.className = 'flex flex-col gap-2.5 shrink-0 self-start';
+        actions.className = 'flex flex-col gap-2.5 shrink-0 self-center';
 
         const favBtn = document.createElement('button');
         favBtn.className = 'p-2 rounded-lg text-lg leading-none hover:opacity-75 flex items-center justify-center';
@@ -1040,10 +1059,10 @@
       }
     });
 
-    document.getElementById('btnFontInc').addEventListener('click', () => {
+    document.getElementById('btnQuickFontInc').addEventListener('click', () => {
       if (state.fontSize < 30) { state.fontSize += 2; applyFontSize(); }
     });
-    document.getElementById('btnFontDec').addEventListener('click', () => {
+    document.getElementById('btnQuickFontDec').addEventListener('click', () => {
       if (state.fontSize > 12) { state.fontSize -= 2; applyFontSize(); }
     });
 
