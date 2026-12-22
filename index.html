@@ -128,8 +128,8 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Cabeçalho fixo -->
-  <header class="bar-bg border-b border-theme sticky top-0 z-30 px-2.5 py-2">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+  <header class="bar-bg border-b border-theme sticky top-0 z-30 px-2.5 sm:px-4 lg:px-6 py-2">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btnOpenSidebar" aria-label="Abrir menu" class="w-10 h-10 rounded-xl border border-theme muted-bg flex items-center justify-center hover:opacity-85 active:scale-95 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -162,8 +162,8 @@
   </header>
 
   <!-- Barra de busca -->
-  <div id="searchBarWrap" class="bar-bg border-b border-theme px-3 py-2">
-    <div class="max-w-3xl mx-auto">
+  <div id="searchBarWrap" class="bar-bg border-b border-theme px-3 sm:px-4 lg:px-6 py-2">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto">
       <div class="relative">
         <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
@@ -179,7 +179,7 @@
   </div>
 
   <!-- Área principal de leitura -->
-  <main class="flex-1 w-full max-w-3xl mx-auto px-1.5 sm:px-3 py-2 pb-20">
+  <main class="flex-1 w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-1.5 sm:px-4 lg:px-6 py-2 sm:py-4 pb-28 sm:pb-32">
     <div id="loadingState" class="surface border border-theme rounded-2xl p-8 text-center">
       <p class="text-sm text-muted font-semibold">Carregando Bíblia Sagrada...</p>
     </div>
@@ -191,14 +191,14 @@
       </button>
     </div>
 
-    <div id="searchResults" class="hidden surface border border-theme rounded-2xl p-2 sm:p-3 space-y-2"></div>
+    <div id="searchResults" class="hidden surface border border-theme rounded-2xl p-2 sm:p-4 lg:p-5 space-y-2"></div>
 
-    <article id="chapterContent" class="hidden surface border border-theme rounded-2xl px-2 py-3 sm:px-4 sm:py-4 reading-text shadow-sm"></article>
+    <article id="chapterContent" class="hidden surface border border-theme rounded-2xl px-2 py-3 sm:px-6 sm:py-5 lg:px-8 lg:py-6 reading-text shadow-sm"></article>
   </main>
 
   <!-- Barra inferior fixa Anterior / Próximo -->
-  <footer class="bar-bg border-t border-theme fixed bottom-0 left-0 right-0 z-20 px-2.5 py-2">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+  <footer class="bar-bg border-t border-theme fixed bottom-0 left-0 right-0 z-20 px-2.5 sm:px-4 lg:px-6 py-2">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto flex items-center justify-between gap-2">
       <button id="btnPrevChapter" type="button" class="flex-1 py-2.5 px-4 rounded-xl border border-theme muted-bg font-bold text-sm hover:opacity-85 active:scale-95 transition disabled:opacity-40">
         ← Anterior
       </button>
@@ -354,6 +354,62 @@
     ];
 
     const HARPA_CHORUS_OVERRIDES = {};
+
+    // Configuração de áudio da Harpa Cristã (Google Drive inicial / fácil de trocar depois)
+    // 1) Para testar via Google Drive: cole o ID do arquivo compartilhado como "Qualquer pessoa com o link"
+    //    Exemplo: se o link for https://drive.google.com/file/d/1ABC123xyz/view, o ID é '1ABC123xyz'
+    const HARPA_AUDIO_MAP = {
+      // 1: 'COLE_AQUI_O_ID_DO_GOOGLE_DRIVE',
+      // 2: 'https://drive.google.com/uc?export=download&id=OUTRO_ID'
+    };
+
+    // 2) Quando migrar para hospedagem definitiva (ex.: Cloudflare R2, GitHub Pages, Internet Archive):
+    //    basta preencher a URL base abaixo (ex.: 'https://pub-XXXXXX.r2.dev/')
+    //    e o app buscará automaticamente `${HARPA_AUDIO_BASE_URL}001.mp3`, `002.mp3`, etc.
+    const HARPA_AUDIO_BASE_URL = 'https://pub-2328327345424d27a77ad246794cbaf6.r2.dev/';
+
+    function formatHymnNumber(hymnNum) {
+      return String(hymnNum).padStart(3, '0');
+    }
+
+    function getHymnAudioUrl(hymnNum) {
+      const entry = HARPA_AUDIO_MAP[hymnNum];
+      if (entry) {
+        if (/^https?:\/\//i.test(entry)) {
+          // Converte link de visualização do Drive em link direto de áudio, se necessário
+          const driveMatch = entry.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          if (driveMatch && entry.includes('drive.google.com')) {
+            return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+          }
+          return entry;
+        }
+        return `https://drive.google.com/uc?export=download&id=${entry}`;
+      }
+      if (HARPA_AUDIO_BASE_URL) {
+        const padded = formatHymnNumber(hymnNum);
+        return `${HARPA_AUDIO_BASE_URL.replace(/\/$/, '')}/${padded}.mp3`;
+      }
+      return '';
+    }
+
+    function formatAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    let currentAudioEl = null;
+
+    function stopCurrentHymnAudio() {
+      if (currentAudioEl) {
+        try {
+          currentAudioEl.pause();
+          currentAudioEl.src = '';
+        } catch (_) {}
+        currentAudioEl = null;
+      }
+    }
 
     let HARPA_CACHE = null;
     let currentMode = 'bible';
@@ -949,6 +1005,7 @@
     }
 
     function renderChapter(highlightVerseIdx = -1) {
+      stopCurrentHymnAudio();
       currentMode = 'bible';
       syncSearchBarVisibility();
       const data = BIBLE_CACHE[state.version];
@@ -991,7 +1048,7 @@
         });
 
         const actions = document.createElement('div');
-        actions.className = 'flex flex-col items-center gap-1 self-center shrink-0 pl-0.5';
+        actions.className = 'flex flex-col sm:flex-row items-center gap-1 self-center shrink-0 pl-0.5 sm:pl-2';
 
         const fav = isFavorited(state.bookIndex, state.chapterIndex, vIdx);
         const btnFav = document.createElement('button');
@@ -1170,7 +1227,8 @@
         const badgeClass = active
           ? 'min-w-[2.4rem] inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white shrink-0'
           : 'min-w-[2.4rem] inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold muted-bg text-muted shrink-0';
-        btn.innerHTML = `<span class="${badgeClass}">${h.num}</span><span class="truncate">${title}</span>`;
+        const formattedNum = formatHymnNumber(h.num);
+        btn.innerHTML = `<span class="${badgeClass}">${formattedNum}</span><span class="truncate">${title}</span>`;
         btn.addEventListener('click', () => {
           renderHymn(h);
           renderHarpaList(document.getElementById('harpaFilterInput').value);
@@ -1182,11 +1240,13 @@
     }
 
     function renderHymn(h) {
+      stopCurrentHymnAudio();
       currentMode = 'harpa';
       currentHymnNumber = h.num;
       syncSearchBarVisibility();
+      const formattedNum = formatHymnNumber(h.num);
       const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
-      document.getElementById('headerTitle').textContent = `Hino ${h.num}`;
+      document.getElementById('headerTitle').textContent = `Hino ${formattedNum}`;
       document.getElementById('headerVersionText').textContent = 'HC';
 
       document.getElementById('loadingState').classList.add('hidden');
@@ -1199,8 +1259,7 @@
 
       const header = document.createElement('div');
       header.className = 'flex items-start justify-between gap-2 pb-3 mb-3 border-b border-theme';
-      header.innerHTML = `<div><p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Harpa Cristã • ${h.num}</p><h1 class="text-xl sm:text-2xl font-bold leading-snug mt-0.5">${cleanTitle}</h1></div>`;
-
+      header.innerHTML = `<div><p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Harpa Cristã • ${formattedNum}</p><h1 class="text-xl sm:text-2xl font-bold leading-snug mt-0.5">${cleanTitle}</h1></div>`;
       const headerActions = document.createElement('div');
       headerActions.className = 'flex items-center gap-1.5 shrink-0';
 
@@ -1238,6 +1297,103 @@
       headerActions.appendChild(shareBtn);
       header.appendChild(headerActions);
       content.appendChild(header);
+
+      // Player de áudio do hino
+      const audioUrl = getHymnAudioUrl(h.num);
+      const playerWrap = document.createElement('div');
+      playerWrap.className = 'mb-4 p-3 rounded-2xl border border-theme muted-bg space-y-2';
+
+      if (audioUrl) {
+        const audio = new Audio(audioUrl);
+        audio.preload = 'metadata';
+        currentAudioEl = audio;
+
+        playerWrap.innerHTML = `
+          <div class="flex items-center gap-3">
+            <button type="button" id="btnHymnPlay" aria-label="Tocar ou pausar hino" class="w-10 h-10 rounded-full text-white flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition shadow-sm" style="background-color: var(--accent);">
+              <svg id="iconHymnPlay" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconHymnPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold text-muted">
+                <span id="hymnAudioStatus">Pronto para tocar</span>
+                <span><span id="hymnAudioCur">0:00</span> / <span id="hymnAudioDur">0:00</span></span>
+              </div>
+              <input id="hymnAudioSeek" type="range" min="0" max="100" value="0" step="0.1" class="w-full h-1.5 rounded-lg cursor-pointer accent-blue-600" />
+            </div>
+          </div>
+        `;
+
+        const btnPlay = playerWrap.querySelector('#btnHymnPlay');
+        const iconPlay = playerWrap.querySelector('#iconHymnPlay');
+        const iconPause = playerWrap.querySelector('#iconHymnPause');
+        const statusEl = playerWrap.querySelector('#hymnAudioStatus');
+        const curEl = playerWrap.querySelector('#hymnAudioCur');
+        const durEl = playerWrap.querySelector('#hymnAudioDur');
+        const seekEl = playerWrap.querySelector('#hymnAudioSeek');
+
+        const syncPlayIcons = () => {
+          const playing = !audio.paused && !audio.ended;
+          iconPlay.classList.toggle('hidden', playing);
+          iconPause.classList.toggle('hidden', !playing);
+        };
+
+        btnPlay.addEventListener('click', async () => {
+          if (audio.paused) {
+            statusEl.textContent = 'Carregando áudio...';
+            try {
+              await audio.play();
+              statusEl.textContent = 'Tocando agora';
+            } catch (_) {
+              statusEl.textContent = 'Não foi possível reproduzir (verifique se o bucket/link é público)';
+            }
+          } else {
+            audio.pause();
+            statusEl.textContent = 'Pausado';
+          }
+          syncPlayIcons();
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+          durEl.textContent = formatAudioTime(audio.duration);
+          if (audio.paused) statusEl.textContent = 'Pronto para tocar';
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          curEl.textContent = formatAudioTime(audio.currentTime);
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            seekEl.value = String((audio.currentTime / audio.duration) * 100);
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          statusEl.textContent = 'Finalizado';
+          seekEl.value = '0';
+          syncPlayIcons();
+        });
+
+        audio.addEventListener('error', () => {
+          statusEl.textContent = 'Erro ao carregar áudio deste hino';
+          syncPlayIcons();
+        });
+
+        seekEl.addEventListener('input', () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (parseFloat(seekEl.value) / 100) * audio.duration;
+          }
+        });
+      } else {
+        playerWrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs text-muted">
+            <span class="flex items-center gap-2 font-semibold">
+              <span class="inline-flex w-7 h-7 rounded-full items-center justify-center surface border border-theme">♪</span>
+              Áudio não configurado para este hino.
+            </span>
+          </div>
+        `;
+      }
+
+      content.appendChild(playerWrap);
 
       const wrapper = document.createElement('div');
       wrapper.className = 'space-y-4';
