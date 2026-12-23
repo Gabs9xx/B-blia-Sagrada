@@ -2122,4 +2122,219 @@
     }
 
     function openFavoritesModal() {
-      const list = docume
+      const list = document.getElementById('favoritesList');
+      list.innerHTML = '';
+
+      document.querySelectorAll('.fav-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.favFilter === favoritesFilter);
+      });
+
+      const filteredFavorites = state.favorites
+        .map((f, idx) => ({ f, idx }))
+        .filter(({ f }) => {
+          if (favoritesFilter === 'bible') return f.type !== 'harpa';
+          if (favoritesFilter === 'harpa') return f.type === 'harpa';
+          return true;
+        });
+
+      if (!filteredFavorites.length) {
+        const emptyMsg = favoritesFilter === 'bible'
+          ? 'Nenhum versículo da Bíblia favoritado ainda.'
+          : favoritesFilter === 'harpa'
+            ? 'Nenhum hino da Harpa favoritado ainda.'
+            : 'Nenhum item favoritado ainda.';
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">${escapeHtml(emptyMsg)}</p>`;
+      } else {
+        filteredFavorites.forEach(({ f, idx }) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl border border-theme muted-bg space-y-1.5';
+          const titleLabel = f.type === 'harpa'
+            ? `${f.bookName || 'Hino'} (${f.version || 'HC'})`
+            : `${f.bookName || 'Livro'} ${(f.chapIdx ?? 0) + 1}:${(f.verseIdx ?? 0) + 1} (${f.version || 'NVI'})`;
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+
+          const goBtn = document.createElement('button');
+          goBtn.type = 'button';
+          goBtn.className = 'text-xs font-bold hover:underline text-left';
+          goBtn.style.color = 'var(--accent)';
+          goBtn.textContent = titleLabel;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-xs text-muted hover:opacity-80 shrink-0 px-1.5 py-0.5 rounded-lg';
+          delBtn.textContent = 'Remover';
+
+          const textEl = document.createElement('p');
+          textEl.className = 'text-sm leading-snug cursor-pointer';
+          textEl.textContent = f.text || '';
+
+          topRow.appendChild(goBtn);
+          topRow.appendChild(delBtn);
+          card.appendChild(topRow);
+          card.appendChild(textEl);
+
+          const goToFavorite = async () => {
+            document.getElementById('favoritesModal').classList.add('hidden');
+            closeSidebar();
+            if (f.type === 'harpa') {
+              if (!HARPA_CACHE) await loadHarpa();
+              const hymn = HARPA_CACHE && HARPA_CACHE.find(x => x.num === f.hymnNum);
+              if (hymn) renderHymn(hymn);
+            } else {
+              currentMode = 'bible';
+              state.bookIndex = f.bookIdx ?? 0;
+              state.chapterIndex = f.chapIdx ?? 0;
+              savePosition();
+              if (!BIBLE_CACHE[state.version]) {
+                await initBible();
+              }
+              renderBooksList(document.getElementById('bookFilterInput').value);
+              renderChaptersGrid();
+              renderChapter(f.verseIdx ?? -1);
+            }
+          };
+
+          goBtn.addEventListener('click', goToFavorite);
+          textEl.addEventListener('click', goToFavorite);
+
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.favorites.splice(idx, 1);
+            localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
+            updateFavoritesCount();
+            openFavoritesModal();
+            if (currentMode === 'bible') {
+              renderChapter();
+            } else if (currentMode === 'harpa' && HARPA_CACHE) {
+              const hymn = HARPA_CACHE.find(x => x.num === currentHymnNumber);
+              if (hymn) renderHymn(hymn);
+            }
+          });
+          list.appendChild(card);
+        });
+      }
+      document.getElementById('favoritesModal').classList.remove('hidden');
+    }
+
+    // Event Listeners
+    document.getElementById('btnOpenSidebar').addEventListener('click', openSidebar);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeSidebar);
+    document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
+    document.getElementById('btnHeaderTitle').addEventListener('click', openQuickChapterModal);
+
+    // Configurações e Acordeão
+    document.getElementById('btnOpenSettings').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseSettingsModal').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const content = btn.nextElementSibling;
+        if (content) content.classList.toggle('hidden', expanded);
+      });
+    });
+
+    document.getElementById('btnCloseCompareModal').addEventListener('click', () => {
+      document.getElementById('compareModal').classList.add('hidden');
+    });
+    document.getElementById('btnCloseQuickChapter').addEventListener('click', () => {
+      document.getElementById('quickChapterModal').classList.add('hidden');
+    });
+    document.getElementById('btnQuickOpenBooks').addEventListener('click', () => {
+      document.getElementById('quickChapterModal').classList.add('hidden');
+      openSidebar();
+      switchSidebarTab('books');
+    });
+
+    document.getElementById('btnHeaderFontDec').addEventListener('click', () => { state.fontSize -= 2; applyFontSize(); });
+    document.getElementById('btnHeaderFontInc').addEventListener('click', () => { state.fontSize += 2; applyFontSize(); });
+
+    document.getElementById('btnCycleTheme').addEventListener('click', () => {
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
+      applyTheme(next);
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+    });
+
+    document.getElementById('btnVersion').addEventListener('click', () => {
+      document.getElementById('versionModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseVersionModal').addEventListener('click', () => {
+      document.getElementById('versionModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.version-choice').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.version = btn.dataset.version;
+        savePosition();
+        document.getElementById('versionModal').classList.add('hidden');
+        await initBible();
+      });
+    });
+
+    document.getElementById('btnOpenFavorites').addEventListener('click', openFavoritesModal);
+    document.getElementById('btnCloseFavoritesModal').addEventListener('click', () => {
+      document.getElementById('favoritesModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.fav-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        favoritesFilter = btn.dataset.favFilter || 'all';
+        openFavoritesModal();
+      });
+    });
+
+    document.getElementById('tabBooks').addEventListener('click', () => switchSidebarTab('books'));
+    document.getElementById('tabChapters').addEventListener('click', () => switchSidebarTab('chapters'));
+    document.getElementById('tabHarpa').addEventListener('click', () => switchSidebarTab('harpa'));
+
+    document.getElementById('bookFilterInput').addEventListener('input', (e) => renderBooksList(e.target.value));
+    document.getElementById('harpaFilterInput').addEventListener('input', (e) => renderHarpaList(e.target.value));
+    const searchInputEl = document.getElementById('searchInput');
+    let searchDebounceTimer = null;
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => performSearch(val), 180);
+      });
+    }
+    const btnClearSearchEl = document.getElementById('btnClearSearch');
+    if (btnClearSearchEl) {
+      btnClearSearchEl.addEventListener('click', () => {
+        if (searchInputEl) searchInputEl.value = '';
+        performSearch('');
+      });
+    }
+
+    document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
+    document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
+
+    const btnScrollTop = document.getElementById('btnScrollTop');
+    function toggleScrollTopBtn() {
+      if (!btnScrollTop) return;
+      btnScrollTop.classList.toggle('hidden', window.scrollY < 260);
+    }
+    window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+    if (btnScrollTop) {
+      btnScrollTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    toggleScrollTopBtn();
+    applyTheme(state.theme);
+    setupHighResAppIcon();
+    applyFontSize();
+    updateFavoritesCount();
+    initBible();
+  </script>
+</body>
+</html>
+```
