@@ -2868,10 +2868,82 @@
     }
 
     async function sendVerseNotification(manual = false) {
-      if (!('Notification' in window)) {
-        if (manual) showToast('Notificações não suportadas neste navegador');
+      const ref = pickRandomVerseRef();
+      if (!ref) {
+        if (manual) showToast('Aguarde a Bíblia carregar');
         return;
       }
+
+      const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
+      const body = ref.text.length > 160 ? ref.text.slice(0, 157) + '...' : ref.text;
+
+      // 1) Tenta notificação nativa via Capacitor (quando rodando no APK com plugin instalado)
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && localNotif) {
+        try {
+          let perm = await localNotif.checkPermissions();
+          if (perm && perm.display !== 'granted') {
+            perm = await localNotif.requestPermissions();
+          }
+          if (!perm || perm.display !== 'granted') {
+            if (manual) showToast('Permissão de notificação negada no Android');
+            return;
+          }
+          await localNotif.schedule({
+            notifications: [{
+              title,
+              body,
+              id: Math.floor(Date.now() % 2147483647),
+              extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+            }]
+          });
+          localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
+          if (manual) showToast('Notificação enviada');
+          return;
+        } catch (_) {
+          if (manual) showToast('Não foi possível exibir a notificação no Android');
+          return;
+        }
+      }
+
+      // 2) No Web / PWA, prioriza ServiceWorkerRegistration.showNotification (exigido em vários Android/Chrome)
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === 'function') {
+            if (Notification.permission !== 'granted') {
+              const perm = await Notification.requestPermission();
+              if (perm !== 'granted') {
+                if (manual) showToast('Permissão de notificação negada');
+                return;
+              }
+            }
+            await reg.showNotification(title, {
+              body,
+              tag: 'biblia-versiculo-diario',
+              renotify: true,
+              data: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+            });
+            localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
+            if (manual) showToast('Notificação enviada');
+            return;
+          }
+        } catch (_) {}
+      }
+
+      // 3) Fallback para Notification API direta
+      if (!('Notification' in window)) {
+        if (manual) {
+          showToast(
+            cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()
+              ? 'Adicione @capacitor/local-notifications para notificações no APK'
+              : 'Notificações não suportadas neste navegador'
+          );
+        }
+        return;
+      }
+
       if (Notification.permission !== 'granted') {
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') {
@@ -2879,13 +2951,7 @@
           return;
         }
       }
-      const ref = pickRandomVerseRef();
-      if (!ref) {
-        if (manual) showToast('Aguarde a Bíblia carregar');
-        return;
-      }
-      const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
-      const body = ref.text.length > 160 ? ref.text.slice(0, 157) + '...' : ref.text;
+
       try {
         const notif = new Notification(title, {
           body,
