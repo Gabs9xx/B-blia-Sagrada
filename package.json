@@ -4,11 +4,12 @@
   "description": "Bíblia Sagrada e Harpa Cristã - App Android via Capacitor",
   "private": true,
   "scripts": {
-    "build": "echo ready"
+    "build": "node -e \"console.log('Static web app ready')\""
   },
   "dependencies": {
     "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2"
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/local-notifications": "^6.1.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"
