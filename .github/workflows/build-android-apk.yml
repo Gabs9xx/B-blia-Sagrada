@@ -52,7 +52,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Aplicar ícone nativo do app no Android (redimensionado)
+      - name: Aplicar ícone nativo e ícone de notificação no Android
         run: |
           SRC_ICON=""
           if [ -f icon-512.png ]; then
@@ -84,7 +84,28 @@ jobs:
               convert "$SRC_ICON" -resize "${size}x${size}" "$target/ic_launcher_round.png"
               convert "$SRC_ICON" -resize "${size}x${size}" "$target/ic_launcher_foreground.png"
             done
-            echo "Ícones nativos redimensionados e aplicados a partir de $SRC_ICON."
+
+            # Gera ícone monocromático de notificação (barra de status) em drawable-*
+            declare -A NOTIF_SIZES=(
+              ["drawable-mdpi"]=24
+              ["drawable-hdpi"]=36
+              ["drawable-xhdpi"]=48
+              ["drawable-xxhdpi"]=72
+              ["drawable-xxxhdpi"]=96
+            )
+
+            for dir in "${!NOTIF_SIZES[@]}"; do
+              nsize="${NOTIF_SIZES[$dir]}"
+              ntarget="android/app/src/main/res/$dir"
+              mkdir -p "$ntarget"
+              convert -size "${nsize}x${nsize}" xc:none \
+                -fill white -stroke white -strokewidth "$(( nsize / 14 > 0 ? nsize / 14 : 1 ))" \
+                -draw "roundrectangle $((nsize*22/100)),$((nsize*14/100)) $((nsize*78/100)),$((nsize*86/100)) $((nsize*8/100)),$((nsize*8/100))" \
+                -fill none -stroke black -strokewidth "$(( nsize / 18 > 0 ? nsize / 18 : 1 ))" \
+                -draw "line $((nsize*34/100)),$((nsize*14/100)) $((nsize*34/100)),$((nsize*86/100))" \
+                "$ntarget/ic_stat_biblia.png"
+            done
+            echo "Ícones nativos e ic_stat_biblia gerados com sucesso."
           else
             echo "Aviso: icon-512.png / icon-192.png não encontrado."
           fi
