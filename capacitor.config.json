@@ -1,13 +1,15 @@
 {
-  "appId": "com.gabrielaraujo.bibliaharpa",
+  "appId": "com.gabriel.bibliaharpa",
   "appName": "Bíblia e Harpa",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "server": {
-    "androidScheme": "https"
-  },
   "android": {
     "allowMixedContent": false,
     "backgroundColor": "#f1f5f9"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_biblia",
+      "iconColor": "#0284c7"
+    }
   }
 }
