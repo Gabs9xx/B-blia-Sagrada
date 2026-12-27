@@ -905,8 +905,14 @@
         document.documentElement.setAttribute('data-theme', theme);
       }
       const colors = THEME_COLORS[theme] || THEME_COLORS.light;
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', colors.bar);
+      let metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.remove();
+      }
+      metaTheme = document.createElement('meta');
+      metaTheme.name = 'theme-color';
+      metaTheme.content = colors.bar;
+      document.head.appendChild(metaTheme);
       document.documentElement.style.colorScheme = colors.scheme;
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.themeChoice === theme);
