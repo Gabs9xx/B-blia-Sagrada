@@ -2875,7 +2875,8 @@
       }
 
       const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
-      const body = ref.text.length > 160 ? ref.text.slice(0, 157) + '...' : ref.text;
+      const fullText = String(ref.text || '').trim();
+      const body = fullText.length > 160 ? fullText.slice(0, 157) + '...' : fullText;
 
       // 1) Tenta notificação nativa via Capacitor (quando rodando no APK com plugin instalado)
       const cap = window.Capacitor;
@@ -2895,6 +2896,8 @@
             notifications: [{
               title,
               body,
+              largeBody: fullText,
+              summaryText: 'Bíblia Sagrada',
               id: Math.floor(Date.now() % 2147483647),
               extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
             }]
@@ -2924,7 +2927,7 @@
               }
             }
             await reg.showNotification(title, {
-              body,
+              body: fullText,
               tag: 'biblia-versiculo-diario',
               renotify: true,
               data: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
@@ -2968,7 +2971,7 @@
 
       try {
         const notif = new Notification(title, {
-          body,
+          body: fullText,
           tag: 'biblia-versiculo-diario',
           renotify: true
         });
@@ -2991,7 +2994,41 @@
       }
     }
 
+    function bindNotificationClickHandlers() {
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (localNotif && typeof localNotif.addListener === 'function' && !window.__verseNotifActionBound) {
+        window.__verseNotifActionBound = true;
+        localNotif.addListener('localNotificationActionPerformed', (event) => {
+          const extra = event?.notification?.extra;
+          if (!extra) return;
+          const bIdx = parseInt(extra.bIdx, 10);
+          const cIdx = parseInt(extra.cIdx, 10);
+          const vIdx = parseInt(extra.vIdx, 10);
+          if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
+            openVerseFromNotification(bIdx, cIdx, vIdx);
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator && !window.__verseSwMessageBound) {
+        window.__verseSwMessageBound = true;
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          const data = event?.data;
+          if (data && data.type === 'OPEN_VERSE') {
+            const bIdx = parseInt(data.bIdx, 10);
+            const cIdx = parseInt(data.cIdx, 10);
+            const vIdx = parseInt(data.vIdx, 10);
+            if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
+              openVerseFromNotification(bIdx, cIdx, vIdx);
+            }
+          }
+        });
+      }
+    }
+
     function scheduleVerseNotifications() {
+      bindNotificationClickHandlers();
       clearInterval(verseNotifTimer);
       verseNotifTimer = null;
       if (!state.notifEnabled) return;
