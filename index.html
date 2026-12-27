@@ -2901,18 +2901,21 @@
           localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
           if (manual) showToast('Notificação enviada');
           return;
-        } catch (_) {
-          if (manual) showToast('Não foi possível exibir a notificação no Android');
+        } catch (err) {
+          if (manual) showToast(`Erro no Android: ${err?.message || 'falha ao agendar'}`);
           return;
         }
       }
 
-      // 2) No Web / PWA, prioriza ServiceWorkerRegistration.showNotification (exigido em vários Android/Chrome)
+      // 2) No Web / PWA, tenta Service Worker registrado ou pronto
       if ('serviceWorker' in navigator) {
         try {
-          const reg = await navigator.serviceWorker.getRegistration();
+          const reg = (await navigator.serviceWorker.getRegistration()) || (await Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise(resolve => setTimeout(() => resolve(null), 1500))
+          ]));
           if (reg && typeof reg.showNotification === 'function') {
-            if (Notification.permission !== 'granted') {
+            if ('Notification' in window && Notification.permission !== 'granted') {
               const perm = await Notification.requestPermission();
               if (perm !== 'granted') {
                 if (manual) showToast('Permissão de notificação negada');
@@ -2929,7 +2932,12 @@
             if (manual) showToast('Notificação enviada');
             return;
           }
-        } catch (_) {}
+        } catch (err) {
+          if (manual && (!('Notification' in window) || Notification.permission === 'denied')) {
+            showToast(`Notificação bloqueada: ${err?.message || 'verifique o navegador'}`);
+            return;
+          }
+        }
       }
 
       // 3) Fallback para Notification API direta
@@ -2941,6 +2949,11 @@
               : 'Notificações não suportadas neste navegador'
           );
         }
+        return;
+      }
+
+      if (Notification.permission === 'denied') {
+        if (manual) showToast('Notificações bloqueadas nas configurações do site/app');
         return;
       }
 
@@ -2965,8 +2978,15 @@
         };
         localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
         if (manual) showToast('Notificação enviada');
-      } catch (_) {
-        if (manual) showToast('Não foi possível exibir a notificação');
+      } catch (err) {
+        if (manual) {
+          const isMobileWeb = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          showToast(
+            isMobileWeb
+              ? 'No Android/Web, notificações exigem Service Worker ativo em HTTPS'
+              : `Não foi possível exibir: ${err?.message || 'erro do navegador'}`
+          );
+        }
       }
     }
 
