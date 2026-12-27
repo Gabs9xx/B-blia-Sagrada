@@ -2880,7 +2880,8 @@
       // 1) Tenta notificação nativa via Capacitor (quando rodando no APK com plugin instalado)
       const cap = window.Capacitor;
       const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
-      if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && localNotif) {
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      if (isNative && localNotif && typeof localNotif.schedule === 'function') {
         try {
           let perm = await localNotif.checkPermissions();
           if (perm && perm.display !== 'granted') {
