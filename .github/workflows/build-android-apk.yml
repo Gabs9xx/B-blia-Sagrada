@@ -51,15 +51,41 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Compilar APK de Debug
+      - name: Aplicar ícone nativo do app no Android
+        run: |
+          SRC_ICON=""
+          if [ -f icon-512.png ]; then
+            SRC_ICON="icon-512.png"
+          elif [ -f icon-192.png ]; then
+            SRC_ICON="icon-192.png"
+          fi
+
+          if [ -n "$SRC_ICON" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              [ -d "$dir" ] || continue
+              cp "$SRC_ICON" "$dir/ic_launcher.png"
+              cp "$SRC_ICON" "$dir/ic_launcher_round.png"
+              cp "$SRC_ICON" "$dir/ic_launcher_foreground.png"
+            done
+            echo "Ícone nativo aplicado a partir de $SRC_ICON."
+          else
+            echo "Aviso: icon-512.png / icon-192.png não encontrado."
+          fi
+
+      - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Disponibilizar APK para download
+      - name: Renomear e disponibilizar APK para download
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-apk/Biblia-Sagrada-e-Harpa-Crista.apk"
+
+      - name: Upload do APK
         uses: actions/upload-artifact@v4
         with:
           name: Biblia-Sagrada-e-Harpa-Crista-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: release-apk/Biblia-Sagrada-e-Harpa-Crista.apk
           retention-days: 30
