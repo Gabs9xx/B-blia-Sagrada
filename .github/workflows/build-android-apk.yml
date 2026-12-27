@@ -52,7 +52,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Aplicar ícone nativo do app no Android
+      - name: Aplicar ícone nativo do app no Android (redimensionado)
         run: |
           SRC_ICON=""
           if [ -f icon-512.png ]; then
@@ -62,15 +62,29 @@ jobs:
           fi
 
           if [ -n "$SRC_ICON" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+
+            # Remove ícones adaptativos XML antigos para evitar conflito com PNG
             rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml \
                   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
-            for dir in android/app/src/main/res/mipmap-*; do
-              [ -d "$dir" ] || continue
-              cp "$SRC_ICON" "$dir/ic_launcher.png"
-              cp "$SRC_ICON" "$dir/ic_launcher_round.png"
-              cp "$SRC_ICON" "$dir/ic_launcher_foreground.png"
+
+            declare -A SIZES=(
+              ["mipmap-mdpi"]=48
+              ["mipmap-hdpi"]=72
+              ["mipmap-xhdpi"]=96
+              ["mipmap-xxhdpi"]=144
+              ["mipmap-xxxhdpi"]=192
+            )
+
+            for dir in "${!SIZES[@]}"; do
+              size="${SIZES[$dir]}"
+              target="android/app/src/main/res/$dir"
+              mkdir -p "$target"
+              convert "$SRC_ICON" -resize "${size}x${size}" "$target/ic_launcher.png"
+              convert "$SRC_ICON" -resize "${size}x${size}" "$target/ic_launcher_round.png"
+              convert "$SRC_ICON" -resize "${size}x${size}" "$target/ic_launcher_foreground.png"
             done
-            echo "Ícone nativo aplicado a partir de $SRC_ICON."
+            echo "Ícones nativos redimensionados e aplicados a partir de $SRC_ICON."
           else
             echo "Aviso: icon-512.png / icon-192.png não encontrado."
           fi
