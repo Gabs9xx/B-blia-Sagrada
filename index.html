@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f1f5f9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
   <link id="shortcutIconLink" rel="shortcut icon" type="image/svg+xml" href="" />
   <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
@@ -2983,6 +2984,12 @@
       const errEl = document.getElementById('errorState');
       if (loading) loading.classList.add('hidden');
       if (errEl) errEl.classList.remove('hidden');
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
