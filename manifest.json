@@ -1,1 +1,23 @@
-{ "name": "Bíblia Sagrada e Harpa Cristã", "short_name": "Bíblia & Harpa", "description": "Bíblia Sagrada com 6 versões e Harpa Cristã completa com 640 hinos.", "id": "/B-blia-Sagrada/", "start_url": "/B-blia-Sagrada/", "scope": "/B-blia-Sagrada/", "display": "standalone", "orientation": "portrait", "background_color": "#0c2b6b", "theme_color": "#f1f5f9", "lang": "pt-BR", "icons": [ { "src": "/B-blia-Sagrada/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "/B-blia-Sagrada/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }, { "src": "/B-blia-Sagrada/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }, { "src": "/B-blia-Sagrada/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
+{
+  "name": "Bíblia Sagrada e Harpa Cristã",
+  "short_name": "Bíblia e Harpa",
+  "id": "/B-blia-Sagrada/",
+  "start_url": "/B-blia-Sagrada/",
+  "scope": "/B-blia-Sagrada/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0c2b6b",
+  "theme_color": "#f1f5f9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
