@@ -4,7 +4,7 @@
   "id": "/B-blia-Sagrada/",
   "start_url": "/B-blia-Sagrada/",
   "scope": "/B-blia-Sagrada/",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0c2b6b",
   "theme_color": "#f1f5f9",
