@@ -110,14 +110,12 @@ jobs:
             echo "Aviso: icon-512.png / icon-192.png não encontrado."
           fi
 
-      - name: Ativar modo Fullscreen (ocultar barra de status) no Android
+      - name: Configurar cor padrão das barras de status e navegação
         run: |
           STYLES_FILE="android/app/src/main/res/values/styles.xml"
           if [ -f "$STYLES_FILE" ]; then
-            sed -i 's|</style>|<item name="android:windowFullscreen">true</item>\n    </style>|g' "$STYLES_FILE"
-            echo "Modo Fullscreen ativado em styles.xml."
-          else
-            echo "Aviso: styles.xml não encontrado."
+            sed -i 's|</style>|<item name="android:statusBarColor">#f1f5f9</item>\n        <item name="android:navigationBarColor">#f1f5f9</item>\n        <item name="android:windowLightStatusBar">true</item>\n        <item name="android:windowLightNavigationBar">true</item>\n    </style>|g' "$STYLES_FILE"
+            echo "Cores padrão das barras configuradas em styles.xml."
           fi
 
       - name: Compilar APK
