@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Bíblia Sagrada e Harpa Cristã</title>
+  <meta name="theme-color" content="#f1f5f9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="/B-blia-Sagrada/manifest.json" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="shortcutIconLink" rel="shortcut icon" type="image/svg+xml" href="" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://pub-2328327345424d27a77ad246794cbaf6.r2.dev https://api.dicionario-aberto.net; img-src 'self' data: blob:; media-src 'self' https://pub-2328327345424d27a77ad246794cbaf6.r2.dev blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://pub-2328327345424d27a77ad246794cbaf6.r2.dev https://api.dicionario-aberto.net;" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" /></noscript>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-bar: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-muted: #e2e8f0;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --verse-num: #2563eb;
+      --reading-size: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #09090b;
+      --bg-bar: #0f0f12;
+      --bg-surface: #18181b;
+      --bg-muted: #27272a;
+      --border-color: #3f3f46;
+      --text-main: #f4f4f5;
+      --text-muted: #d4d4d8;
+      --accent: #2d4a6d;
+      --verse-num: #7ca1cc;
+    }
+
+    [data-theme="pink"] {
+      --bg-page: #fdf2f8;
+      --bg-bar: #fce7f3;
+      --bg-surface: #ffffff;
+      --bg-muted: #f5d0e3;
+      --border-color: #f9a8d4;
+      --text-main: #4a042e;
+      --text-muted: #9d174d;
+      --accent: #db2777;
+      --verse-num: #be185d;
+    }
+
+    [data-theme="yellow"] {
+      --bg-page: #fef9e7;
+      --bg-bar: #f4e6b8;
+      --bg-surface: #fffdf5;
+      --bg-muted: #ebd89b;
+      --border-color: #d4b96a;
+      --text-main: #3b2f0b;
+      --text-muted: #6b5617;
+      --accent: #b45309;
+      --verse-num: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg-bar);
+      scroll-behavior: smooth;
+    }
+
+    #chapterContent, #booksList, #harpaList, #favoritesList {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #sidebar {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .chapter-enter {
+      animation: fadeSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Merriweather", Georgia, "Times New Roman", serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    footer.bar-bg {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    h1, h2, h3, h4,
+    .testament-divider,
+    #headerTitle,
+    #selectedBookName,
+    #quickChapterBookTitle,
+    #compareModalTitle {
+      font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    }
+
+    .bar-bg { background-color: var(--bg-bar); }
+    .surface { background-color: var(--bg-surface); }
+    .muted-bg { background-color: var(--bg-muted); }
+    .border-theme { border-color: var(--border-color); }
+    .text-muted { color: var(--text-muted); }
+
+    .reading-text {
+      font-size: var(--reading-size);
+      line-height: 1.75;
+    }
+
+    /* Acompanha o tamanho de fonte selecionado nos textos de leitura, busca e modais, sem distorcer títulos maiores ou o menu lateral */
+    #searchInput,
+    #searchResults p:not(.uppercase),
+    #compareModalBody p,
+    #dictResultBox,
+    #dictResultBox p,
+    #favoritesList p {
+      font-size: var(--reading-size);
+    }
+
+    .verse-num {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--verse-num);
+      min-width: 1.15rem;
+      text-align: right;
+      user-select: none;
+    }
+
+    .sidebar-tab.active,
+    .sidebar-item.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .sidebar-tab.active .text-muted {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .sidebar-tab.active .border-theme {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .theme-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .highlight-verse {
+      background-color: var(--bg-muted);
+      border-radius: 0.75rem;
+    }
+
+    mark.search-hit {
+      background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 0.18rem;
+      border-radius: 0.28rem;
+    }
+
+    .testament-divider {
+      padding: 0.55rem 0.25rem 0.25rem;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+
+    /* Acordeão de Configurações */
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+    .accordion-btn[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Tela de abertura animada (Splash Screen) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(225deg, #06b6d4 0%, #0284c7 35%, #075985 72%, #0c2b6b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      opacity: 1;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #splashScreen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-icon-frame {
+      width: min(390px, 84vw);
+      height: min(520px, 68vh);
+      border-radius: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashPopSlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
+      display: block;
+    }
+
+    .splash-title {
+      display: none;
+    }
+
+    @keyframes splashPopSlow {
+      0% {
+        opacity: 0;
+        transform: scale(0.82);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes splashFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Tela de abertura animada -->
+  <div id="splashScreen" aria-hidden="true" onclick="this.classList.add('splash-hide'); setTimeout(() => this.remove(), 700);" style="cursor:pointer;">
+    <div class="splash-icon-frame">
+      <img id="splashAppIcon" src="" alt="Bíblia Sagrada e Harpa Cristã" />
+    </div>
+  </div>
+  <script>
+    (function () {
+      function hideSplash() {
+        var el = document.getElementById('splashScreen');
+        if (!el || el.classList.contains('splash-hide')) return;
+        el.classList.add('splash-hide');
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 750);
+      }
+      setTimeout(hideSplash, 1600);
+      window.addEventListener('error', hideSplash, { once: true });
+      window.addEventListener('unhandledrejection', hideSplash, { once: true });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) hideSplash();
+      }, { once: true });
+    })();
+  </script>
+
+  <!-- Cabeçalho fixo -->
+  <header class="bar-bg border-b border-theme sticky top-0 z-30 px-2.5 sm:px-4 lg:px-6 py-2">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnOpenSidebar" aria-label="Abrir menu" class="w-10 h-10 rounded-xl border border-theme muted-bg flex items-center justify-center hover:opacity-85 active:scale-95 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="flex items-center rounded-xl border border-theme muted-bg overflow-hidden h-10">
+          <button id="btnHeaderFontDec" title="Diminuir fonte" class="px-2.5 h-full text-xs font-bold hover:opacity-75 active:scale-95 transition border-r border-theme">A-</button>
+          <button id="btnHeaderFontInc" title="Aumentar fonte" class="px-2.5 h-full text-xs font-bold hover:opacity-75 active:scale-95 transition">A+</button>
+        </div>
+      </div>
+
+      <button id="btnHeaderTitle" type="button" title="Seletor rápido de capítulo" class="flex-1 min-w-0 px-2 py-1.5 rounded-xl hover:opacity-80 active:scale-95 transition flex items-center justify-center">
+        <h1 id="headerTitle" class="font-bold text-base sm:text-lg truncate text-center">Bíblia Sagrada</h1>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnVersion" type="button" title="Versão da Bíblia" class="h-10 px-2.5 rounded-xl border border-theme muted-bg text-xs font-bold hover:opacity-85 active:scale-95 transition">
+          <span id="headerVersionText">NVI</span>
+        </button>
+        <button id="btnCycleTheme" type="button" title="Alternar cor da página" aria-label="Alternar cor da página" class="w-10 h-10 rounded-xl border border-theme muted-bg flex items-center justify-center hover:opacity-85 active:scale-95 transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24">
+            <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="#18181b" />
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área principal de leitura -->
+  <main class="flex-1 w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto px-1.5 sm:px-4 lg:px-6 py-2 sm:py-4 pb-28 sm:pb-32">
+    <div id="searchBarWrap" class="mb-2.5 sm:mb-3">
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-muted absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Pesquisar versículo, livro ou citação (ex: joao 3 16)..." class="w-full pl-9 pr-9 py-2.5 rounded-2xl border border-theme surface text-sm focus:outline-none shadow-sm" />
+        <button id="btnClearSearch" type="button" aria-label="Limpar busca" class="hidden absolute right-2 w-7 h-7 rounded-full muted-bg text-xs font-bold flex items-center justify-center hover:opacity-80">✕</button>
+      </div>
+    </div>
+
+    <div id="loadingState" class="surface border border-theme rounded-2xl p-8 text-center">
+      <p class="text-sm text-muted font-semibold">Carregando Bíblia Sagrada...</p>
+    </div>
+
+    <div id="errorState" class="hidden surface border border-theme rounded-2xl p-8 text-center space-y-3">
+      <p class="text-sm text-muted font-semibold">Não foi possível carregar o texto. Verifique sua conexão.</p>
+      <button type="button" onclick="initBible()" class="px-4 py-2 rounded-xl text-sm font-bold text-white" style="background-color: var(--accent);">
+        Tentar novamente
+      </button>
+    </div>
+
+    <div id="searchResults" class="hidden surface border border-theme rounded-2xl p-2 sm:p-4 lg:p-5 space-y-2"></div>
+
+    <article id="chapterContent" class="hidden surface border border-theme rounded-2xl px-2 py-3 sm:px-6 sm:py-5 lg:px-8 lg:py-6 reading-text shadow-sm"></article>
+  </main>
+
+  <!-- Barra inferior fixa Anterior / Próximo -->
+  <footer class="bar-bg border-t border-theme fixed bottom-0 left-0 right-0 z-20 px-2.5 sm:px-4 lg:px-6 py-2">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <button id="btnPrevChapter" type="button" class="flex-1 py-2.5 px-4 rounded-xl border border-theme muted-bg font-bold text-sm hover:opacity-85 active:scale-95 transition disabled:opacity-40">
+        ← Anterior
+      </button>
+      <button id="btnNextChapter" type="button" class="flex-1 py-2.5 px-4 rounded-xl border border-theme muted-bg font-bold text-sm hover:opacity-85 active:scale-95 transition disabled:opacity-40">
+        Próximo →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Overlay do menu lateral -->
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+
+  <!-- Menu lateral -->
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-[85vw] max-w-xs surface border-r border-theme z-50 transform -translate-x-full transition-transform duration-200 flex flex-col shadow-2xl">
+    <div class="p-2.5 sm:p-3 border-b border-theme flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <img id="sidebarAppIcon" src="" alt="Bíblia Sagrada" title="Toque para ampliar a logo" class="w-10 h-10 rounded-xl border border-white/40 shadow-sm shrink-0 object-contain cursor-pointer hover:opacity-90 active:scale-95 transition" style="background: linear-gradient(225deg, #06b6d4 0%, #0284c7 35%, #075985 72%, #0c2b6b 100%);" />
+        <h2 class="font-bold text-[19px] sm:text-xl leading-tight truncate">Bíblia Sagrada</h2>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnOpenSettings" type="button" aria-label="Configurações e Sobre" title="Configurações e Sobre" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center hover:opacity-80 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+        <button id="btnCloseSidebar" type="button" aria-label="Fechar menu" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center font-bold hover:opacity-80 text-base leading-none">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="p-2.5 space-y-1.5 border-b border-theme">
+      <button id="btnOpenFavorites" type="button" class="relative w-full min-h-[44px] px-2.5 py-1.5 rounded-2xl border border-theme surface flex items-center justify-center font-bold text-sm tracking-wide uppercase hover:opacity-85 transition">
+        <span class="absolute left-2 w-7 h-7 rounded-lg border border-theme flex items-center justify-center text-yellow-500 text-base leading-none">★</span>
+        <span>Favoritos</span>
+        <span id="favoritesCount" class="absolute right-2.5 w-8 h-6 rounded-md border border-theme text-xs font-bold inline-flex items-center justify-center shrink-0 text-center">0</span>
+      </button>
+
+      <button id="tabHarpa" type="button" class="sidebar-tab relative w-full min-h-[44px] px-2.5 py-1.5 rounded-2xl border border-theme surface flex items-center justify-center hover:opacity-85 transition">
+        <span class="absolute left-2 w-7 h-7 rounded-lg border border-theme flex items-center justify-center text-2xl leading-none">♪</span>
+        <div class="text-center leading-tight">
+          <span class="block font-bold text-sm tracking-wide uppercase">HARPA CRISTÃ</span>
+          <span class="block text-[10px] text-muted font-normal">Áudio e letra</span>
+        </div>
+      </button>
+
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="tabBooks" type="button" class="sidebar-tab active py-1.5 rounded-xl border border-theme font-bold text-sm tracking-wide uppercase transition">Livros</button>
+        <button id="tabChapters" type="button" class="sidebar-tab py-1.5 rounded-xl border border-theme font-bold text-sm tracking-wide uppercase transition">Capítulos</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-2.5">
+      <div id="booksPanel" class="space-y-2">
+        <input id="bookFilterInput" type="text" placeholder="Filtrar livro..." class="w-full px-3 py-2 rounded-xl border border-theme surface text-sm focus:outline-none" />
+        <div id="booksList" class="space-y-1"></div>
+      </div>
+
+      <div id="chaptersPanel" class="hidden space-y-3">
+        <div class="flex items-center justify-center">
+          <span id="selectedBookName" class="font-bold text-sm truncate"></span>
+        </div>
+        <div id="chaptersGrid" class="grid grid-cols-5 gap-1.5"></div>
+      </div>
+
+      <div id="harpaPanel" class="hidden space-y-2">
+        <input id="harpaFilterInput" type="text" placeholder="Número, título ou letra do hino..." class="w-full px-3 py-2 rounded-xl border border-theme surface text-sm focus:outline-none" />
+        <div id="harpaList" class="space-y-1"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal de Configurações e Sobre -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="surface border border-theme rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-theme">
+        <h2 class="font-bold text-lg">Configurações e Sobre</h2>
+        <button id="btnCloseSettingsModal" type="button" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center font-bold hover:opacity-80 text-base leading-none">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto mt-1">
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Tema / Cor da Página</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-theme-choice="light" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Claro</button>
+              <button type="button" data-theme-choice="dark" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Escuro</button>
+              <button type="button" data-theme-choice="pink" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Rosa</button>
+              <button type="button" data-theme-choice="yellow" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Amarelo</button>
+            </div>
+          </div>
+        </div>
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Notas da Versão — v1.8</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted space-y-1.5 leading-relaxed">
+            <p class="font-bold text-[var(--text-main)]">Novidades da v1.8:</p>
+            <p>• <strong>Seletor de fonte na aba lateral:</strong> o seletor de cor da página foi removido do menu lateral (já disponível na barra superior) e substituído pelo controle de <strong>Tamanho da fonte (A- / A+)</strong>.</p>
+            <p>• <strong>Fonte global na leitura e busca:</strong> o ajuste de tamanho da fonte agora altera todo o texto do app (incluindo resultados de pesquisa, modais e dicionário), mantendo o menu lateral com tamanho fixo.</p>
+            <p class="pt-1.5 font-bold text-[var(--text-main)]">Base da v1.7:</p>
+            <p>• Notificações de versículos, dicionário / significado de palavras, comparação de versões aprimorada, seletor rápido de capítulo, busca pela letra da Harpa e retomada automática.</p>
+          </div>
+        </div>
+
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Sobre este app</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2.5">
+            <p><strong>Bíblia Sagrada e Harpa Cristã</strong> nasceu com o objetivo de oferecer uma <strong>distribuição gratuita, sem anúncios e fácil de utilizar</strong> para a leitura diária da Palavra de Deus e o louvor.</p>
+            <p><strong>O que você encontra aqui:</strong></p>
+            <div class="space-y-1">
+              <p>• <strong>6 versões da Bíblia</strong> (NVI, NBV, AA, BLV, ACF e ARA) com comparação lado a lado ao tocar em qualquer versículo;</p>
+              <p>• <strong>Harpa Cristã completa</strong> (640 hinos) com letra, áudio em streaming e controles na tela bloqueada;</p>
+              <p>• <strong>Leitura confortável</strong> com 4 temas (Claro, Escuro, Rosa e Amarelo), ajuste de fonte, busca rápida e favoritos.</p>
+            <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.8</strong></p>
+          </div>
+            <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.7</strong></p>
+          </div>
+        </div>
+
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Termos de Uso</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2.5">
+            <p><strong>1. Finalidade e gratuidade:</strong> Este aplicativo é disponibilizado de forma gratuita, sem anúncios, exclusivamente para uso pessoal, devocional, de estudo e não comercial.</p>
+            <p><strong>2. Uso permitido:</strong> Você pode ler, ouvir os hinos, favoritar e compartilhar versículos ou letras para edificação pessoal, cultos e grupos de estudo.</p>
+            <p><strong>3. Direitos autorais e créditos:</strong> Os textos bíblicos e os hinos da Harpa Cristã pertencem aos seus respectivos autores, tradutores e sociedades bíblicas (como Biblica, SBB e SBTB), cujos créditos são exibidos ao final de cada capítulo e hino.</p>
+            <p><strong>4. Recursos offline e áudios:</strong> O app armazena textos e preferências localmente no seu aparelho para facilitar o acesso. Os áudios da Harpa Cristã são transmitidos pela internet em streaming (sem botão de download offline no aplicativo).</p>
+            <p><strong>5. Atualizações e disponibilidade:</strong> O aplicativo é fornecido "como está", podendo receber melhorias, correções e ajustes de conteúdo a qualquer momento, sem prejuízo do seu uso gratuito.</p>
+            <p><strong>6. Contato:</strong> Em caso de dúvidas, sugestões ou solicitações relacionadas aos créditos de conteúdo, entre em contato com o responsável pelo projeto (<strong>Gabriel Araújo</strong>).</p>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Política de Privacidade</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2">
+            <p>Este aplicativo não coleta dados pessoais, não exibe anúncios e não utiliza rastreamento de terceiros. Preferências (tema, fonte, versão, última posição), favoritos e cache de leitura ficam salvos localmente no seu aparelho.</p>
+            <p>As notificações de versículos são geradas localmente no navegador/dispositivo quando ativadas por você; o áudio da Harpa Cristã é transmitido em streaming.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Visualizar Logo do App -->
+  <div id="logoPreviewModal" class="hidden fixed inset-0 bg-black/75 z-[70] flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-label="Logo do aplicativo">
+    <button id="btnCloseLogoPreview" type="button" aria-label="Fechar visualização da logo" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/20 text-white backdrop-blur-sm border border-white/30 flex items-center justify-center font-bold hover:bg-white/30 active:scale-95 transition text-lg leading-none">
+      ✕
+    </button>
+    <div class="w-[min(320px,82vw)] h-[min(320px,82vw)] rounded-[48px] border border-white/30 shadow-2xl overflow-hidden flex items-center justify-center p-3" style="background: linear-gradient(225deg, #06b6d4 0%, #0284c7 35%, #075985 72%, #0c2b6b 100%);">
+      <img id="expandedAppIcon" src="" alt="Bíblia Sagrada e Harpa Cristã" class="w-full h-full object-contain" />
+    </div>
+  </div>
+
+  <!-- Modal de Versões -->
+  <div id="versionModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="surface border border-theme rounded-2xl w-full max-w-xs p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-theme">
+        <h2 class="font-bold text-base">Versão da Bíblia</h2>
+        <button id="btnCloseVersionModal" type="button" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center font-bold hover:opacity-80 text-base leading-none">✕</button>
+      </div>
+      <div class="space-y-2">
+        <button type="button" data-version="nvi" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">NVI — Nova Versão Internacional</button>
+        <button type="button" data-version="nbv" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">NBV — Open Nova Bíblia Viva (2007)</button>
+        <button type="button" data-version="aa" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">AA — Almeida Revisada (Imprensa Bíblica)</button>
+        <button type="button" data-version="blv" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">BLV — Bíblia Livre (Almeida 1819, rev. 2018)</button>
+        <button type="button" data-version="acf" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">ACF — Almeida Corrigida Fiel</button>
+        <button type="button" data-version="ara" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">ARA — Almeida Revista e Atualizada</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Favoritos -->
+  <div id="favoritesModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="surface border border-theme rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-theme">
+        <h2 class="font-bold text-lg flex items-center gap-2">
+          <span class="text-yellow-500">★</span> Favoritos
+        </h2>
+        <button id="btnCloseFavoritesModal" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center hover:opacity-80">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 pt-3 pb-1">
+        <button type="button" data-fav-filter="all" class="fav-filter-btn sidebar-tab active py-1.5 rounded-xl border border-theme text-xs font-bold uppercase tracking-wide transition">Todos</button>
+        <button type="button" data-fav-filter="bible" class="fav-filter-btn sidebar-tab py-1.5 rounded-xl border border-theme text-xs font-bold uppercase tracking-wide transition">Bíblia</button>
+        <button type="button" data-fav-filter="harpa" class="fav-filter-btn sidebar-tab py-1.5 rounded-xl border border-theme text-xs font-bold uppercase tracking-wide transition">Harpa</button>
+      </div>
+      <div id="favoritesList" class="flex-1 overflow-y-auto py-3 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal Comparar Versões do Versículo -->
+  <div id="compareModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="surface border border-theme rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-theme gap-2">
+        <h2 id="compareModalTitle" class="font-bold text-base sm:text-lg truncate pr-2 flex-1">Comparar versões</h2>
+        <button id="btnCompareSettings" type="button" title="Escolher versões para comparar" aria-label="Escolher versões para comparar" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center shrink-0 hover:opacity-80 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+        <button id="btnCloseCompareModal" type="button" title="Fechar" aria-label="Fechar" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center shrink-0 hover:opacity-80 active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="compareVersionsPicker" class="hidden flex-1 flex flex-col justify-between py-3 gap-3 overflow-y-auto">
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Versões exibidas na comparação</p>
+          <div id="compareVersionsList" class="grid grid-cols-1 gap-1.5"></div>
+        </div>
+        <button id="btnComparePickerDone" type="button" class="w-full py-2.5 rounded-xl font-bold text-sm text-white hover:opacity-90 active:scale-95 transition shrink-0" style="background-color: var(--accent);">
+          Concluído
+        </button>
+      </div>
+
+      <div id="compareTabsBar" class="grid grid-cols-2 gap-1.5 pt-3 pb-2">
+        <button id="tabCompareView" type="button" class="sidebar-tab active py-1.5 rounded-xl border border-theme font-bold text-xs sm:text-sm transition">Comparar</button>
+        <button id="tabDictView" type="button" class="sidebar-tab py-1.5 rounded-xl border border-theme font-bold text-xs sm:text-sm transition">Significado</button>
+      </div>
+
+      <div id="compareModalBody" class="flex-1 overflow-y-auto py-2 space-y-2.5"></div>
+
+      <div id="dictModalBody" class="hidden flex-1 overflow-y-auto py-2 space-y-3">
+        <div class="flex items-center gap-1.5">
+          <input id="dictSearchInput" type="text" placeholder="Digite uma palavra..." class="flex-1 px-3 py-2 rounded-xl border border-theme surface text-sm focus:outline-none" />
+          <button id="btnDictSearch" type="button" class="px-3.5 py-2 rounded-xl font-bold text-sm text-white shrink-0 hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">Buscar</button>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Palavras do versículo</p>
+          <div id="dictVerseWords" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="dictResultBox" class="p-3 rounded-xl border border-theme muted-bg text-sm text-muted">
+          Toque em uma palavra acima ou pesquise um termo para ver o significado.
+        </div>
+      </div>
+
+      <div id="compareNavFooter" class="flex items-center justify-between gap-2 pt-3 border-t border-theme">
+        <button id="btnComparePrev" type="button" class="flex-1 py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition disabled:opacity-40">
+          ← Anterior
+        </button>
+        <button id="btnCompareNext" type="button" class="flex-1 py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition disabled:opacity-40">
+          Próximo →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Seletor Rápido de Capítulo -->
+  <div id="quickChapterModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="surface border border-theme rounded-2xl w-full max-w-sm max-h-[80vh] flex flex-col p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-theme">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Ir rápido para</p>
+          <h2 id="quickChapterBookTitle" class="font-bold text-lg leading-tight">Gênesis</h2>
+        </div>
+        <button id="btnCloseQuickChapter" type="button" class="w-8 h-8 rounded-lg muted-bg flex items-center justify-center hover:opacity-80">✕</button>
+      </div>
+      <div id="quickChapterGrid" class="flex-1 overflow-y-auto py-3 grid grid-cols-5 gap-2"></div>
+      <button id="btnQuickOpenBooks" type="button" class="mt-2 w-full py-2.5 rounded-xl border border-theme muted-bg font-bold text-sm hover:opacity-85 transition">
+        Trocar de livro
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast discreto -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md px-6 py-4 rounded-2xl border-[3px] border-white/50 text-base sm:text-lg font-bold text-white text-center leading-snug shadow-2xl" style="background-color: var(--accent);"></div>
+
+  <!-- Botão flutuante para voltar rápido ao topo -->
+  <button id="btnScrollTop" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" class="hidden fixed bottom-20 right-3 sm:right-5 z-30 w-11 h-11 rounded-full border border-theme text-white shadow-lg flex items-center justify-center hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatSafeHymnText(raw) {
+      const withBreaks = String(raw ?? '').replace(/<br\s*\/?>/gi, '\n');
+      return escapeHtml(withBreaks);
+    }
+
+    const VERSION_URLS = {
+      nvi: [
+        './dados/pt_nvi.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_nvi.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_nvi.json',
+        'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/nvi.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/biblia@master/json/nvi.json'
+      ],
+      nbv: [
+        './dados/por-onbv.usfx.xml',
+        'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-onbv.usfx.xml',
+        'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-onbv.usfx.xml'
+      ],
+      aa: [
+        './dados/pt_aa.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_aa.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_aa.json',
+        'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/aa.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/biblia@master/json/aa.json'
+      ],
+      blv: [
+        './dados/por-blivre.usfx.xml',
+        'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-blivre.usfx.xml',
+        'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-blivre.usfx.xml'
+      ],
+      acf: [
+        './dados/pt_acf.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_acf.json'
+      ],
+      ara: [
+        './dados/pt_ara.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_ara.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_ara.json'
+      ]
+    };
+
+    const THEME_ORDER = ['light', 'dark', 'pink', 'yellow'];
+    const THEME_COLORS = {
+      light:  { bar: '#f1f5f9', scheme: 'light', ios: 'default' },
+      dark:   { bar: '#0f0f12', scheme: 'dark',  ios: 'black' },
+      pink:   { bar: '#fce7f3', scheme: 'light', ios: 'default' },
+      yellow: { bar: '#f4e6b8', scheme: 'light', ios: 'default' }
+    };
+
+    function loadFavoritesSafely() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('biblia_favorites') || '[]');
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter(item => item && typeof item === 'object')
+          .slice(0, 500)
+          .map(item => ({
+            type: item.type === 'harpa' ? 'harpa' : 'bible',
+            bookIdx: Number.isInteger(item.bookIdx) && item.bookIdx >= 0 ? item.bookIdx : 0,
+            chapIdx: Number.isInteger(item.chapIdx) && item.chapIdx >= 0 ? item.chapIdx : 0,
+            verseIdx: Number.isInteger(item.verseIdx) && item.verseIdx >= 0 ? item.verseIdx : 0,
+            hymnNum: Number.isInteger(item.hymnNum) && item.hymnNum > 0 ? item.hymnNum : undefined,
+            bookName: String(item.bookName || '').slice(0, 120),
+            version: String(item.version || '').slice(0, 12),
+            text: String(item.text || '').slice(0, 2000)
+          }));
+      } catch (_) {
+        return [];
+      }
+    }
+
+    const state = {
+      version: VERSION_URLS[localStorage.getItem('biblia_version')] ? localStorage.getItem('biblia_version') : 'nvi',
+      theme: localStorage.getItem('biblia_theme') || 'light',
+      fontSize: parseInt(localStorage.getItem('biblia_fontSize') || '18', 10),
+      bookIndex: parseInt(localStorage.getItem('biblia_bookIndex') || '0', 10),
+      chapterIndex: parseInt(localStorage.getItem('biblia_chapterIndex') || '0', 10),
+      favorites: loadFavoritesSafely(),
+      harpaChorusMode: localStorage.getItem('harpa_chorus_mode') || 'all',
+      notifEnabled: localStorage.getItem('biblia_notif_enabled') === '1',
+      notifIntervalHours: parseInt(localStorage.getItem('biblia_notif_interval') || '4', 10) || 4
+    };
+
+    const BIBLE_TRANSLATION_CREDITS = {
+      nvi: 'NVI — Nova Versão Internacional • Direitos reservados à Biblica, Inc. / Sociedade Bíblica Internacional.',
+      nbv: 'NBV — Biblica® Open Nova Bíblia Viva (2007) • Licença aberta CC BY-SA 4.0.',
+      aa: 'AA — Almeida Revisada (Imprensa Bíblica) • Tradução: João Ferreira de Almeida.',
+      blv: 'BLV — Bíblia Livre (Almeida 1819, rev. 2018) • Texto base em domínio público; revisão sob licença aberta CC BY 4.0.',
+      acf: 'ACF — Almeida Corrigida Fiel • Tradução: João Ferreira de Almeida • Sociedade Bíblica Trinitariana do Brasil (SBTB).',
+      ara: 'ARA — Almeida Revista e Atualizada • Tradução: João Ferreira de Almeida • Sociedade Bíblica do Brasil (SBB).'
+    };
+
+    const HARPA_URLS = [
+      './dados/harpa_crista_640_hinos.json',
+      'https://raw.githubusercontent.com/DanielLiberato/Harpa-Crista-JSON-640-Hinos-Completa/master/harpa_crista_640_hinos.json',
+      'https://raw.githubusercontent.com/DanielLiberato/Harpa-Crista-JSON-640-Hinos-Completa/main/harpa_crista_640_hinos.json',
+      'https://cdn.jsdelivr.net/gh/DanielLiberato/Harpa-Crista-JSON-640-Hinos-Completa@master/harpa_crista_640_hinos.json',
+      'https://cdn.jsdelivr.net/gh/DanielLiberato/Harpa-Crista-JSON-640-Hinos-Completa@main/harpa_crista_640_hinos.json'
+    ];
+
+    const HARPA_CREDITS_OVERRIDES = {
+      1:  'Letra: Daniel Webster Whittle • Música: James McGranahan • Trad.: Almeida Sobrinho',
+      2:  'Letra e Música: Paulo Leivas Macalão',
+      3:  'Letra e Música: Charles H. Gabriel • Trad.: Almeida Sobrinho',
+      4:  'Letra: E. M. Bartlett • Trad.: Paulo Leivas Macalão',
+      5:  'Letra: William J. Kirkpatrick • Trad.: Almeida Sobrinho',
+      6:  'Letra: Almeida Sobrinho',
+      7:  'Letra: William H. Doane • Trad.: Almeida Sobrinho',
+      8:  'Letra: Horatio G. Spafford • Música: Philip P. Bliss',
+      9:  'Letra e Música: Paulo Leivas Macalão',
+      15: 'Letra e Música: Lewis E. Jones • Trad.: Paulo Leivas Macalão',
+      18: 'Letra: Charles Wesley • Música: Felix Mendelssohn',
+      29: 'Letra: Henry F. Lyte • Música: William H. Monk',
+      39: 'Letra: Fanny J. Crosby • Música: Phoebe P. Knapp',
+      43: 'Letra: Stuart K. Hine • Música: Melodia tradicional sueca',
+      107: 'Letra: Fanny J. Crosby • Música: William H. Doane',
+      115: 'Letra e Música: George Bennard • Trad.: Almeida Sobrinho',
+      126: 'Letra e Música: Frida Vingren',
+      186: 'Letra: Emílio Conde',
+      193: 'Letra: Paulo Leivas Macalão',
+      291: 'Letra: C. Austin Miles • Trad.: Almeida Sobrinho',
+      300: 'Letra: Carl Boberg • Música: Melodia sueca',
+      400: 'Letra: Philip P. Bliss • Trad.: Almeida Sobrinho',
+      525: 'Letra e Música: Paulo Leivas Macalão',
+      545: 'Letra: William Cowper • Música: Lowell Mason',
+      577: 'Letra: John Newton • Música: Melodia tradicional inglesa'
+    };
+
+    const HARPA_AUDIO_BASE_URL = 'https://pub-2328327345424d27a77ad246794cbaf6.r2.dev/';
+
+    function formatHymnNumber(hymnNum) {
+      return String(hymnNum).padStart(3, '0');
+    }
+
+    function getHymnAudioUrl(hymnNum) {
+      if (!HARPA_AUDIO_BASE_URL) return '';
+      const num = parseInt(hymnNum, 10);
+      if (!Number.isInteger(num) || num <= 0 || num > 999) return '';
+      const padded = formatHymnNumber(num);
+      const url = `${HARPA_AUDIO_BASE_URL.replace(/\/$/, '')}/${padded}.mp3`;
+      return url.startsWith('https://') ? url : '';
+    }
+
+    function formatAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    let currentAudioEl = null;
+
+    function stopCurrentHymnAudio() {
+      if (currentAudioEl) {
+        try {
+          currentAudioEl.pause();
+          currentAudioEl.src = '';
+        } catch (_) {}
+        currentAudioEl = null;
+      }
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.playbackState = 'none';
+        } catch (_) {}
+      }
+    }
+
+    function setupMediaSession(h, audio) {
+      if (!('mediaSession' in navigator)) return;
+      const formattedNum = formatHymnNumber(h.num);
+      const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `${formattedNum} - ${cleanTitle}`,
+          artist: 'Harpa Cristã',
+          album: 'Bíblia Sagrada e Harpa Cristã'
+        });
+        navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
+        navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => goPrevChapter());
+        navigator.mediaSession.setActionHandler('nexttrack', () => goNextChapter());
+      } catch (_) {}
+    }
+
+    let HARPA_CACHE = null;
+    let currentMode = localStorage.getItem('biblia_lastMode') === 'harpa' ? 'harpa' : 'bible';
+    let currentHymnNumber = parseInt(localStorage.getItem('harpa_lastHymn') || '1', 10) || 1;
+    let favoritesFilter = 'all';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._toastTimer);
+      el._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function savePosition() {
+      localStorage.setItem('biblia_version', state.version);
+      localStorage.setItem('biblia_bookIndex', String(state.bookIndex));
+      localStorage.setItem('biblia_chapterIndex', String(state.chapterIndex));
+      localStorage.setItem('biblia_lastMode', currentMode);
+      localStorage.setItem('harpa_lastHymn', String(currentHymnNumber));
+    }
+
+    function applyTheme(theme) {
+      if (!THEME_ORDER.includes(theme)) theme = 'light';
+      state.theme = theme;
+      localStorage.setItem('biblia_theme', theme);
+      if (theme === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      const colors = THEME_COLORS[theme] || THEME_COLORS.light;
+      let metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.remove();
+      }
+      metaTheme = document.createElement('meta');
+      metaTheme.name = 'theme-color';
+      metaTheme.content = colors.bar;
+      document.head.appendChild(metaTheme);
+      document.documentElement.style.colorScheme = colors.scheme;
+
+      // Sincroniza cor e estilo da barra de status no APK Android (Capacitor)
+      const capStatusBar = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
+      if (capStatusBar && typeof capStatusBar.setBackgroundColor === 'function') {
+        capStatusBar.setBackgroundColor({ color: colors.bar }).catch(() => {});
+        capStatusBar.setStyle({ style: colors.scheme === 'dark' ? 'DARK' : 'LIGHT' }).catch(() => {});
+      }
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeChoice === theme);
+      });
+    }
+
+    // Cria o canal nativo "Versículos Diários" no Android para integração total com o sistema
+    async function ensureNativeNotifChannel() {
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform() || !localNotif) return;
+      if (typeof localNotif.createChannel !== 'function') return;
+      try {
+        await localNotif.createChannel({
+          id: 'versiculos_diarios',
+          name: 'Versículos Diários',
+          description: 'Receba versículos bíblicos periodicamente com expansão completa.',
+          importance: 4,
+          visibility: 1,
+          vibration: true
+        });
+      } catch (_) {}
+    }
+
+    function applyFontSize() {
+      state.fontSize = Math.max(14, Math.min(30, parseInt(state.fontSize, 10) || 18));
+      localStorage.setItem('biblia_fontSize', String(state.fontSize));
+      document.documentElement.style.setProperty('--reading-size', `${state.fontSize}px`);
+    }
+
+    function syncSearchBarVisibility() {
+      const wrap = document.getElementById('searchBarWrap');
+      if (wrap) wrap.classList.toggle('hidden', currentMode === 'harpa');
+    }
+
+    function openSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (sidebar) sidebar.classList.remove('-translate-x-full');
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (sidebar) sidebar.classList.add('-translate-x-full');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function switchSidebarTab(tab) {
+      const booksPanel = document.getElementById('booksPanel');
+      const chaptersPanel = document.getElementById('chaptersPanel');
+      const harpaPanel = document.getElementById('harpaPanel');
+      const tabBooks = document.getElementById('tabBooks');
+      const tabChapters = document.getElementById('tabChapters');
+      const tabHarpa = document.getElementById('tabHarpa');
+
+      if (booksPanel) booksPanel.classList.toggle('hidden', tab !== 'books');
+      if (chaptersPanel) chaptersPanel.classList.toggle('hidden', tab !== 'chapters');
+      if (harpaPanel) harpaPanel.classList.toggle('hidden', tab !== 'harpa');
+      if (tabBooks) tabBooks.classList.toggle('active', tab === 'books');
+      if (tabChapters) tabChapters.classList.toggle('active', tab === 'chapters');
+      if (tabHarpa) tabHarpa.classList.toggle('active', tab === 'harpa');
+
+      if (tab === 'harpa') loadHarpa();
+      if (tab === 'chapters') renderChaptersGrid();
+    }
+
+    function renderBooksList(filter = '') {
+      const data = BIBLE_CACHE[state.version];
+      const list = document.getElementById('booksList');
+      if (!data || !list) return;
+      list.innerHTML = '';
+      const q = normalizeSearchText(filter);
+
+      let addedOT = false;
+      let addedNT = false;
+
+      data.forEach((book, idx) => {
+        if (q && !normalizeSearchText(book.name).includes(q)) return;
+        if (!q && idx === 0 && !addedOT) {
+          addedOT = true;
+          const div = document.createElement('div');
+          div.className = 'testament-divider';
+          div.textContent = 'Antigo Testamento';
+          list.appendChild(div);
+        }
+        if (!q && idx === 39 && !addedNT) {
+          addedNT = true;
+          const div = document.createElement('div');
+          div.className = 'testament-divider';
+          div.textContent = 'Novo Testamento';
+          list.appendChild(div);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sidebar-item w-full text-left px-3 py-2 rounded-2xl border border-theme surface text-sm font-semibold transition hover:opacity-85 flex items-center justify-between gap-2';
+        if (currentMode === 'bible' && idx === state.bookIndex) btn.classList.add('active');
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'truncate';
+        nameSpan.textContent = book.name;
+
+        const countBadge = document.createElement('span');
+        countBadge.className = 'w-8 h-6 rounded-md border border-theme text-xs font-bold inline-flex items-center justify-center shrink-0 text-center';
+        countBadge.textContent = String(book.chapters.length);
+
+        btn.appendChild(nameSpan);
+        btn.appendChild(countBadge);
+        btn.addEventListener('click', () => {
+          currentMode = 'bible';
+          state.bookIndex = idx;
+          state.chapterIndex = 0;
+          savePosition();
+          renderBooksList(document.getElementById('bookFilterInput').value);
+          renderChaptersGrid();
+          switchSidebarTab('chapters');
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderChaptersGrid() {
+      const data = BIBLE_CACHE[state.version];
+      const grid = document.getElementById('chaptersGrid');
+      const label = document.getElementById('selectedBookName');
+      if (!data || !grid) return;
+      const book = data[state.bookIndex] || data[0];
+      if (label) label.textContent = book.name;
+      grid.innerHTML = '';
+
+      book.chapters.forEach((_, cIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sidebar-item aspect-square rounded-xl border border-theme font-bold text-sm flex items-center justify-center transition hover:opacity-85';
+        if (currentMode === 'bible' && cIdx === state.chapterIndex) btn.classList.add('active');
+        btn.textContent = String(cIdx + 1);
+        btn.addEventListener('click', () => {
+          currentMode = 'bible';
+          state.chapterIndex = cIdx;
+          savePosition();
+          renderChapter();
+          renderChaptersGrid();
+          closeSidebar();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateFavoritesCount() {
+      const el = document.getElementById('favoritesCount');
+      if (el) el.textContent = String(state.favorites.length);
+    }
+
+    function getStarIconSvg(filled) {
+      return filled
+        ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
+        : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`;
+    }
+
+    function isFavorited(bookIdx, chapIdx, verseIdx) {
+      return state.favorites.some(f => f.type !== 'harpa' && f.bookIdx === bookIdx && f.chapIdx === chapIdx && f.verseIdx === verseIdx);
+    }
+
+    function toggleFavorite(bookIdx, chapIdx, verseIdx, bookName, text) {
+      const idx = state.favorites.findIndex(f => f.type !== 'harpa' && f.bookIdx === bookIdx && f.chapIdx === chapIdx && f.verseIdx === verseIdx);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Removido dos favoritos');
+      } else {
+        state.favorites.unshift({ type: 'bible', bookIdx, chapIdx, verseIdx, bookName, version: state.version.toUpperCase(), text });
+        showToast('Adicionado aos favoritos');
+      }
+      localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
+      updateFavoritesCount();
+    }
+
+    function isHymnFavorited(hymnNum) {
+      return state.favorites.some(f => f.type === 'harpa' && f.hymnNum === hymnNum);
+    }
+
+    function toggleHymnFavorite(h) {
+      const idx = state.favorites.findIndex(f => f.type === 'harpa' && f.hymnNum === h.num);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('Hino removido dos favoritos');
+      } else {
+        const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+        state.favorites.unshift({
+          type: 'harpa',
+          hymnNum: h.num,
+          bookName: `${formatHymnNumber(h.num)} - ${cleanTitle}`,
+          version: 'HC',
+          text: String(h.coro || '').replace(/<br\s*\/?>/gi, ' ')
+        });
+        showToast('Hino adicionado aos favoritos');
+      }
+      localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
+      updateFavoritesCount();
+    }
+
+    function shouldShowChorusAfterStanza(_hymnNum, stanzaIndex, _totalStanzas) {
+      if (state.harpaChorusMode === 'none') return false;
+      if (state.harpaChorusMode === 'first') return stanzaIndex === 0;
+      return true;
+    }
+
+    async function shareVerse(title, text) {
+      const payload = `${text}\n\n— ${title}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: payload });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(payload);
+        showToast('Copiado para a área de transferência');
+      } catch (_) {
+        showToast('Não foi possível compartilhar');
+      }
+    }
+
+    function setupHighResAppIcon() {
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="112 66 286 410"><defs><linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffdf8"/><stop offset="100%" stop-color="#f2ece0"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5d97e"/><stop offset="50%" stop-color="#c99a3a"/><stop offset="100%" stop-color="#9e721e"/></linearGradient><linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8c87a"/><stop offset="100%" stop-color="#b58732"/></linearGradient></defs><g><rect x="136" y="88" width="252" height="346" rx="18" fill="#e6dcc8"/><rect x="132" y="96" width="248" height="330" rx="14" fill="url(#pages)"/><path d="M168 416 L196 416 L196 468 L182 454 L168 468 Z" fill="url(#gold)"/><rect x="122" y="76" width="248" height="344" rx="18" fill="url(#cover)"/><rect x="122" y="76" width="26" height="344" rx="13" fill="#efe7d8"/><line x1="148" y1="76" x2="148" y2="420" stroke="#d5c9b3" stroke-width="2"/></g><rect x="160" y="94" width="194" height="308" rx="8" fill="none" stroke="url(#gold)" stroke-width="2.5"/><rect x="166" y="100" width="182" height="296" rx="5" fill="none" stroke="url(#gold)" stroke-width="1"/><g stroke="url(#gold)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M174 118 L174 108 L184 108"/><path d="M340 118 L340 108 L330 108"/><path d="M174 378 L174 388 L184 388"/><path d="M340 378 L340 388 L330 388"/></g><g text-anchor="middle" fill="#9e721e" font-family="Georgia, Merriweather, 'Times New Roman', serif"><text x="257" y="148" font-size="19.5" font-weight="700">Bíblia Sagrada</text><text x="257" y="169" font-size="13" font-style="italic">e</text><text x="257" y="189" font-size="16" font-weight="700">Harpa Cristã</text></g><g stroke="url(#gold)" stroke-width="3" stroke-linecap="round"><line x1="257" y1="212" x2="257" y2="244"/><line x1="226" y1="218" x2="236" y2="248"/><line x1="288" y1="218" x2="278" y2="248"/><line x1="198" y1="234" x2="216" y2="256"/><line x1="316" y1="234" x2="298" y2="256"/></g><g fill="none" stroke="url(#gold)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M257 264 C239 254 220 254 206 259 L198 304 C216 299 238 300 257 309 Z" fill="#fffdf8"/><path d="M257 264 C275 254 294 254 308 259 L316 304 C298 299 276 300 257 309 Z" fill="#fffdf8"/><line x1="257" y1="264" x2="257" y2="309"/></g><g fill="none" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"><path d="M240 344 C206 338 188 312 192 278"/><path d="M274 344 C308 338 326 312 322 278"/></g></svg>`;
+      let base64 = '';
+      try {
+        base64 = btoa(unescape(encodeURIComponent(svgMarkup)));
+      } catch (_) {}
+      const dataUrl = base64
+        ? `data:image/svg+xml;base64,${base64}`
+        : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+      ['faviconLink', 'shortcutIconLink', 'appleIconLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = dataUrl;
+      });
+      ['splashAppIcon', 'sidebarAppIcon'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = dataUrl;
+      });
+      const expandedLogo = document.getElementById('expandedAppIcon');
+      if (expandedLogo) expandedLogo.src = dataUrl;
+    }
+
+    function preloadAllDataOnStart() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && (conn.saveData || /(^|[^0-9])2g/i.test(String(conn.effectiveType || '')))) return;
+      Object.keys(VERSION_URLS).forEach(ver => {
+        if (!BIBLE_CACHE[ver]) {
+          ensureVersionLoaded(ver).catch(() => {});
+        }
+      });
+      if (!HARPA_CACHE) {
+        loadHarpa().catch(() => {});
+      }
+    }
+
+    async function initBible() {
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      try {
+        await ensureVersionLoaded(state.version);
+        renderBooksList(document.getElementById('bookFilterInput')?.value || '');
+        renderChaptersGrid();
+        renderChapter();
+        preloadAllDataOnStart();
+      } catch (err) {
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('errorState').classList.remove('hidden');
+      }
+    }
+
+    function normalizeSearchText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .toLowerCase()
+        .trim();
+    }
+
+    function appendHighlightedText(container, text, query) {
+      const raw = String(text || '');
+      const cleanQuery = normalizeSearchText(query);
+      if (!cleanQuery) {
+        container.textContent = raw;
+        return;
+      }
+
+      const terms = Array.from(new Set(
+        cleanQuery
+          .split(' ')
+          .map(t => t.trim())
+          .filter(t => t.length >= 2)
+      ));
+
+      if (!terms.length) {
+        container.textContent = raw;
+        return;
+      }
+
+      const normChars = [];
+      const indexMap = [];
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        const norm = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        for (let j = 0; j < norm.length; j++) {
+          if (/[a-z0-9]/.test(norm[j])) {
+            normChars.push(norm[j]);
+            indexMap.push(i);
+          }
+        }
+      }
+      const normStr = normChars.join('');
+
+      const ranges = [];
+      for (const term of terms) {
+        let from = 0;
+        while (from < normStr.length) {
+          const found = normStr.indexOf(term, from);
+          if (found === -1) break;
+          const start = indexMap[found];
+          const end = indexMap[found + term.length - 1] + 1;
+          ranges.push([start, end]);
+          from = found + term.length;
+        }
+      }
+
+      if (!ranges.length) {
+        container.textContent = raw;
+        return;
+      }
+
+      ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [ranges[0]];
+      for (let i = 1; i < ranges.length; i++) {
+        const prev = merged[merged.length - 1];
+        const curr = ranges[i];
+        if (curr[0] <= prev[1]) {
+          prev[1] = Math.max(prev[1], curr[1]);
+        } else {
+          merged.push(curr);
+        }
+      }
+
+      let cursor = 0;
+      for (const [start, end] of merged) {
+        if (start > cursor) {
+          container.appendChild(document.createTextNode(raw.slice(cursor, start)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'search-hit';
+        mark.textContent = raw.slice(start, end);
+        container.appendChild(mark);
+        cursor = end;
+      }
+      if (cursor < raw.length) {
+        container.appendChild(document.createTextNode(raw.slice(cursor)));
+      }
+    }
+
+    const BIBLE_CACHE = {};
+
+    const USFX_BOOK_NAMES = {
+      GEN: 'Gênesis', EXO: 'Êxodo', LEV: 'Levítico', NUM: 'Números', DEU: 'Deuteronômio',
+      JOS: 'Josué', JDG: 'Juízes', RUT: 'Rute', '1SA': '1 Samuel', '2SA': '2 Samuel',
+      '1KI': '1 Reis', '2KI': '2 Reis', '1CH': '1 Crônicas', '2CH': '2 Crônicas',
+      EZR: 'Esdras', NEH: 'Neemias', EST: 'Ester', JOB: 'Jó', PSA: 'Salmos',
+      PRO: 'Provérbios', ECC: 'Eclesiastes', SNG: 'Cânticos', ISA: 'Isaías',
+      JER: 'Jeremias', LAM: 'Lamentações', EZK: 'Ezequiel', DAN: 'Daniel',
+      HOS: 'Oséias', JOL: 'Joel', AMO: 'Amós', OBA: 'Obadias', JON: 'Jonas',
+      MIC: 'Miquéias', NAM: 'Naum', HAB: 'Habacuque', ZEP: 'Sofonias',
+      HAG: 'Ageu', ZEC: 'Zacarias', MAL: 'Malaquias',
+      MAT: 'Mateus', MRK: 'Marcos', LUK: 'Lucas', JHN: 'João', ACT: 'Atos',
+      ROM: 'Romanos', '1CO': '1 Coríntios', '2CO': '2 Coríntios', GAL: 'Gálatas',
+      EPH: 'Efésios', PHP: 'Filipenses', COL: 'Colossenses', '1TH': '1 Tessalonicenses',
+      '2TH': '2 Tessalonicenses', '1TI': '1 Timóteo', '2TI': '2 Timóteo', TIT: 'Tito',
+      PHM: 'Filemom', HEB: 'Hebreus', JAS: 'Tiago', '1PE': '1 Pedro', '2PE': '2 Pedro',
+      '1JN': '1 João', '2JN': '2 João', '3JN': '3 João', JUD: 'Judas', REV: 'Apocalipse'
+    };
+
+    function parseUsfxToBibleJson(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'application/xml');
+      if (doc.querySelector('parsererror')) {
+        throw new Error('Falha ao interpretar arquivo USFX (XML)');
+      }
+
+      const books = [];
+      const bookNodes = doc.querySelectorAll('book');
+
+      bookNodes.forEach(bookEl => {
+        const id = (bookEl.getAttribute('id') || '').toUpperCase();
+        const name = USFX_BOOK_NAMES[id] || id;
+        const chapters = [];
+        let currentChap = null;
+        let currentVerseIdx = -1;
+
+        const appendText = (txt) => {
+          if (!currentChap || currentVerseIdx < 0) return;
+          const cleaned = String(txt || '').replace(/\s+/g, ' ');
+          if (!cleaned) return;
+          currentChap[currentVerseIdx] = (currentChap[currentVerseIdx] || '') + cleaned;
+        };
+
+        const walk = (node) => {
+          if (node.nodeType === 3) {
+            appendText(node.nodeValue);
+            return;
+          }
+          if (node.nodeType !== 1) return;
+          const tag = node.tagName.toLowerCase();
+
+          if (tag === 'f' || tag === 'x' || tag === 's' || tag === 's1' || tag === 's2' || tag === 's3' || tag === 'r' || tag === 'd' || tag === 'h' || tag === 'toc' || tag === 'id') {
+            return;
+          }
+
+          if (tag === 'c') {
+            const cNum = parseInt(node.getAttribute('id') || '0', 10);
+            if (cNum > 0) {
+              while (chapters.length < cNum) chapters.push([]);
+              currentChap = chapters[cNum - 1];
+              currentVerseIdx = -1;
+            }
+            return;
+          }
+
+          if (tag === 'v') {
+            if (!currentChap) {
+              currentChap = [];
+              chapters.push(currentChap);
+            }
+            const vAttr = String(node.getAttribute('id') || '1').split('-')[0];
+            const vNum = parseInt(vAttr, 10);
+            if (!isNaN(vNum) && vNum > 0) {
+              currentVerseIdx = vNum - 1;
+              if (currentChap[currentVerseIdx] === undefined) {
+                currentChap[currentVerseIdx] = '';
+              }
+            }
+            return;
+          }
+
+          if (tag === 've') {
+            currentVerseIdx = -1;
+            return;
+          }
+
+          for (let i = 0; i < node.childNodes.length; i++) {
+            walk(node.childNodes[i]);
+          }
+        };
+
+        walk(bookEl);
+
+        const normalizedChapters = chapters
+          .map(ch => ch.map(v => String(v || '').trim()))
+          .filter(ch => ch.length > 0 && ch.some(Boolean));
+
+        if (normalizedChapters.length > 0) {
+          books.push({ abbrev: id.toLowerCase(), name, chapters: normalizedChapters });
+        }
+      });
+
+      if (!books.length) {
+        throw new Error('Nenhum livro encontrado no arquivo USFX');
+      }
+      return books;
+    }
+
+    async function ensureVersionLoaded(ver) {
+      if (BIBLE_CACHE[ver]) return BIBLE_CACHE[ver];
+      const rawUrls = VERSION_URLS[ver];
+      const urls = Array.isArray(rawUrls) ? rawUrls : (rawUrls ? [rawUrls] : []);
+      if (!urls.length) throw new Error(`Fonte não configurada para ${ver.toUpperCase()}`);
+
+      let cache = null;
+      if ('caches' in window) {
+        try {
+          cache = await caches.open('biblia-versoes-v1');
+        } catch (_) {}
+      }
+
+      let lastErr = new Error(`Falha ao carregar ${ver.toUpperCase()}`);
+      for (const url of urls) {
+        try {
+          const isXml = /\.xml(\?|$)/i.test(url);
+          let data = null;
+          if (cache) {
+            try {
+              const cached = await cache.match(url);
+              if (cached) {
+                data = isXml
+                  ? parseUsfxToBibleJson(await cached.text())
+                  : await cached.json();
+              }
+            } catch (_) {}
+          }
+          if (!data) {
+            const resp = await fetch(url, { cache: 'default' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            if (isXml) {
+              const xmlText = await resp.text();
+              data = parseUsfxToBibleJson(xmlText);
+              if (cache && Array.isArray(data) && data.length > 0) {
+                try {
+                  await cache.put(url, new Response(xmlText, {
+                    headers: { 'Content-Type': 'application/xml' }
+                  }));
+                } catch (_) {}
+              }
+            } else {
+              data = await resp.json();
+              if (cache && Array.isArray(data) && data.length > 0) {
+                try {
+                  await cache.put(url, new Response(JSON.stringify(data), {
+                    headers: { 'Content-Type': 'application/json' }
+                  }));
+                } catch (_) {}
+              }
+            }
+          }
+          if (Array.isArray(data) && data.length > 0) {
+            BIBLE_CACHE[ver] = data;
+            return data;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+
+      throw lastErr;
+    }
+
+    let compareState = { bookIdx: 0, chapIdx: 0, verseIdx: 0, bookName: '' };
+    let compareActiveTab = 'compare';
+
+    const BIBLE_GLOSSARY = {
+      'Deus': 'O Criador e Senhor soberano do universo, eterno, santo e todo-poderoso.',
+      'Espírito': 'Em referência a Deus, o Espírito Santo; no ser humano, a dimensão espiritual e o fôlego de vida.',
+      'graça': 'Favor imerecido de Deus concedido ao ser humano por meio de Jesus Cristo.',
+      'misericórdia': 'Compaixão ativa de Deus que não nos dá o castigo que merecemos e nos socorre na aflição.',
+      'aliança': 'Pacto solene e firme estabelecido por Deus com o seu povo, baseado em promessas e fidelidade.',
+      'fé': 'Confiança firme e obediência a Deus e às suas promessas, mesmo no que não se vê.',
+      'paz': 'No sentido bíblico (shalom), plenitude, bem-estar, harmonia com Deus e tranquilidade no coração.',
+      'amor': 'Dedicação altruísta e compromisso de buscar o bem do próximo; na Bíblia, a própria essência de Deus.',
+      'luz': 'Símbolo da presença de Deus, da verdade, da santidade e da orientação espiritual.',
+      'trevas': 'Ausência de luz; símbolo do pecado, da ignorância espiritual ou do afastamento de Deus.',
+      'terra': 'O mundo físico habitado pela humanidade, criado por Deus.',
+      'céus': 'O firmamento, o espaço visível ou a morada espiritual de Deus.',
+      'pecado': 'Errar o alvo; qualquer pensamento, palavra ou ação contrária à vontade e à santidade de Deus.',
+      'perdão': 'Ato de cancelar uma dívida ou ofensa, restaurando o relacionamento por meio da graça.',
+      'salvação': 'Libertação do pecado e da condenação espiritual, concedida por Deus em Jesus Cristo.',
+      'justificação': 'Ato pelo qual Deus declara justo o pecador arrependido, mediante a fé em Cristo.',
+      'santificação': 'Processo contínuo de ser separado para Deus e transformado à semelhança de Cristo.',
+      'arrependimento': 'Mudança sincera de mente e atitude, abandonando o pecado e voltando-se para Deus.',
+      'evangelho': 'Boa notícia da salvação em Jesus Cristo, sua morte e ressurreição.',
+      'apóstolo': 'Enviado ou mensageiro comissionado por Jesus para anunciar o evangelho.',
+      'discípulo': 'Seguidor e aprendiz de Jesus que procura viver conforme os seus ensinamentos.',
+      'parábola': 'História simples do cotidiano usada por Jesus para ensinar uma verdade espiritual profunda.',
+      'tabernáculo': 'Tenda sagrada e móvel usada pelo povo de Israel no deserto como lugar de adoração a Deus.',
+      'altar': 'Estrutura elevada usada para oferecer sacrifícios, adoração e consagração a Deus.',
+      'expiação': 'Cobertura ou reparação da culpa do pecado diante de Deus, cumprida plenamente por Cristo.',
+      'anátema': 'Algo ou alguém solenemente consagrado à destruição, maldição ou separação total por rejeitar a Deus.',
+      'bênção': 'Favor, proteção e prosperidade espiritual concedidos por Deus.',
+      'glória': 'A manifestação visível da majestade, grandeza, santidade e esplendor de Deus.',
+      'oração': 'Comunhão e diálogo sincero com Deus em adoração, gratidão, confissão e súplica.',
+      'efata': 'Aramaico (effatha, Marcos 7:34): "Abre-te!". Ordem de Jesus ao curar um homem surdo e com dificuldade de fala.',
+      'efatá': 'Aramaico (effatha, Marcos 7:34): "Abre-te!". Ordem de Jesus ao curar um homem surdo e com dificuldade de fala.',
+      'talita': 'Aramaico (talitha cumi, Marcos 5:41): "Menina, levanta-te!", palavra de Jesus ao ressuscitar a filha de Jairo.',
+      'abba': 'Aramaico (Romanos 8:15; Gálatas 4:6): "Pai" ou "Paizinho", expressão de intimidade filial e confiança.',
+      'amem': 'Hebreu/Grego (amen): "Assim seja", "verdadeiramente" ou "é firme/fiel". Encerra orações e declarações solenes.',
+      'amém': 'Hebreu/Grego (amen): "Assim seja", "verdadeiramente" ou "é firme/fiel". Encerra orações e declarações solenes.',
+      'aleluia': 'Hebreu (hallelujah, Apocalipse 19): "Louvai a Yahweh / Louvai ao Senhor".',
+      'hosana': 'Hebreu/Aramaico (hoshia-na, Mateus 21:9): "Salva agora, rogamos!", aclamação messiânica.',
+      'maranata': 'Aramaico (marana tha, 1 Coríntios 16:22): "O Senhor vem!" ou "Vem, Senhor!".',
+      'corba': 'Aramaico (qorban, Marcos 7:11): "Oferta consagrada a Deus", usada para isentar bens de uso comum.',
+      'corbã': 'Aramaico (qorban, Marcos 7:11): "Oferta consagrada a Deus", usada para isentar bens de uso comum.',
+      'raca': 'Aramaico (reqa, Mateus 5:22): termo pejorativo de desprezo ("vazio", "tolo" ou "imbecil").',
+      'eli': 'Hebreu/Aramaico (Salmo 22:1; Mateus 27:46): "Meu Deus".',
+      'lema': 'Aramaico (lama, Mateus 27:46): "Por que?".',
+      'sabactani': 'Aramaico (shabaqtani, Mateus 27:46): "Me abandonaste / me desamparaste".',
+      'golgota': 'Aramaico (gulgalta, João 19:17): "Lugar da Caveira" ou "Calvário".',
+      'cefas': 'Aramaico (kepha, João 1:42): "Rocha" ou "Pedra" (equivalente a Pedro).',
+      'messias': 'Hebreu (mashiach) / Grego (messias): "Ungido", título do Rei e Salvador prometido por Deus.',
+      'cristo': 'Grego (christos, equivalente a Messias): "O Ungido".',
+      'elohim': 'Hebreu: plural majestático para "Deus", ressaltando poder criador e soberania.',
+      'yahweh': 'Hebreu (YHWH): nome próprio da aliança de Deus com Israel ("Eu Sou o que Sou").',
+      'jeova': 'Transliteração tradicional em português do tetragrama hebraico YHWH com vogais de Adonai.',
+      'adonai': 'Hebreu: "Meu Senhor", título de reverência usado por Israel no lugar do nome sagrado.',
+      'el shaddai': 'Hebreu: "Deus Todo-Poderoso" ou "Deus suficiente".',
+      'shalom': 'Hebreu: paz integral, plenitude, saúde, justiça e reconciliação com Deus.',
+      'hesed': 'Hebreu: benignidade leal, amor constante, misericórdia e fidelidade à aliança.',
+      'torah': 'Hebreu: "Instrução" ou "Lei", os cinco primeiros livros da Bíblia (Pentateuco).',
+      'sabbath': 'Hebreu (shabbat): "Descanso" ou "Sábado", dia separado para repouso e adoração.',
+      'shema': 'Hebreu (Deuteronômio 6:4): "Ouve!" — confissão central do monoteísmo de Israel.',
+      'agape': 'Grego (agape): amor incondicional, sacrificial e movido pela vontade de buscar o bem do outro.',
+      'logos': 'Grego (logos, João 1:1): "Palavra", "Verbo" ou razão eterna de Deus encarnada em Cristo.',
+      'ekklesia': 'Grego (ekklesia): "Assembleia" ou "chamados para fora" — a Igreja.',
+      'paraclito': 'Grego (parakletos, João 14:16): "Consolador", "Advogado" ou "Aquele chamado para estar ao lado" (Espírito Santo).',
+      'euangelion': 'Grego: "Boa notícia" ou "Evangelho".',
+      'charis': 'Grego: "Graça", favor imerecido e dom de Deus.',
+      'pneuma': 'Grego: "Espírito", "sopro" ou "vento".',
+      'psyche': 'Grego: "Alma", vida consciente ou mente.',
+      'soma': 'Grego: "Corpo" físico ou unidade integral da pessoa.',
+      'metanoia': 'Grego: "Arrependimento", mudança profunda de mente, direção e propósito.',
+      'soteria': 'Grego: "Salvação", libertação e preservação.',
+      'dikaiosyne': 'Grego: "Justiça" ou retidão diante de Deus.',
+      'kerygma': 'Grego: "Proclamação" ou pregação apostólica.',
+      'didache': 'Grego: "Ensino" ou doutrina.',
+      'martys': 'Grego: "Testemunha" (de onde vem "mártir").',
+      'presbyteros': 'Grego: "Presbítero" ou ancião.',
+      'episkopos': 'Grego: "Bispo" ou supervisor.',
+      'diakonos': 'Grego: "Servo" ou ministro (diácono).',
+      'anathema': 'Grego (1 Coríntios 16:22): "Consagrado à destruição" ou maldição/separação solene.'
+    };
+
+    function stripDiacritics(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function isWordInGlossary(word) {
+      const norm = stripDiacritics(word).replace(/[^a-z0-9]/g, '');
+      if (!norm) return false;
+      return Object.keys(BIBLE_GLOSSARY).some(k => stripDiacritics(k) === norm);
+    }
+
+    function buildWordCandidates(rawWord) {
+      const original = String(rawWord || '').toLowerCase().trim();
+      if (!original) return [];
+
+      const baseOriginal = original.replace(/-(me|te|se|nos|vos|o|a|os|as|lo|la|los|las|lhe|lhes)$/i, '');
+      const clean = stripDiacritics(baseOriginal).replace(/[^a-z0-9]/g, '');
+      const set = new Set();
+
+      const add = (w) => {
+        const t = String(w || '').toLowerCase().trim();
+        if (t && t.length >= 2) set.add(t);
+        const n = stripDiacritics(t).replace(/[^a-z0-9]/g, '');
+        if (n && n.length >= 2) set.add(n);
+      };
+
+      add(original);
+      add(baseOriginal);
+      add(clean);
+
+      const irregulars = {
+        sou: 'ser', es: 'ser', era: 'ser', foram: 'ser', foi: 'ser', seja: 'ser', sejao: 'ser', sendo: 'ser', sido: 'ser',
+        estou: 'estar', esta: 'estar', estava: 'estar', estiveram: 'estar', esteve: 'estar', esteja: 'estar',
+        tenho: 'ter', tem: 'ter', tinha: 'ter', tiveram: 'ter', teve: 'ter', tenha: 'ter', tendo: 'ter', tido: 'ter',
+        faco: 'fazer', faz: 'fazer', fez: 'fazer', fizeram: 'fazer', fazia: 'fazer', fara: 'fazer', feito: 'fazer',
+        digo: 'dizer', diz: 'dizer', disse: 'dizer', disseram: 'dizer', dizia: 'dizer', dira: 'dizer', dito: 'dizer',
+        vou: 'ir', vai: 'ir', vao: 'ir', ia: 'ir', iam: 'ir', ido: 'ir',
+        venho: 'vir', vem: 'vir', veio: 'vir', vieram: 'vir', vinha: 'vir', vira: 'vir', vindo: 'vir',
+        dou: 'dar', da: 'dar', dao: 'dar', deu: 'dar', deram: 'dar', dava: 'dar', dado: 'dar',
+        vejo: 'ver', ve: 'ver', viu: 'ver', viram: 'ver', via: 'ver', visto: 'ver',
+        ouco: 'ouvir', ouve: 'ouvir', ouviu: 'ouvir', ouviram: 'ouvir', ouvia: 'ouvir', ouvido: 'ouvir',
+        sei: 'saber', sabe: 'saber', soube: 'saber', souberam: 'saber', sabia: 'saber',
+        posso: 'poder', pode: 'poder', pude: 'poder', puderam: 'poder', podia: 'poder',
+        quero: 'querer', quer: 'querer', quis: 'querer', quiseram: 'querer', queria: 'querer',
+        trago: 'trazer', traz: 'trazer', trouxe: 'trazer', trouxeram: 'trazer', trazia: 'trazer',
+        ponho: 'por', poe: 'por', pos: 'por', puseram: 'por', punha: 'por', posto: 'por',
+        caiu: 'cair', sairam: 'sair', saiu: 'sair', creu: 'crer', creram: 'crer',
+        morreu: 'morrer', viveu: 'viver', escreveu: 'escrever', nasceram: 'nascer', nasceu: 'nascer'
+      };
+      if (irregulars[clean]) add(irregulars[clean]);
+
+      const verbSuffixes = [
+        ['aremos', 'ar'], ['eremos', 'er'], ['iremos', 'ir'],
+        ['areis', 'ar'],  ['ereis', 'er'],  ['ireis', 'ir'],
+        ['arao', 'ar'],   ['erao', 'er'],   ['irao', 'ir'],
+        ['aria', 'ar'],   ['eria', 'er'],   ['iria', 'ir'],
+        ['ariam', 'ar'],  ['eriam', 'er'],  ['iriam', 'ir'],
+        ['aras', 'ar'],   ['eras', 'er'],   ['iras', 'ir'],
+        ['arei', 'ar'],   ['erei', 'er'],   ['irei', 'ir'],
+        ['avamos', 'ar'], ['iamos', 'er'],  ['iamos', 'ir'],
+        ['avam', 'ar'],   ['iam', 'er'],    ['iam', 'ir'],
+        ['ava', 'ar'],    ['ia', 'er'],     ['ia', 'ir'],
+        ['avas', 'ar'],   ['ias', 'er'],    ['ias', 'ir'],
+        ['aram', 'ar'],   ['eram', 'er'],   ['iram', 'ir'],
+        ['astes', 'ar'],  ['estes', 'er'],  ['istes', 'ir'],
+        ['aste', 'ar'],   ['este', 'er'],   ['iste', 'ir'],
+        ['asse', 'ar'],   ['esse', 'er'],   ['isse', 'ir'],
+        ['assem', 'ar'],  ['essem', 'er'],  ['issem', 'ir'],
+        ['assemos', 'ar'],['essemos', 'er'],['issemos', 'ir'],
+        ['amos', 'ar'],   ['emos', 'er'],   ['imos', 'ir'],
+        ['ou', 'ar'],     ['eu', 'er'],     ['iu', 'ir'],
+        ['ei', 'ar'],
+        ['ando', 'ar'],   ['endo', 'er'],   ['indo', 'ir'],
+        ['ados', 'ar'],   ['adas', 'ar'],   ['ado', 'ar'],  ['ada', 'ar'],
+        ['idos', 'er'],   ['idas', 'er'],   ['ido', 'er'],  ['ida', 'er'],
+        ['idos', 'ir'],   ['idas', 'ir'],   ['ido', 'ir'],  ['ida', 'ir'],
+        ['ais', 'ar'],    ['eis', 'er'],    ['is', 'ir'],
+        ['am', 'ar'],     ['em', 'er'],     ['em', 'ir'],
+        ['as', 'ar'],     ['es', 'er'],     ['es', 'ir'],
+        ['a', 'ar'],      ['e', 'er'],      ['e', 'ir'],
+        ['o', 'ar'],      ['o', 'er'],      ['o', 'ir']
+      ];
+
+      for (const [suf, rep] of verbSuffixes) {
+        if (clean.endsWith(suf) && clean.length - suf.length >= 2) {
+          add(clean.slice(0, -suf.length) + rep);
+        }
+      }
+
+      if (clean.endsWith('oes') && clean.length > 4) add(clean.slice(0, -3) + 'ao');
+      if (clean.endsWith('aes') && clean.length > 4) add(clean.slice(0, -3) + 'ao');
+      if (clean.endsWith('ais') && clean.length > 4) add(clean.slice(0, -3) + 'al');
+      if (clean.endsWith('eis') && clean.length > 4) add(clean.slice(0, -3) + 'el');
+      if (clean.endsWith('ois') && clean.length > 4) add(clean.slice(0, -3) + 'ol');
+      if (clean.endsWith('ns') && clean.length > 3)  add(clean.slice(0, -2) + 'm');
+      if (clean.endsWith('res') && clean.length > 4) add(clean.slice(0, -2));
+      if (clean.endsWith('zes') && clean.length > 4) add(clean.slice(0, -2));
+      if (clean.endsWith('s') && clean.length > 3)   add(clean.slice(0, -1));
+      if (clean.endsWith('a') && clean.length > 4)   add(clean.slice(0, -1) + 'o');
+
+      return Array.from(set);
+    }
+
+    async function fetchDicionarioAbertoWord(word) {
+      try {
+        const res = await fetch(`https://api.dicionario-aberto.net/word/${encodeURIComponent(word)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length || !data[0].xml) return null;
+        const defs = Array.from(data[0].xml.matchAll(/<def>([\s\S]*?)<\/def>/gi))
+          .map(m => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+          .filter(Boolean);
+        if (!defs.length) return null;
+        return { word: data[0].word || word, defs };
+      } catch {
+        return null;
+      }
+    }
+
+    async function lookupWordMeaning(rawWord) {
+      const input = String(rawWord || '').trim();
+      if (!input) return null;
+
+      const candidates = buildWordCandidates(input);
+      const inputNorm = stripDiacritics(input).replace(/[^a-z0-9]/g, '');
+
+      for (const cand of candidates) {
+        const candNorm = stripDiacritics(cand);
+        for (const [k, v] of Object.entries(BIBLE_GLOSSARY)) {
+          if (stripDiacritics(k) === candNorm) {
+            return {
+              word: k,
+              fromWord: stripDiacritics(k) !== inputNorm ? input : '',
+              source: 'Dicionário Bíblico',
+              defs: [v]
+            };
+          }
+        }
+      }
+
+      for (const cand of candidates) {
+        const hit = await fetchDicionarioAbertoWord(cand);
+        if (hit) {
+          return {
+            word: hit.word,
+            fromWord: stripDiacritics(hit.word) !== inputNorm ? input : '',
+            source: 'Dicionário Online',
+            defs: hit.defs
+          };
+        }
+      }
+
+      const prefixes = [];
+      for (const cand of candidates) {
+        const n = stripDiacritics(cand).replace(/[^a-z]/g, '');
+        if (n.length >= 4 && !prefixes.includes(n.slice(0, 4))) prefixes.push(n.slice(0, 4));
+        if (n.length >= 3 && !prefixes.includes(n.slice(0, 3))) prefixes.push(n.slice(0, 3));
+      }
+
+      const candidateNormSet = new Set(candidates.map(c => stripDiacritics(c)));
+
+      for (const pref of prefixes.slice(0, 4)) {
+        try {
+          const res = await fetch(`https://api.dicionario-aberto.net/prefix/${encodeURIComponent(pref)}`);
+          if (!res.ok) continue;
+          const list = await res.json();
+          if (!Array.isArray(list)) continue;
+          const match = list.find(item => candidateNormSet.has(stripDiacritics(item.word || '')));
+          if (match && match.word) {
+            const hit = await fetchDicionarioAbertoWord(match.word);
+            if (hit) {
+              return {
+                word: hit.word,
+                fromWord: stripDiacritics(hit.word) !== inputNorm ? input : '',
+                source: 'Dicionário Online',
+                defs: hit.defs
+              };
+            }
+          }
+        } catch {}
+      }
+
+      return null;
+    }
+
+    async function runDictLookup(word) {
+      const box = document.getElementById('dictResultBox');
+      const input = document.getElementById('dictSearchInput');
+      if (!box) return;
+      const w = String(word || '').trim();
+      if (!w) return;
+      if (input) input.value = w;
+      box.innerHTML = `<p class="text-sm text-muted">Buscando significado de <strong>${escapeHtml(w)}</strong>...</p>`;
+      const result = await lookupWordMeaning(w);
+      if (!result) {
+        box.innerHTML = `<p class="text-sm text-muted">Não encontramos uma definição para <strong>${escapeHtml(w)}</strong>.</p>`;
+        return;
+      }
+      const fromHtml = result.fromWord ? ` <span class="text-xs text-muted font-normal">(de "${escapeHtml(result.fromWord)}")</span>` : '';
+      const defsHtml = result.defs.slice(0, 4).map((d, i) => `<p class="text-sm leading-relaxed text-[var(--text-main)]">${result.defs.length > 1 ? `<strong>${i + 1}.</strong> ` : ''}${escapeHtml(d)}</p>`).join('');
+      box.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-base text-[var(--text-main)]">${escapeHtml(result.word)}${fromHtml}</p>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface border border-theme shrink-0" style="color: var(--accent);">${escapeHtml(result.source)}</span>
+          </div>
+          <div class="space-y-1 pt-0.5">${defsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderDictVerseWords() {
+      const wrap = document.getElementById('dictVerseWords');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const data = BIBLE_CACHE[state.version];
+      const text = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx]?.[compareState.verseIdx] || '';
+      const rawTokens = text.split(/\s+/).map(t => t.replace(/^[^a-zA-ZÀ-ÿ]+|[^a-zA-ZÀ-ÿ-]+$/g, '')).filter(w => w.length >= 3);
+      const seen = new Set();
+      const unique = [];
+      for (const w of rawTokens) {
+        const key = stripDiacritics(w);
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(w);
+        }
+      }
+      unique.sort((a, b) => Number(isWordInGlossary(b)) - Number(isWordInGlossary(a)));
+
+      unique.forEach(word => {
+        const inGlossary = isWordInGlossary(word);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = word;
+        btn.className = inGlossary
+          ? 'px-2.5 py-1 rounded-full border text-xs font-bold transition hover:opacity-85 active:scale-95 surface'
+          : 'px-2.5 py-1 rounded-full border border-theme text-xs font-semibold transition hover:opacity-85 active:scale-95 surface';
+        if (inGlossary) {
+          btn.style.borderColor = 'var(--accent)';
+          btn.style.color = 'var(--accent)';
+        }
+        btn.addEventListener('click', () => runDictLookup(word));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function switchCompareTab(tab) {
+      compareActiveTab = tab === 'dict' ? 'dict' : 'compare';
+      const tabCompare = document.getElementById('tabCompareView');
+      const tabDict = document.getElementById('tabDictView');
+      const bodyCompare = document.getElementById('compareModalBody');
+      const bodyDict = document.getElementById('dictModalBody');
+      if (tabCompare) tabCompare.classList.toggle('active', compareActiveTab === 'compare');
+      if (tabDict) tabDict.classList.toggle('active', compareActiveTab === 'dict');
+      if (bodyCompare) bodyCompare.classList.toggle('hidden', compareActiveTab !== 'compare');
+      if (bodyDict) bodyDict.classList.toggle('hidden', compareActiveTab !== 'dict');
+      if (compareActiveTab === 'dict') renderDictVerseWords();
+    }
+
+    const COMPARE_VERSIONS_META = [
+      { key: 'nvi', label: 'NVI — Nova Versão Internacional' },
+      { key: 'nbv', label: 'NBV — Open Nova Bíblia Viva (2007)' },
+      { key: 'aa', label: 'AA — Almeida Revisada (Imprensa Bíblica)' },
+      { key: 'blv', label: 'BLV — Bíblia Livre (Almeida 1819, rev. 2018)' },
+      { key: 'acf', label: 'ACF — Almeida Corrigida Fiel' },
+      { key: 'ara', label: 'ARA — Almeida Revista e Atualizada' }
+    ];
+
+    function loadCompareSelectedVersions() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('biblia_compare_versions') || 'null');
+        if (Array.isArray(saved) && saved.length > 0) {
+          const valid = saved.filter(k => COMPARE_VERSIONS_META.some(v => v.key === k));
+          if (valid.length > 0) return valid;
+        }
+      } catch (_) {}
+      return COMPARE_VERSIONS_META.map(v => v.key);
+    }
+
+    let compareSelectedVersions = loadCompareSelectedVersions();
+
+    function saveCompareSelectedVersions() {
+      localStorage.setItem('biblia_compare_versions', JSON.stringify(compareSelectedVersions));
+    }
+
+    function setComparePickerVisible(visible) {
+      const picker = document.getElementById('compareVersionsPicker');
+      const tabsBar = document.getElementById('compareTabsBar');
+      const bodyCompare = document.getElementById('compareModalBody');
+      const bodyDict = document.getElementById('dictModalBody');
+      const navFooter = document.getElementById('compareNavFooter');
+
+      if (picker) picker.classList.toggle('hidden', !visible);
+      if (tabsBar) tabsBar.classList.toggle('hidden', visible);
+      if (navFooter) navFooter.classList.toggle('hidden', visible);
+
+      if (visible) {
+        if (bodyCompare) bodyCompare.classList.add('hidden');
+        if (bodyDict) bodyDict.classList.add('hidden');
+      } else {
+        if (bodyCompare) bodyCompare.classList.toggle('hidden', compareActiveTab !== 'compare');
+        if (bodyDict) bodyDict.classList.toggle('hidden', compareActiveTab !== 'dict');
+      }
+    }
+
+    function renderCompareVersionsPicker() {
+      const list = document.getElementById('compareVersionsList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      COMPARE_VERSIONS_META.forEach(v => {
+        const checked = compareSelectedVersions.includes(v.key);
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-2.5 px-2.5 py-2 rounded-xl border border-theme surface cursor-pointer hover:opacity-85 transition text-xs sm:text-sm';
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = checked;
+        input.className = 'w-4 h-4 accent-blue-600 shrink-0';
+        input.addEventListener('change', () => {
+          if (input.checked) {
+            if (!compareSelectedVersions.includes(v.key)) {
+              compareSelectedVersions.push(v.key);
+            }
+          } else {
+            if (compareSelectedVersions.length <= 1) {
+              input.checked = true;
+              showToast('Mantenha pelo menos 1 versão selecionada');
+              return;
+            }
+            compareSelectedVersions = compareSelectedVersions.filter(k => k !== v.key);
+          }
+          compareSelectedVersions = COMPARE_VERSIONS_META
+            .map(m => m.key)
+            .filter(k => compareSelectedVersions.includes(k));
+        });
+
+        const span = document.createElement('span');
+        span.className = 'font-semibold leading-tight';
+        span.textContent = v.label;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        list.appendChild(label);
+      });
+    }
+
+    function updateCompareNavButtons() {
+      const btnPrev = document.getElementById('btnComparePrev');
+      const btnNext = document.getElementById('btnCompareNext');
+      if (!btnPrev || !btnNext) return;
+      const data = BIBLE_CACHE[state.version];
+      const verses = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx] || [];
+      btnPrev.disabled = compareState.verseIdx <= 0;
+      btnNext.disabled = verses.length === 0 || compareState.verseIdx >= verses.length - 1;
+    }
+
+    async function openCompareModal(bookIdx, chapIdx, verseIdx, bookName) {
+      compareState = { bookIdx, chapIdx, verseIdx, bookName };
+      const modal = document.getElementById('compareModal');
+      const title = document.getElementById('compareModalTitle');
+      const body = document.getElementById('compareModalBody');
+      title.textContent = `${bookName} ${chapIdx + 1}:${verseIdx + 1}`;
+      body.innerHTML = `<p class="text-sm text-muted text-center py-6">Carregando versões...</p>`;
+      updateCompareNavButtons();
+      renderCompareVersionsPicker();
+      if (compareActiveTab === 'dict') renderDictVerseWords();
+      modal.classList.remove('hidden');
+
+      const versions = COMPARE_VERSIONS_META.filter(v => compareSelectedVersions.includes(v.key));
+
+      body.innerHTML = '';
+      for (const v of versions) {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-xl border border-theme muted-bg space-y-1';
+        const isCurrent = v.key === state.version;
+        card.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold" style="color: var(--accent);">${escapeHtml(v.label)}</span>${isCurrent ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface border border-theme">Atual</span>' : ''}</div><p class="text-sm leading-relaxed text-muted">Carregando...</p>`;
+        body.appendChild(card);
+        const textEl = card.querySelector('p');
+        try {
+          const data = await ensureVersionLoaded(v.key);
+          const verseText = data?.[bookIdx]?.chapters?.[chapIdx]?.[verseIdx];
+          if (verseText) {
+            textEl.textContent = verseText;
+            textEl.classList.remove('text-muted');
+          } else {
+            textEl.textContent = 'Versículo não encontrado nesta versão.';
+          }
+        } catch (_) {
+          textEl.textContent = 'Erro ao carregar esta versão.';
+        }
+      }
+    }
+
+    function openQuickChapterModal() {
+      if (currentMode === 'harpa') {
+        openSidebar();
+        switchSidebarTab('harpa');
+        return;
+      }
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[state.bookIndex] || data[0];
+      document.getElementById('quickChapterBookTitle').textContent = book.name;
+      const grid = document.getElementById('quickChapterGrid');
+      grid.innerHTML = '';
+
+      book.chapters.forEach((_, cIdx) => {
+        const btn = document.createElement('button');
+        const active = cIdx === state.chapterIndex;
+        btn.type = 'button';
+        btn.className = 'sidebar-item aspect-square rounded-xl border border-theme font-bold text-sm flex items-center justify-center transition hover:opacity-85';
+        if (active) btn.classList.add('active');
+        btn.textContent = String(cIdx + 1);
+        btn.addEventListener('click', () => {
+          currentMode = 'bible';
+          state.chapterIndex = cIdx;
+          savePosition();
+          renderChapter();
+          document.getElementById('quickChapterModal').classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grid.appendChild(btn);
+      });
+      document.getElementById('quickChapterModal').classList.remove('hidden');
+    }
+
+    function renderChapter(highlightVerseIdx = -1) {
+      stopCurrentHymnAudio();
+      currentMode = 'bible';
+      syncSearchBarVisibility();
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      if (state.bookIndex >= data.length) state.bookIndex = 0;
+      const book = data[state.bookIndex];
+      if (state.chapterIndex >= book.chapters.length) state.chapterIndex = 0;
+      const verses = book.chapters[state.chapterIndex];
+
+      document.getElementById('headerTitle').textContent = `${book.name} ${state.chapterIndex + 1}`;
+      document.getElementById('headerVersionText').textContent = state.version.toUpperCase();
+
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('searchResults').classList.add('hidden');
+
+      const content = document.getElementById('chapterContent');
+      content.classList.remove('hidden');
+      content.innerHTML = '';
+      content.classList.remove('chapter-enter');
+      void content.offsetWidth;
+      content.classList.add('chapter-enter');
+
+      const list = document.createElement('div');
+      list.className = 'space-y-1.5';
+
+      verses.forEach((text, vIdx) => {
+        const row = document.createElement('div');
+        row.id = `verse-${vIdx}`;
+        row.className = 'flex items-start gap-1.5 px-0.5 py-0.5 rounded-xl transition';
+        if (vIdx === highlightVerseIdx) row.classList.add('highlight-verse');
+
+        const num = document.createElement('span');
+        num.className = 'verse-num pt-1';
+        num.textContent = vIdx + 1;
+
+        const p = document.createElement('p');
+        p.className = 'flex-1 m-0 cursor-pointer';
+        p.title = 'Toque para comparar versões';
+        p.textContent = text;
+        p.addEventListener('click', () => {
+          openCompareModal(state.bookIndex, state.chapterIndex, vIdx, book.name);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-col sm:flex-row items-center gap-2 self-center shrink-0 pl-1.5 sm:pl-3';
+
+        const fav = isFavorited(state.bookIndex, state.chapterIndex, vIdx);
+        const btnFav = document.createElement('button');
+        btnFav.title = 'Favoritar versículo';
+        btnFav.className = `p-2 sm:p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hover:opacity-80 active:scale-95 transition ${fav ? 'text-yellow-500' : 'text-muted'}`;
+        btnFav.innerHTML = getStarIconSvg(fav);
+        btnFav.addEventListener('click', () => {
+          toggleFavorite(state.bookIndex, state.chapterIndex, vIdx, book.name, text);
+          const nowFav = isFavorited(state.bookIndex, state.chapterIndex, vIdx);
+          btnFav.className = `p-2 sm:p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hover:opacity-80 active:scale-95 transition ${nowFav ? 'text-yellow-500' : 'text-muted'}`;
+          btnFav.innerHTML = getStarIconSvg(nowFav);
+        });
+
+        const btnShare = document.createElement('button');
+        btnShare.title = 'Compartilhar versículo';
+        btnShare.className = 'p-2 sm:p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-muted hover:opacity-80 active:scale-95 transition';
+        btnShare.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
+        btnShare.addEventListener('click', () => {
+          shareVerse(`${book.name} ${state.chapterIndex + 1}:${vIdx + 1} (${state.version.toUpperCase()})`, text);
+        });
+
+        actions.appendChild(btnFav);
+        actions.appendChild(btnShare);
+        row.appendChild(num);
+        row.appendChild(p);
+        row.appendChild(actions);
+        list.appendChild(row);
+      });
+
+      content.appendChild(list);
+
+      const bibleCredit = BIBLE_TRANSLATION_CREDITS[state.version] || '';
+      if (bibleCredit) {
+        const creditFooter = document.createElement('div');
+        creditFooter.className = 'mt-6 pt-3 border-t border-theme text-xs text-muted space-y-1';
+        creditFooter.innerHTML = `
+          <p class="font-bold uppercase tracking-wider text-[10px]" style="color: var(--accent);">Créditos da Tradução</p>
+          <p class="italic leading-relaxed">${escapeHtml(bibleCredit)}</p>
+        `;
+        content.appendChild(creditFooter);
+      }
+
+      const isFirst = state.bookIndex === 0 && state.chapterIndex === 0;
+      const isLast = state.bookIndex === data.length - 1 && state.chapterIndex === book.chapters.length - 1;
+      document.getElementById('btnPrevChapter').disabled = isFirst;
+      document.getElementById('btnNextChapter').disabled = isLast;
+      savePosition();
+      applyFontSize();
+
+      if (highlightVerseIdx >= 0) {
+        setTimeout(() => {
+          const el = document.getElementById(`verse-${highlightVerseIdx}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    }
+
+    async function loadHarpa() {
+      const list = document.getElementById('harpaList');
+      if (HARPA_CACHE) {
+        renderHarpaList(document.getElementById('harpaFilterInput').value);
+        return;
+      }
+      list.innerHTML = `<p class="text-sm text-muted text-center py-6">Carregando Harpa Cristã...</p>`;
+
+      const fetchWithTimeout = async (url, ms = 8000) => {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+          const resp = await fetch(url, ctrl ? { signal: ctrl.signal, cache: 'default' } : { cache: 'default' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          return await resp.json();
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      };
+
+      const normalizeHarpa = (raw) => {
+        if (!raw) return [];
+        const entries = Array.isArray(raw)
+          ? raw.map((item, i) => ({
+              ...(item && typeof item === 'object' ? item : {}),
+              num: parseInt(item?.numero ?? item?.num ?? item?.id ?? (i + 1), 10)
+            }))
+          : Object.keys(raw).map(k => {
+              const item = raw[k];
+              const keyNum = parseInt(String(k).replace(/\D+/g, ''), 10);
+              const itemNum = parseInt(item?.numero ?? item?.num ?? item?.id ?? NaN, 10);
+              const num = !isNaN(itemNum) && itemNum > 0 ? itemNum : keyNum;
+              return {
+                ...(item && typeof item === 'object' ? item : {}),
+                num
+              };
+            });
+
+        const byNum = new Map();
+        entries
+          .filter(h => !isNaN(h.num) && h.num > 0 && (h.hino || h.titulo || h.verses || h.estrofes))
+          .forEach(h => {
+            const rawTitle = String(h.hino || h.titulo || `Hino ${h.num}`).trim();
+            const cleanTitle = rawTitle.replace(/^\d+\s*[-–—.:)]\s*/, '').trim() || `Hino ${h.num}`;
+            const rawAuthor = h.autor || h.compositor || h.author || h.creditos || h.musica || '';
+            const normalizedHymn = {
+              ...h,
+              num: h.num,
+              hino: `${h.num} - ${cleanTitle}`,
+              verses: h.verses || h.estrofes || null,
+              coro: h.coro || h.refrao || '',
+              autor: String(rawAuthor).trim()
+            };
+            if (!byNum.has(h.num)) {
+              byNum.set(h.num, normalizedHymn);
+            }
+          });
+
+        return Array.from(byNum.values()).sort((a, b) => a.num - b.num);
+      };
+
+      try {
+        let data = null;
+        let cache = null;
+
+        if ('caches' in window) {
+          try {
+            cache = await caches.open('biblia-versoes-v1');
+            for (const url of HARPA_URLS) {
+              const cached = await cache.match(url);
+              if (cached) {
+                data = await cached.json();
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!data) {
+          for (const url of HARPA_URLS) {
+            try {
+              const fetched = await fetchWithTimeout(url);
+              const parsed = normalizeHarpa(fetched);
+              if (parsed.length > 0) {
+                data = fetched;
+                if (cache) {
+                  try {
+                    await cache.put(url, new Response(JSON.stringify(fetched), {
+                      headers: { 'Content-Type': 'application/json' }
+                    }));
+                  } catch (_) {}
+                }
+                break;
+              }
+            } catch (_) {}
+          }
+        }
+
+        const normalized = normalizeHarpa(data);
+        if (!normalized.length) throw new Error('Falha ao baixar Harpa');
+
+        HARPA_CACHE = normalized;
+        renderHarpaList(document.getElementById('harpaFilterInput').value);
+      } catch (e) {
+        list.innerHTML = `<div class="text-center py-6 space-y-2"><p class="text-sm text-muted">Não foi possível carregar a Harpa.</p><button type="button" id="btnRetryHarpa" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">Tentar novamente</button></div>`;
+        const retry = document.getElementById('btnRetryHarpa');
+        if (retry) retry.addEventListener('click', loadHarpa);
+      }
+    }
+
+    function renderHarpaList(filter = '') {
+      if (!HARPA_CACHE) return;
+      const list = document.getElementById('harpaList');
+      list.innerHTML = '';
+      const q = normalizeSearchText(filter);
+
+      const filtered = HARPA_CACHE.filter(h => {
+        if (!q) return true;
+        if (String(h.num).includes(q) || normalizeSearchText(h.hino || '').includes(q)) return true;
+        if (h.coro && normalizeSearchText(h.coro).includes(q)) return true;
+        if (h.verses && Object.values(h.verses).some(v => normalizeSearchText(String(v).replace(/<br\s*\/?>/gi, ' ')).includes(q))) return true;
+        return false;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="text-sm text-muted text-center py-6">Nenhum hino encontrado.</p>`;
+        return;
+      }
+
+      filtered.forEach(h => {
+        const title = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+        const btn = document.createElement('button');
+        const active = currentMode === 'harpa' && currentHymnNumber === h.num;
+        btn.className = 'sidebar-item w-full text-left px-3 py-2 rounded-2xl border border-theme surface flex items-center gap-2.5 text-[15px] font-semibold transition hover:opacity-85';
+        if (active) btn.classList.add('active');
+        const badgeClass = active
+          ? 'min-w-[2.4rem] h-6 inline-flex items-center justify-center px-2 rounded-md text-xs font-bold border bg-white/20 text-white shrink-0'
+          : 'min-w-[2.4rem] h-6 inline-flex items-center justify-center px-2 rounded-md text-xs font-bold border border-theme text-muted shrink-0';
+        const formattedNum = formatHymnNumber(h.num);
+
+        const badge = document.createElement('span');
+        badge.className = badgeClass;
+        badge.textContent = formattedNum;
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'truncate';
+        appendHighlightedText(titleSpan, title, filter);
+
+        btn.appendChild(badge);
+        btn.appendChild(titleSpan);
+        btn.addEventListener('click', () => {
+          renderHymn(h);
+          renderHarpaList(document.getElementById('harpaFilterInput').value);
+          closeSidebar();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderHymn(h) {
+      stopCurrentHymnAudio();
+      currentMode = 'harpa';
+      currentHymnNumber = h.num;
+      syncSearchBarVisibility();
+      const formattedNum = formatHymnNumber(h.num);
+      const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+      const creditText = (HARPA_CREDITS_OVERRIDES[h.num] || h.autor || '').trim();
+
+      document.getElementById('headerTitle').textContent = `${formattedNum} ${cleanTitle}`;
+      document.getElementById('headerVersionText').textContent = 'HC';
+
+      document.getElementById('loadingState').classList.add('hidden');
+      document.getElementById('errorState').classList.add('hidden');
+      document.getElementById('searchResults').classList.add('hidden');
+
+      const content = document.getElementById('chapterContent');
+      content.classList.remove('hidden');
+      content.innerHTML = '';
+      content.classList.remove('chapter-enter');
+      void content.offsetWidth;
+      content.classList.add('chapter-enter');
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center gap-2 pb-2.5 mb-3 border-b border-theme';
+
+      const audioUrl = getHymnAudioUrl(h.num);
+      const playerWrap = document.createElement('div');
+      playerWrap.className = 'flex-1 min-w-0 px-2.5 py-1.5 rounded-2xl border border-theme muted-bg';
+
+      if (audioUrl) {
+        const audio = new Audio(audioUrl);
+        audio.preload = 'metadata';
+        currentAudioEl = audio;
+        setupMediaSession(h, audio);
+
+        playerWrap.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btnHymnPlay" aria-label="Tocar ou pausar hino" class="w-9 h-9 rounded-full text-white flex items-center justify-center shrink-0 hover:opacity-90 active:scale-95 transition shadow-sm" style="background-color: var(--accent);">
+              <svg id="iconHymnPlay" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconHymnPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <div class="flex-1 min-w-0 space-y-0.5">
+              <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-muted">
+                <span id="hymnAudioStatus" class="truncate">Pronto para tocar</span>
+                <span class="shrink-0"><span id="hymnAudioCur">0:00</span> / <span id="hymnAudioDur">0:00</span></span>
+              </div>
+              <input id="hymnAudioSeek" type="range" min="0" max="100" value="0" step="0.1" class="w-full h-1.5 rounded-lg cursor-pointer accent-blue-600 block" />
+            </div>
+          </div>
+        `;
+
+        const btnPlay = playerWrap.querySelector('#btnHymnPlay');
+        const iconPlay = playerWrap.querySelector('#iconHymnPlay');
+        const iconPause = playerWrap.querySelector('#iconHymnPause');
+        const statusEl = playerWrap.querySelector('#hymnAudioStatus');
+        const curEl = playerWrap.querySelector('#hymnAudioCur');
+        const durEl = playerWrap.querySelector('#hymnAudioDur');
+        const seekEl = playerWrap.querySelector('#hymnAudioSeek');
+
+        const syncPlayIcons = () => {
+          const playing = !audio.paused && !audio.ended;
+          iconPlay.classList.toggle('hidden', playing);
+          iconPause.classList.toggle('hidden', !playing);
+          if ('mediaSession' in navigator) {
+            try {
+              navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+            } catch (_) {}
+          }
+        };
+
+        btnPlay.addEventListener('click', async () => {
+          if (audio.paused) {
+            statusEl.textContent = 'Carregando áudio...';
+            try {
+              await audio.play();
+              statusEl.textContent = 'Tocando agora';
+            } catch (_) {
+              statusEl.textContent = 'Não foi possível reproduzir';
+            }
+          } else {
+            audio.pause();
+            statusEl.textContent = 'Pausado';
+          }
+          syncPlayIcons();
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+          durEl.textContent = formatAudioTime(audio.duration);
+          if (audio.paused) statusEl.textContent = 'Pronto para tocar';
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          curEl.textContent = formatAudioTime(audio.currentTime);
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            seekEl.value = String((audio.currentTime / audio.duration) * 100);
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          statusEl.textContent = 'Finalizado';
+          seekEl.value = '0';
+          syncPlayIcons();
+        });
+
+        audio.addEventListener('error', () => {
+          statusEl.textContent = 'Erro ao carregar áudio deste hino';
+          syncPlayIcons();
+        });
+
+        seekEl.addEventListener('input', () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (parseFloat(seekEl.value) / 100) * audio.duration;
+          }
+        });
+      } else {
+        playerWrap.innerHTML = `
+          <div class="flex items-center gap-2 text-xs text-muted truncate">
+            <span class="inline-flex w-7 h-7 rounded-full items-center justify-center surface border border-theme shrink-0">♪</span>
+            <span class="font-semibold truncate">Áudio não configurado.</span>
+          </div>
+        `;
+      }
+
+      const headerActions = document.createElement('div');
+      headerActions.className = 'flex items-center gap-1.5 shrink-0';
+
+      const favHymn = isHymnFavorited(h.num);
+      const favBtn = document.createElement('button');
+      favBtn.className = `p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-theme muted-bg hover:opacity-80 active:scale-95 transition shrink-0 ${favHymn ? 'text-yellow-500' : 'text-muted'}`;
+      favBtn.title = 'Favoritar hino';
+      favBtn.innerHTML = getStarIconSvg(favHymn);
+      favBtn.addEventListener('click', () => {
+        toggleHymnFavorite(h);
+        const nowFav = isHymnFavorited(h.num);
+        favBtn.className = `p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-theme muted-bg hover:opacity-80 active:scale-95 transition shrink-0 ${nowFav ? 'text-yellow-500' : 'text-muted'}`;
+        favBtn.innerHTML = getStarIconSvg(nowFav);
+      });
+
+      const shareBtn = document.createElement('button');
+      shareBtn.className = 'p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-theme muted-bg text-muted hover:opacity-80 active:scale-95 transition shrink-0';
+      shareBtn.title = 'Compartilhar hino';
+      shareBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
+      shareBtn.addEventListener('click', () => {
+        const parts = [`${h.num} - ${cleanTitle}`];
+        if (h.verses) {
+          const keys = Object.keys(h.verses);
+          keys.forEach((k, i) => {
+            parts.push(`${k}. ${String(h.verses[k] || '').replace(/<br\s*\/?>/gi, '\n')}`);
+            if (h.coro && shouldShowChorusAfterStanza(h.num, i, keys.length)) {
+              parts.push(`Coro:\n${String(h.coro || '').replace(/<br\s*\/?>/gi, '\n')}`);
+            }
+          });
+        }
+        if (creditText) parts.push(`Créditos: ${creditText}`);
+        shareVerse(`${h.num} - ${cleanTitle} (Harpa Cristã)`, parts.join('\n\n'));
+      });
+
+      headerActions.appendChild(favBtn);
+      headerActions.appendChild(shareBtn);
+      header.appendChild(playerWrap);
+      header.appendChild(headerActions);
+      content.appendChild(header);
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'space-y-4';
+
+      if (h.verses) {
+        const keys = Object.keys(h.verses);
+        keys.forEach((k, i) => {
+          const stanza = document.createElement('div');
+          stanza.className = 'flex gap-1.5 items-start px-0.5';
+          const numSpan = document.createElement('span');
+          numSpan.className = 'verse-num pt-1.5';
+          numSpan.textContent = k;
+
+          const p = document.createElement('p');
+          p.className = 'flex-1 m-0 whitespace-pre-line';
+          p.innerHTML = formatSafeHymnText(h.verses[k]);
+
+          stanza.appendChild(numSpan);
+          stanza.appendChild(p);
+          wrapper.appendChild(stanza);
+
+          if (h.coro && shouldShowChorusAfterStanza(h.num, i, keys.length)) {
+            const chorus = document.createElement('div');
+            chorus.className = 'p-3 rounded-xl border border-theme muted-bg italic space-y-1';
+            const chorusLabel = document.createElement('p');
+            chorusLabel.className = 'text-xs font-bold uppercase tracking-wider';
+            chorusLabel.style.color = 'var(--accent)';
+            chorusLabel.textContent = 'Coro';
+
+            const chorusBody = document.createElement('p');
+            chorusBody.className = 'm-0 whitespace-pre-line';
+            chorusBody.innerHTML = formatSafeHymnText(h.coro);
+
+            chorus.appendChild(chorusLabel);
+            chorus.appendChild(chorusBody);
+            wrapper.appendChild(chorus);
+          }
+        });
+      }
+
+      content.appendChild(wrapper);
+
+      if (creditText) {
+        const creditsFooter = document.createElement('div');
+        creditsFooter.className = 'mt-6 pt-3 border-t border-theme text-xs text-muted space-y-1';
+        const label = document.createElement('p');
+        label.className = 'font-bold uppercase tracking-wider text-[10px]';
+        label.style.color = 'var(--accent)';
+        label.textContent = 'Créditos da Harpa Cristã';
+
+        const desc = document.createElement('p');
+        desc.className = 'italic leading-relaxed';
+        desc.textContent = creditText;
+
+        creditsFooter.appendChild(label);
+        creditsFooter.appendChild(desc);
+        content.appendChild(creditsFooter);
+      }
+
+      const idxInCache = HARPA_CACHE ? HARPA_CACHE.findIndex(x => x.num === h.num) : -1;
+      document.getElementById('btnPrevChapter').disabled = idxInCache <= 0;
+      document.getElementById('btnNextChapter').disabled = idxInCache < 0 || idxInCache >= HARPA_CACHE.length - 1;
+      savePosition();
+      applyFontSize();
+    }
+
+    function goPrevChapter() {
+      if (currentMode === 'harpa' && HARPA_CACHE) {
+        const idx = HARPA_CACHE.findIndex(x => x.num === currentHymnNumber);
+        if (idx > 0) {
+          renderHymn(HARPA_CACHE[idx - 1]);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      if (state.chapterIndex > 0) {
+        state.chapterIndex--;
+      } else if (state.bookIndex > 0) {
+        state.bookIndex--;
+        state.chapterIndex = data[state.bookIndex].chapters.length - 1;
+      }
+      savePosition();
+      renderChapter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goNextChapter() {
+      if (currentMode === 'harpa' && HARPA_CACHE) {
+        const idx = HARPA_CACHE.findIndex(x => x.num === currentHymnNumber);
+        if (idx >= 0 && idx < HARPA_CACHE.length - 1) {
+          renderHymn(HARPA_CACHE[idx + 1]);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+      const book = data[state.bookIndex];
+      if (state.chapterIndex < book.chapters.length - 1) {
+        state.chapterIndex++;
+      } else if (state.bookIndex < data.length - 1) {
+        state.bookIndex++;
+        state.chapterIndex = 0;
+      }
+      savePosition();
+      renderChapter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function performSearch(query) {
+      if (currentMode === 'harpa') return;
+      const q = normalizeSearchText(query);
+      const qCompact = q.replace(/\s+/g, '');
+      const resultsEl = document.getElementById('searchResults');
+      const contentEl = document.getElementById('chapterContent');
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        resultsEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+        return;
+      }
+
+      const data = BIBLE_CACHE[state.version];
+      if (!data) return;
+
+      const matches = [];
+      const maxResults = 120;
+      outer: for (let bIdx = 0; bIdx < data.length; bIdx++) {
+        const book = data[bIdx];
+        if (!book) continue;
+        const normBook = normalizeSearchText(book.name);
+        const normBookCompact = normBook.replace(/\s+/g, '');
+        for (let cIdx = 0; cIdx < book.chapters.length; cIdx++) {
+          const chap = book.chapters[cIdx];
+          const chapRef = `${normBook} ${cIdx + 1}`;
+          for (let vIdx = 0; vIdx < chap.length; vIdx++) {
+            const verse = chap[vIdx];
+            const fullRef = `${chapRef} ${vIdx + 1}`;
+            const fullRefCompact = `${normBookCompact}${cIdx + 1}${vIdx + 1}`;
+            const normVerse = normalizeSearchText(verse);
+            if (
+              normVerse.includes(q) ||
+              fullRef.includes(q) ||
+              chapRef === q ||
+              `${cIdx + 1} ${vIdx + 1}` === q ||
+              fullRefCompact === qCompact
+            ) {
+              matches.push({ bIdx, bookName: book.name, cIdx, vIdx, verse });
+              if (matches.length >= maxResults) break outer;
+            }
+          }
+        }
+      }
+
+      contentEl.classList.add('hidden');
+      resultsEl.classList.remove('hidden');
+      const countText = matches.length >= maxResults
+        ? `${matches.length}+ resultado(s)`
+        : `${matches.length} resultado(s)`;
+      resultsEl.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-muted pb-2 border-b border-theme">${escapeHtml(countText)} em toda a Bíblia</p>`;
+
+      if (!matches.length) {
+        resultsEl.innerHTML += `<p class="text-sm text-muted py-6 text-center">Nenhum versículo encontrado.</p>`;
+        return;
+      }
+
+      matches.forEach(m => {
+        const item = document.createElement('button');
+        item.className = 'w-full text-left p-2.5 rounded-xl border border-theme hover:opacity-85 transition space-y-1';
+        const refP = document.createElement('p');
+        refP.className = 'text-xs font-bold';
+        refP.style.color = 'var(--accent)';
+        refP.textContent = `${m.bookName} ${m.cIdx + 1}:${m.vIdx + 1}`;
+
+        const verseP = document.createElement('p');
+        verseP.className = 'text-sm leading-snug';
+        appendHighlightedText(verseP, m.verse, query);
+
+        item.appendChild(refP);
+        item.appendChild(verseP);
+        item.addEventListener('click', () => {
+          document.getElementById('searchInput').value = '';
+          document.getElementById('btnClearSearch').classList.add('hidden');
+          state.bookIndex = m.bIdx;
+          state.chapterIndex = m.cIdx;
+          savePosition();
+          renderBooksList(document.getElementById('bookFilterInput').value);
+          renderChaptersGrid();
+          renderChapter(m.vIdx);
+        });
+        resultsEl.appendChild(item);
+      });
+    }
+
+    function openFavoritesModal() {
+      const list = document.getElementById('favoritesList');
+      list.innerHTML = '';
+
+      document.querySelectorAll('.fav-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.favFilter === favoritesFilter);
+      });
+
+      const filteredFavorites = state.favorites
+        .map((f, idx) => ({ f, idx }))
+        .filter(({ f }) => {
+          if (favoritesFilter === 'bible') return f.type !== 'harpa';
+          if (favoritesFilter === 'harpa') return f.type === 'harpa';
+          return true;
+        });
+
+      if (!filteredFavorites.length) {
+        const emptyMsg = favoritesFilter === 'bible'
+          ? 'Nenhum versículo da Bíblia favoritado ainda.'
+          : favoritesFilter === 'harpa'
+            ? 'Nenhum hino da Harpa favoritado ainda.'
+            : 'Nenhum item favoritado ainda.';
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">${escapeHtml(emptyMsg)}</p>`;
+      } else {
+        filteredFavorites.forEach(({ f, idx }) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl border border-theme muted-bg space-y-1.5';
+          const titleLabel = f.type === 'harpa'
+            ? `${f.bookName || 'Hino'} (${f.version || 'HC'})`
+            : `${f.bookName || 'Livro'} ${(f.chapIdx ?? 0) + 1}:${(f.verseIdx ?? 0) + 1} (${f.version || 'NVI'})`;
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+
+          const goBtn = document.createElement('button');
+          goBtn.type = 'button';
+          goBtn.className = 'text-xs font-bold hover:underline text-left';
+          goBtn.style.color = 'var(--accent)';
+          goBtn.textContent = titleLabel;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-xs text-muted hover:opacity-80 shrink-0 px-1.5 py-0.5 rounded-lg';
+          delBtn.textContent = 'Remover';
+
+          const textEl = document.createElement('p');
+          textEl.className = 'text-sm leading-snug cursor-pointer';
+          textEl.textContent = f.text || '';
+
+          topRow.appendChild(goBtn);
+          topRow.appendChild(delBtn);
+          card.appendChild(topRow);
+          card.appendChild(textEl);
+
+          const goToFavorite = async () => {
+            document.getElementById('favoritesModal').classList.add('hidden');
+            closeSidebar();
+            if (f.type === 'harpa') {
+              if (!HARPA_CACHE) await loadHarpa();
+              const hymn = HARPA_CACHE && HARPA_CACHE.find(x => x.num === f.hymnNum);
+              if (hymn) renderHymn(hymn);
+            } else {
+              currentMode = 'bible';
+              state.bookIndex = f.bookIdx ?? 0;
+              state.chapterIndex = f.chapIdx ?? 0;
+              savePosition();
+              if (!BIBLE_CACHE[state.version]) {
+                await initBible();
+              }
+              renderBooksList(document.getElementById('bookFilterInput').value);
+              renderChaptersGrid();
+              renderChapter(f.verseIdx ?? -1);
+            }
+          };
+
+          goBtn.addEventListener('click', goToFavorite);
+          textEl.addEventListener('click', goToFavorite);
+
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.favorites.splice(idx, 1);
+            localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
+            updateFavoritesCount();
+            openFavoritesModal();
+            if (currentMode === 'bible') {
+              renderChapter();
+            } else if (currentMode === 'harpa' && HARPA_CACHE) {
+              const hymn = HARPA_CACHE.find(x => x.num === currentHymnNumber);
+              if (hymn) renderHymn(hymn);
+            }
+          });
+          list.appendChild(card);
+        });
+      }
+      document.getElementById('favoritesModal').classList.remove('hidden');
+    }
+
+    // Event Listeners
+    document.getElementById('btnOpenSidebar').addEventListener('click', openSidebar);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeSidebar);
+    document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
+    document.getElementById('btnHeaderTitle').addEventListener('click', openQuickChapterModal);
+
+    const sidebarAppIconEl = document.getElementById('sidebarAppIcon');
+    const logoPreviewModalEl = document.getElementById('logoPreviewModal');
+    const btnCloseLogoPreviewEl = document.getElementById('btnCloseLogoPreview');
+    if (sidebarAppIconEl && logoPreviewModalEl) {
+      sidebarAppIconEl.addEventListener('click', () => {
+        const expandedLogo = document.getElementById('expandedAppIcon');
+        if (expandedLogo && !expandedLogo.src && sidebarAppIconEl.src) {
+          expandedLogo.src = sidebarAppIconEl.src;
+        }
+        logoPreviewModalEl.classList.remove('hidden');
+      });
+      logoPreviewModalEl.addEventListener('click', (e) => {
+        if (e.target === logoPreviewModalEl) {
+          logoPreviewModalEl.classList.add('hidden');
+        }
+      });
+    }
+    if (btnCloseLogoPreviewEl && logoPreviewModalEl) {
+      btnCloseLogoPreviewEl.addEventListener('click', () => {
+        logoPreviewModalEl.classList.add('hidden');
+      });
+    }
+
+    // Configurações e Acordeão automático
+    document.getElementById('btnOpenSettings').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseSettingsModal').addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.accordion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.accordion-btn').forEach(other => {
+          if (other !== btn) {
+            other.setAttribute('aria-expanded', 'false');
+            const otherContent = other.nextElementSibling;
+            if (otherContent) otherContent.classList.add('hidden');
+          }
+        });
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const content = btn.nextElementSibling;
+        if (content) content.classList.toggle('hidden', expanded);
+      });
+    });
+
+    // Abas Comparar / Significado
+    document.getElementById('tabCompareView')?.addEventListener('click', () => switchCompareTab('compare'));
+    document.getElementById('tabDictView')?.addEventListener('click', () => switchCompareTab('dict'));
+    document.getElementById('btnDictSearch')?.addEventListener('click', () => {
+      const val = document.getElementById('dictSearchInput')?.value || '';
+      runDictLookup(val);
+    });
+    document.getElementById('dictSearchInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runDictLookup(e.target.value);
+      }
+    });
+
+    document.getElementById('btnCompareSettings').addEventListener('click', () => {
+      const picker = document.getElementById('compareVersionsPicker');
+      const isHidden = picker ? picker.classList.contains('hidden') : true;
+      if (isHidden) {
+        renderCompareVersionsPicker();
+        setComparePickerVisible(true);
+      } else {
+        setComparePickerVisible(false);
+      }
+    });
+    document.getElementById('btnComparePickerDone')?.addEventListener('click', () => {
+      saveCompareSelectedVersions();
+      setComparePickerVisible(false);
+      openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx, compareState.bookName);
+    });
+    document.getElementById('btnCloseCompareModal').addEventListener('click', () => {
+      document.getElementById('compareModal').classList.add('hidden');
+      setComparePickerVisible(false);
+    });
+    document.getElementById('btnComparePrev').addEventListener('click', () => {
+      if (compareState.verseIdx > 0) {
+        openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx - 1, compareState.bookName);
+      }
+    });
+    document.getElementById('btnCompareNext').addEventListener('click', () => {
+      const data = BIBLE_CACHE[state.version];
+      const verses = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx] || [];
+      if (compareState.verseIdx < verses.length - 1) {
+        openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx + 1, compareState.bookName);
+      }
+    });
+    document.getElementById('btnCloseQuickChapter').addEventListener('click', () => {
+      document.getElementById('quickChapterModal').classList.add('hidden');
+    });
+    document.getElementById('btnQuickOpenBooks').addEventListener('click', () => {
+      document.getElementById('quickChapterModal').classList.add('hidden');
+      openSidebar();
+      switchSidebarTab('books');
+    });
+
+    document.getElementById('btnHeaderFontDec').addEventListener('click', () => { state.fontSize -= 2; applyFontSize(); });
+    document.getElementById('btnHeaderFontInc').addEventListener('click', () => { state.fontSize += 2; applyFontSize(); });
+
+    document.getElementById('btnCycleTheme').addEventListener('click', () => {
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
+      applyTheme(next);
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+    });
+
+    document.getElementById('btnVersion').addEventListener('click', () => {
+      document.getElementById('versionModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseVersionModal').addEventListener('click', () => {
+      document.getElementById('versionModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.version-choice').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.version = btn.dataset.version;
+        savePosition();
+        document.getElementById('versionModal').classList.add('hidden');
+        await initBible();
+      });
+    });
+
+    document.getElementById('btnOpenFavorites').addEventListener('click', openFavoritesModal);
+    document.getElementById('btnCloseFavoritesModal').addEventListener('click', () => {
+      document.getElementById('favoritesModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.fav-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        favoritesFilter = btn.dataset.favFilter || 'all';
+        openFavoritesModal();
+      });
+    });
+
+    document.getElementById('tabBooks').addEventListener('click', () => switchSidebarTab('books'));
+    document.getElementById('tabChapters').addEventListener('click', () => switchSidebarTab('chapters'));
+    document.getElementById('tabHarpa').addEventListener('click', () => switchSidebarTab('harpa'));
+
+    document.getElementById('bookFilterInput').addEventListener('input', (e) => renderBooksList(e.target.value));
+    document.getElementById('harpaFilterInput').addEventListener('input', (e) => renderHarpaList(e.target.value));
+    const searchInputEl = document.getElementById('searchInput');
+    let searchDebounceTimer = null;
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => performSearch(val), 180);
+      });
+    }
+    const btnClearSearchEl = document.getElementById('btnClearSearch');
+    if (btnClearSearchEl) {
+      btnClearSearchEl.addEventListener('click', () => {
+        if (searchInputEl) searchInputEl.value = '';
+        performSearch('');
+      });
+    }
+
+    document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
+    document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
+
+    // --- Notificações de Versículos (4 em 4 horas ou diariamente) ---
+    let verseNotifTimer = null;
+
+    function pickRandomVerseRef() {
+      const data = BIBLE_CACHE[state.version];
+      if (!data || !data.length) return null;
+      const bIdx = Math.floor(Math.random() * data.length);
+      const book = data[bIdx];
+      if (!book || !book.chapters || !book.chapters.length) return null;
+      const cIdx = Math.floor(Math.random() * book.chapters.length);
+      const chap = book.chapters[cIdx];
+      if (!chap || !chap.length) return null;
+      const vIdx = Math.floor(Math.random() * chap.length);
+      const text = chap[vIdx];
+      if (!text) return null;
+      return { bIdx, cIdx, vIdx, bookName: book.name, text };
+    }
+
+    function openVerseFromNotification(bIdx, cIdx, vIdx) {
+      currentMode = 'bible';
+      state.bookIndex = bIdx;
+      state.chapterIndex = cIdx;
+      savePosition();
+      const go = () => {
+        renderBooksList(document.getElementById('bookFilterInput')?.value || '');
+        renderChaptersGrid();
+        renderChapter(vIdx);
+      };
+      if (BIBLE_CACHE[state.version]) {
+        go();
+      } else {
+        initBible().then(go);
+      }
+    }
+
+    async function sendVerseNotification(manual = false) {
+      const ref = pickRandomVerseRef();
+      if (!ref) {
+        if (manual) showToast('Aguarde a Bíblia carregar');
+        return;
+      }
+
+      const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
+      const fullText = String(ref.text || '').trim();
+      const body = fullText.length > 160 ? fullText.slice(0, 157) + '...' : fullText;
+
+      // 1) Tenta notificação nativa via Capacitor (quando rodando no APK com plugin instalado)
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      if (isNative && localNotif && typeof localNotif.schedule === 'function') {
+        try {
+          await ensureNativeNotifChannel();
+          let perm = await localNotif.checkPermissions();
+          if (perm && perm.display !== 'granted') {
+            perm = await localNotif.requestPermissions();
+          }
+          if (!perm || perm.display !== 'granted') {
+            if (manual) showToast('Permissão de notificação negada no Android');
+            return;
+          }
+          await localNotif.schedule({
+            notifications: [{
+              title,
+              body,
+              largeBody: fullText,
+              summaryText: 'Bíblia Sagrada',
+              channelId: 'versiculos_diarios',
+              smallIcon: 'ic_stat_biblia',
+              iconColor: '#0284c7',
+              id: Math.floor(Date.now() % 2147483647),
+              extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+            }]
+          });
+          localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
+          if (manual) showToast('Notificação enviada');
+          return;
+        } catch (err) {
+          if (manual) showToast(`Erro no Android: ${err?.message || 'falha ao agendar'}`);
+          return;
+        }
+      }
+
+      // 2) No Web / PWA, tenta Service Worker registrado ou pronto
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = (await navigator.serviceWorker.getRegistration()) || (await Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise(resolve => setTimeout(() => resolve(null), 1500))
+          ]));
+          if (reg && typeof reg.showNotification === 'function') {
+            if ('Notification' in window && Notification.permission !== 'granted') {
+              const perm = await Notification.requestPermission();
+              if (perm !== 'granted') {
+                if (manual) showToast('Permissão de notificação negada');
+                return;
+              }
+            }
+            await reg.showNotification(title, {
+              body: fullText,
+              tag: 'biblia-versiculo-diario',
+              renotify: true,
+              data: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+            });
+            localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
+            if (manual) showToast('Notificação enviada');
+            return;
+          }
+        } catch (err) {
+          if (manual && (!('Notification' in window) || Notification.permission === 'denied')) {
+            showToast(`Notificação bloqueada: ${err?.message || 'verifique o navegador'}`);
+            return;
+          }
+        }
+      }
+
+      // 3) Fallback para Notification API direta
+      if (!('Notification' in window)) {
+        if (manual) {
+          showToast(
+            cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()
+              ? 'Adicione @capacitor/local-notifications para notificações no APK'
+              : 'Notificações não suportadas neste navegador'
+          );
+        }
+        return;
+      }
+
+      if (Notification.permission === 'denied') {
+        if (manual) showToast('Notificações bloqueadas nas configurações do site/app');
+        return;
+      }
+
+      if (Notification.permission !== 'granted') {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          if (manual) showToast('Permissão de notificação negada');
+          return;
+        }
+      }
+
+      try {
+        const notif = new Notification(title, {
+          body: fullText,
+          tag: 'biblia-versiculo-diario',
+          renotify: true
+        });
+        notif.onclick = () => {
+          try { window.focus(); } catch (_) {}
+          openVerseFromNotification(ref.bIdx, ref.cIdx, ref.vIdx);
+          notif.close();
+        };
+        localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
+        if (manual) showToast('Notificação enviada');
+      } catch (err) {
+        if (manual) {
+          const isMobileWeb = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          showToast(
+            isMobileWeb
+              ? 'No Android/Web, notificações exigem Service Worker ativo em HTTPS'
+              : `Não foi possível exibir: ${err?.message || 'erro do navegador'}`
+          );
+        }
+      }
+    }
+
+    function bindNotificationClickHandlers() {
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      if (localNotif && typeof localNotif.addListener === 'function' && !window.__verseNotifActionBound) {
+        window.__verseNotifActionBound = true;
+        localNotif.addListener('localNotificationActionPerformed', (event) => {
+          const extra = event?.notification?.extra;
+          if (!extra) return;
+          const bIdx = parseInt(extra.bIdx, 10);
+          const cIdx = parseInt(extra.cIdx, 10);
+          const vIdx = parseInt(extra.vIdx, 10);
+          if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
+            openVerseFromNotification(bIdx, cIdx, vIdx);
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator && !window.__verseSwMessageBound) {
+        window.__verseSwMessageBound = true;
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          const data = event?.data;
+          if (data && data.type === 'OPEN_VERSE') {
+            const bIdx = parseInt(data.bIdx, 10);
+            const cIdx = parseInt(data.cIdx, 10);
+            const vIdx = parseInt(data.vIdx, 10);
+            if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
+              openVerseFromNotification(bIdx, cIdx, vIdx);
+            }
+          }
+        });
+      }
+    }
+
+    function scheduleVerseNotifications() {
+      bindNotificationClickHandlers();
+      clearInterval(verseNotifTimer);
+      verseNotifTimer = null;
+      if (!state.notifEnabled) return;
+      const ms = state.notifIntervalHours * 60 * 60 * 1000;
+      const last = parseInt(localStorage.getItem('biblia_notif_last_sent') || '0', 10) || 0;
+      if (Date.now() - last >= ms) {
+        setTimeout(() => sendVerseNotification(false), 3000);
+      }
+      verseNotifTimer = setInterval(() => sendVerseNotification(false), ms);
+    }
+
+    const toggleVerseNotifEl = document.getElementById('toggleVerseNotifications');
+    const selectVerseNotifIntervalEl = document.getElementById('selectVerseNotifInterval');
+    const btnTestVerseNotifEl = document.getElementById('btnTestVerseNotification');
+
+    if (toggleVerseNotifEl) {
+      toggleVerseNotifEl.checked = state.notifEnabled;
+      toggleVerseNotifEl.addEventListener('change', async () => {
+        if (toggleVerseNotifEl.checked && 'Notification' in window && Notification.permission !== 'granted') {
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') {
+            toggleVerseNotifEl.checked = false;
+            showToast('Ative a permissão de notificações no navegador');
+            return;
+          }
+        }
+        state.notifEnabled = toggleVerseNotifEl.checked;
+        localStorage.setItem('biblia_notif_enabled', state.notifEnabled ? '1' : '0');
+        scheduleVerseNotifications();
+        showToast(state.notifEnabled ? 'Notificações ativadas' : 'Notificações desativadas');
+      });
+    }
+
+    if (selectVerseNotifIntervalEl) {
+      selectVerseNotifIntervalEl.value = String(state.notifIntervalHours);
+      selectVerseNotifIntervalEl.addEventListener('change', () => {
+        state.notifIntervalHours = parseInt(selectVerseNotifIntervalEl.value, 10) || 4;
+        localStorage.setItem('biblia_notif_interval', String(state.notifIntervalHours));
+        scheduleVerseNotifications();
+        showToast(`Frequência: a cada ${state.notifIntervalHours}h`);
+      });
+    }
+
+    if (btnTestVerseNotifEl) {
+      btnTestVerseNotifEl.addEventListener('click', () => sendVerseNotification(true));
+    }
+
+    const btnScrollTop = document.getElementById('btnScrollTop');
+    function toggleScrollTopBtn() {
+      if (!btnScrollTop) return;
+      btnScrollTop.classList.toggle('hidden', window.scrollY < 260);
+    }
+    window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+    if (btnScrollTop) {
+      btnScrollTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    try {
+      toggleScrollTopBtn();
+      applyTheme(state.theme);
+      setupHighResAppIcon();
+      applyFontSize();
+      updateFavoritesCount();
+      ensureNativeNotifChannel();
+      preloadAllDataOnStart();
+      if (currentMode === 'harpa') {
+        loadHarpa().then(() => {
+          const h = HARPA_CACHE && HARPA_CACHE.find(x => x.num === currentHymnNumber);
+          if (h) renderHymn(h);
+          else initBible();
+        }).catch(() => initBible());
+      } else {
+        initBible();
+      }
+      scheduleVerseNotifications();
+    } catch (_) {
+      const splash = document.getElementById('splashScreen');
+      if (splash) splash.remove();
+      const loading = document.getElementById('loadingState');
+      const errEl = document.getElementById('errorState');
+      if (loading) loading.classList.add('hidden');
+      if (errEl) errEl.classList.remove('hidden');
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/B-blia-Sagrada/sw.js', { scope: '/B-blia-Sagrada/' }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
