@@ -110,6 +110,16 @@ jobs:
             echo "Aviso: icon-512.png / icon-192.png não encontrado."
           fi
 
+      - name: Ativar modo Fullscreen (ocultar barra de status) no Android
+        run: |
+          STYLES_FILE="android/app/src/main/res/values/styles.xml"
+          if [ -f "$STYLES_FILE" ]; then
+            sed -i 's|</style>|<item name="android:windowFullscreen">true</item>\n    </style>|g' "$STYLES_FILE"
+            echo "Modo Fullscreen ativado em styles.xml."
+          else
+            echo "Aviso: styles.xml não encontrado."
+          fi
+
       - name: Compilar APK
         run: |
           cd android
