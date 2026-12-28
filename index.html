@@ -127,6 +127,16 @@
       line-height: 1.75;
     }
 
+    /* Acompanha o tamanho de fonte selecionado nos textos de leitura, busca e modais, sem distorcer títulos maiores ou o menu lateral */
+    #searchInput,
+    #searchResults p:not(.uppercase),
+    #compareModalBody p,
+    #dictResultBox,
+    #dictResultBox p,
+    #favoritesList p {
+      font-size: var(--reading-size);
+    }
+
     .verse-num {
       font-size: 0.78em;
       font-weight: 700;
@@ -384,15 +394,6 @@
     </div>
 
     <div class="p-2.5 space-y-1.5 border-b border-theme">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Cor da página</p>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" data-theme-choice="light" class="theme-btn py-1 rounded-xl border border-theme surface text-xs font-bold transition">Claro</button>
-          <button type="button" data-theme-choice="dark" class="theme-btn py-1 rounded-xl border border-theme surface text-xs font-bold transition">Escuro</button>
-          <button type="button" data-theme-choice="pink" class="theme-btn py-1 rounded-xl border border-theme surface text-xs font-bold transition">Rosa</button>
-          <button type="button" data-theme-choice="yellow" class="theme-btn py-1 rounded-xl border border-theme surface text-xs font-bold transition">Amarelo</button>
-        </div>
-      </div>
       <button id="btnOpenFavorites" type="button" class="relative w-full min-h-[44px] px-2.5 py-1.5 rounded-2xl border border-theme surface flex items-center justify-center font-bold text-sm tracking-wide uppercase hover:opacity-85 transition">
         <span class="absolute left-2 w-7 h-7 rounded-lg border border-theme flex items-center justify-center text-yellow-500 text-base leading-none">★</span>
         <span>Favoritos</span>
@@ -446,29 +447,21 @@
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
               </svg>
-              <span class="font-bold text-sm sm:text-base">Notificações de Versículos</span>
+              <span class="font-bold text-sm sm:text-base">Tema / Cor da Página</span>
             </span>
             <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted space-y-2.5">
-            <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="font-semibold text-[var(--text-main)]">Ativar notificações</span>
-              <input id="toggleVerseNotifications" type="checkbox" class="w-4 h-4 accent-blue-600 shrink-0" />
-            </label>
-            <div class="space-y-1">
-              <label for="selectVerseNotifInterval" class="block text-[11px] font-bold uppercase tracking-wider">Frequência</label>
-              <select id="selectVerseNotifInterval" class="w-full px-2.5 py-2 rounded-xl border border-theme surface text-xs sm:text-sm text-[var(--text-main)] focus:outline-none">
-                <option value="4">A cada 4 horas</option>
-                <option value="24">1 vez por dia</option>
-              </select>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-theme-choice="light" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Claro</button>
+              <button type="button" data-theme-choice="dark" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Escuro</button>
+              <button type="button" data-theme-choice="pink" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Rosa</button>
+              <button type="button" data-theme-choice="yellow" class="theme-btn py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition">Amarelo</button>
             </div>
-            <button id="btnTestVerseNotification" type="button" class="w-full py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs text-[var(--text-main)] hover:opacity-85 active:scale-95 transition">
-              Enviar versículo agora (teste)
-            </button>
           </div>
         </div>
         <div class="border-b border-theme">
@@ -477,24 +470,18 @@
               <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
-              <span class="font-bold text-sm sm:text-base">Notas da Versão — v1.7</span>
+              <span class="font-bold text-sm sm:text-base">Notas da Versão — v1.8</span>
             </span>
             <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted space-y-1.5 leading-relaxed">
-            <p class="font-bold text-[var(--text-main)]">Novidades da v1.7:</p>
-            <p>• <strong>Notificações de Versículos:</strong> opção em Configurações para receber versículos <strong>a cada 4 horas</strong> ou <strong>1 vez por dia</strong>, abrindo direto no versículo ao tocar.</p>
-            <p>• <strong>Dicionário / Significado de Palavras:</strong> modal dividido em 2 abas (<strong>Comparar</strong> | <strong>Significado</strong>), com dicionário bíblico offline, destaque em azul nas palavras disponíveis e busca online sem acentuação e em formas conjugadas.</p>
-            <p>• <strong>Comparar versões aprimorado:</strong> navegação <strong>← Anterior / Próximo →</strong> dentro do modal e botão de <strong>engrenagem</strong> para escolher quais versões comparar (salvo automaticamente).</p>
-            <p>• <strong>Seletor rápido de capítulo:</strong> toque no nome do livro/capítulo no topo para abrir a grade de capítulos.</p>
-            <p>• <strong>Acordeão automático:</strong> ao expandir uma seção em Configurações e Sobre, as demais fecham automaticamente.</p>
-            <p>• <strong>Busca pela letra da Harpa:</strong> agora é possível encontrar hinos por número, título ou trecho da letra.</p>
-            <p>• <strong>Retomada automática:</strong> o app lembra e reabre diretamente o último capítulo ou hino da Harpa em que você parou.</p>
-            <p>• <strong>Abertura e segurança:</strong> ícone SVG original transparente na splash screen, economia de dados no pré-carregamento (<code>saveData</code>), política CSP e validação de favoritos.</p>
-            <p class="pt-1.5 font-bold text-[var(--text-main)]">Base da v1.6:</p>
-            <p>• NVI padrão, pré-carregamento das 6 versões, streaming da Harpa com controles na tela bloqueada, compartilhamento nativo com fallback e suporte offline local.</p>
+            <p class="font-bold text-[var(--text-main)]">Novidades da v1.8:</p>
+            <p>• <strong>Seletor de fonte na aba lateral:</strong> o seletor de cor da página foi removido do menu lateral (já disponível na barra superior) e substituído pelo controle de <strong>Tamanho da fonte (A- / A+)</strong>.</p>
+            <p>• <strong>Fonte global na leitura e busca:</strong> o ajuste de tamanho da fonte agora altera todo o texto do app (incluindo resultados de pesquisa, modais e dicionário), mantendo o menu lateral com tamanho fixo.</p>
+            <p class="pt-1.5 font-bold text-[var(--text-main)]">Base da v1.7:</p>
+            <p>• Notificações de versículos, dicionário / significado de palavras, comparação de versões aprimorada, seletor rápido de capítulo, busca pela letra da Harpa e retomada automática.</p>
           </div>
         </div>
 
@@ -517,7 +504,8 @@
               <p>• <strong>6 versões da Bíblia</strong> (NVI, NBV, AA, BLV, ACF e ARA) com comparação lado a lado ao tocar em qualquer versículo;</p>
               <p>• <strong>Harpa Cristã completa</strong> (640 hinos) com letra, áudio em streaming e controles na tela bloqueada;</p>
               <p>• <strong>Leitura confortável</strong> com 4 temas (Claro, Escuro, Rosa e Amarelo), ajuste de fonte, busca rápida e favoritos.</p>
-            </div>
+            <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.8</strong></p>
+          </div>
             <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.7</strong></p>
           </div>
         </div>
@@ -3178,4 +3166,3 @@
   </script>
 </body>
 </html>
-```
