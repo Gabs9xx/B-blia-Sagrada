@@ -469,10 +469,10 @@
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-3 text-xs sm:text-sm">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <span class="font-semibold">Receber notificações de versículos</span>
-              <input id="toggleVerseNotifications" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
+              <input id="toggleVerseNotifications" type="checkbox" checked class="w-5 h-5 accent-blue-600 shrink-0" />
             </label>
             <p class="text-[11px] text-muted leading-snug">
-              Ative para receber versículos bíblicos periodicamente, mesmo com o aplicativo fechado no Android (APK).
+              Desative para não receber versículos aleatoriamente.
             </p>
             <button id="btnTestVerseNotification" type="button" class="w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
               Enviar notificação de teste
@@ -481,14 +481,14 @@
         </div>
 
         <!-- Leitura em Voz Alta (TTS) -->
+        <!-- Manter tela acesa (Wake Lock) -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
               </svg>
-              <span class="font-bold text-sm sm:text-base">Leitura em Voz Alta (TTS)</span>
+              <span class="font-bold text-sm sm:text-base">Manter Tela Acesa</span>
             </span>
             <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -496,11 +496,11 @@
           </button>
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-2.5 text-xs sm:text-sm">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="font-semibold">Leitura contínua (avançar capítulo)</span>
-              <input id="toggleTtsContinuous" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
+              <span class="font-semibold">Impedir que a tela apague</span>
+              <input id="toggleWakeLock" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
             </label>
             <p class="text-[11px] text-muted leading-snug">
-              Quando ativado, ao terminar um capítulo o app passa automaticamente para o próximo.
+              Ideal para leitura longa ou para acompanhar a letra dos hinos da Harpa Cristã sem bloquear a tela.
             </p>
           </div>
         </div>
@@ -686,6 +686,15 @@
         </button>
       </div>
 
+      <div id="compareCardActions" class="pb-2">
+        <button id="btnShareVerseCard" type="button" class="w-full py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition flex items-center justify-center gap-2" style="color: var(--accent);">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Compartilhar como imagem</span>
+        </button>
+      </div>
+
       <div id="compareModalBody" class="flex-1 overflow-y-auto py-2 space-y-2.5"></div>
 
       <div id="dictModalBody" class="hidden flex-1 overflow-y-auto py-2 space-y-3">
@@ -855,8 +864,9 @@
       chapterIndex: parseInt(localStorage.getItem('biblia_chapterIndex') || '0', 10),
       favorites: loadFavoritesSafely(),
       harpaChorusMode: localStorage.getItem('harpa_chorus_mode') || 'all',
-      notifEnabled: localStorage.getItem('biblia_notif_enabled') === '1',
-      ttsContinuous: localStorage.getItem('biblia_tts_continuous') !== '0'
+      notifEnabled: localStorage.getItem('biblia_notif_enabled') !== '0',
+      ttsContinuous: localStorage.getItem('biblia_tts_continuous') !== '0',
+      wakeLockEnabled: localStorage.getItem('biblia_wakelock_enabled') !== '0'
     };
 
     const BIBLE_TRANSLATION_CREDITS = {
@@ -931,22 +941,25 @@
       if (currentAudioEl) {
         try {
           currentAudioEl.pause();
+          currentAudioEl.currentTime = 0;
           currentAudioEl.src = '';
         } catch (_) {}
         currentAudioEl = null;
       }
       if ('mediaSession' in navigator) {
-        try { navigator.mediaSession.playbackState = 'none'; } catch (_) {}
+        try {
+          navigator.mediaSession.playbackState = 'none';
+          navigator.mediaSession.metadata = null;
+        } catch (_) {}
       }
     }
 
     function setupMediaSession(h, audio) {
       if (!('mediaSession' in navigator)) return;
-      const formattedNum = formatHymnNumber(h.num);
-      const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
       try {
+        const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: `${formattedNum} - ${cleanTitle}`,
+          title: `${formatHymnNumber(h.num)} - ${cleanTitle}`,
           artist: 'Harpa Cristã',
           album: 'Bíblia Sagrada e Harpa Cristã'
         });
@@ -956,6 +969,36 @@
         navigator.mediaSession.setActionHandler('nexttrack', () => goNextChapter());
       } catch (_) {}
     }
+
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock() {
+      if (!('wakeLock' in navigator) || !state.wakeLockEnabled) return false;
+      try {
+        if (wakeLockSentinel) return true;
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+        });
+        return true;
+      } catch (_) {
+        wakeLockSentinel = null;
+        return false;
+      }
+    }
+
+    async function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { await wakeLockSentinel.release(); } catch (_) {}
+        wakeLockSentinel = null;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.wakeLockEnabled) {
+        requestWakeLock();
+      }
+    });
 
     let HARPA_CACHE = null;
     let currentMode = localStorage.getItem('biblia_lastMode') === 'harpa' ? 'harpa' : 'bible';
@@ -1223,6 +1266,97 @@
         showToast('Copiado para a área de transferência');
       } catch (_) {
         showToast('Não foi possível compartilhar');
+      }
+    }
+
+    async function shareVerseAsImage(refText, verseText) {
+      try {
+        const size = 1080;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo em degradê alinhado à identidade visual do app
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#0c2b6b');
+        grad.addColorStop(0.5, '#075985');
+        grad.addColorStop(1, '#06b6d4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Moldura interna sutil
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(56, 56, size - 112, size - 112);
+
+        // Quebra de linhas do versículo
+        const maxWidth = size - 200;
+        const fontSize = verseText.length > 260 ? 36 : verseText.length > 160 ? 44 : 52;
+        ctx.font = `italic 400 ${fontSize}px Georgia, "Times New Roman", serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const words = String(verseText || '').split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        const lineHeight = fontSize * 1.42;
+        const totalHeight = lines.length * lineHeight;
+        let y = (size / 2) - (totalHeight / 2) - 24;
+
+        lines.forEach(l => {
+          ctx.fillText(l, size / 2, y);
+          y += lineHeight;
+        });
+
+        // Referência
+        ctx.font = 'bold 34px Georgia, "Times New Roman", serif';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText(`— ${refText}`, size / 2, Math.min(size - 150, y + 48));
+
+        // Rodapé do app
+        ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillText('Bíblia Sagrada e Harpa Cristã', size / 2, size - 96);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Falha ao gerar imagem');
+
+        const fileName = 'versiculo-biblia-harpa.png';
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: refText,
+            text: `${verseText} — ${refText}`
+          });
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast('Imagem salva na galeria/downloads');
+      } catch (err) {
+        showToast('Não foi possível gerar a imagem');
       }
     }
 
@@ -2537,13 +2671,44 @@
       const targetVerseIdx = compareState.verseIdx;
       document.getElementById('compareModal')?.classList.add('hidden');
       setComparePickerVisible(false);
-      if (state.bookIndex !== targetBookIdx || state.chapterIndex !== targetChapIdx) {
-        state.bookIndex = targetBookIdx;
-        state.chapterIndex = targetChapIdx;
-        renderChapter(targetVerseIdx);
-      }
+      state.bookIndex = targetBookIdx;
+      state.chapterIndex = targetChapIdx;
+      renderChapter(targetVerseIdx);
       startTts(targetVerseIdx);
     });
+    document.getElementById('btnShareVerseCard')?.addEventListener('click', () => {
+      const data = BIBLE_CACHE[state.version];
+      const text = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx]?.[compareState.verseIdx] || '';
+      if (!text) {
+        showToast('Não foi possível ler o versículo');
+        return;
+      }
+      const ref = `${compareState.bookName} ${compareState.chapIdx + 1}:${compareState.verseIdx + 1} (${state.version.toUpperCase()})`;
+      shareVerseAsImage(ref, text);
+    });
+
+    const toggleWakeLockEl = document.getElementById('toggleWakeLock');
+    if (toggleWakeLockEl) {
+      toggleWakeLockEl.checked = state.wakeLockEnabled;
+      toggleWakeLockEl.addEventListener('change', async () => {
+        state.wakeLockEnabled = toggleWakeLockEl.checked;
+        localStorage.setItem('biblia_wakelock_enabled', state.wakeLockEnabled ? '1' : '0');
+        if (state.wakeLockEnabled) {
+          if (!('wakeLock' in navigator)) {
+            showToast('Wake Lock não suportado neste navegador');
+            state.wakeLockEnabled = false;
+            toggleWakeLockEl.checked = false;
+            localStorage.setItem('biblia_wakelock_enabled', '0');
+            return;
+          }
+          const ok = await requestWakeLock();
+          showToast(ok ? 'Tela permanecerá acesa' : 'Não foi possível ativar agora');
+        } else {
+          await releaseWakeLock();
+          showToast('Modo manter tela acesa desativado');
+        }
+      });
+    }
     document.getElementById('btnDictSearch')?.addEventListener('click', () => runDictLookup(document.getElementById('dictSearchInput')?.value || ''));
     document.getElementById('dictSearchInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); runDictLookup(e.target.value); }
@@ -2623,6 +2788,33 @@
 
     document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
     document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
+
+    // Gesto de deslizar (Swipe) para trocar de capítulo ou hino
+    (function setupChapterSwipe() {
+      const target = document.getElementById('chapterContent');
+      if (!target) return;
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      target.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      target.addEventListener('touchend', (e) => {
+        if (!tracking || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0) goNextChapter();
+          else goPrevChapter();
+        }
+      }, { passive: true });
+    })();
 
     // --- Notificações de Versículos (fixas: 06:00, 12:00, 18:00 e 00:00) ---
     const FIXED_NOTIF_HOURS = [6, 12, 18, 0];
@@ -3068,6 +3260,7 @@
       updateFavoritesCount();
       ensureNativeNotifChannel();
       preloadAllDataOnStart();
+      if (state.wakeLockEnabled) requestWakeLock();
       if (currentMode === 'harpa') {
         loadHarpa().then(() => {
           const h = HARPA_CACHE && HARPA_CACHE.find(x => x.num === currentHymnNumber);
