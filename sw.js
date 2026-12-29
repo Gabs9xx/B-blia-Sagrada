@@ -25,7 +25,6 @@ self.addEventListener('fetch', (event) => {
     req.mode === 'navigate' ||
     (req.headers.get('accept') || '').includes('text/html');
 
-  // Network First para HTML (evita prender o app em versão antiga no cache)
   if (isHtml) {
     event.respondWith(
       fetch(req)
@@ -41,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache First para demais arquivos estáticos (ícones, manifest, etc.)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -78,4 +76,3 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
-```
