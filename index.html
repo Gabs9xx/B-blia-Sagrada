@@ -504,9 +504,8 @@
               <p>• <strong>6 versões da Bíblia</strong> (NVI, NBV, AA, BLV, ACF e ARA) com comparação lado a lado ao tocar em qualquer versículo;</p>
               <p>• <strong>Harpa Cristã completa</strong> (640 hinos) com letra, áudio em streaming e controles na tela bloqueada;</p>
               <p>• <strong>Leitura confortável</strong> com 4 temas (Claro, Escuro, Rosa e Amarelo), ajuste de fonte, busca rápida e favoritos.</p>
+            </div>
             <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.8</strong></p>
-          </div>
-            <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.7</strong></p>
           </div>
         </div>
 
@@ -572,11 +571,10 @@
       </div>
       <div class="space-y-2">
         <button type="button" data-version="nvi" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">NVI — Nova Versão Internacional</button>
-        <button type="button" data-version="nbv" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">NBV — Open Nova Bíblia Viva (2007)</button>
-        <button type="button" data-version="aa" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">AA — Almeida Revisada (Imprensa Bíblica)</button>
-        <button type="button" data-version="blv" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">BLV — Bíblia Livre (Almeida 1819, rev. 2018)</button>
         <button type="button" data-version="acf" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">ACF — Almeida Corrigida Fiel</button>
-        <button type="button" data-version="ara" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">ARA — Almeida Revista e Atualizada</button>
+        <button type="button" data-version="arc" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">ARC — Almeida Revista e Corrigida</button>
+        <button type="button" data-version="nbv" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">NBV — Nova Bíblia Viva (2007)</button>
+        <button type="button" data-version="ar" class="version-choice w-full py-2.5 px-3 rounded-xl border border-theme muted-bg font-bold text-sm text-left hover:opacity-85">AR — Almeida Recebida</button>
       </div>
     </div>
   </div>
@@ -685,6 +683,39 @@
     </svg>
   </button>
 
+  <!-- Botão flutuante para ouvir o capítulo (Modo TTS) -->
+  <button id="btnTtsFab" type="button" aria-label="Ouvir capítulo em voz alta" title="Ouvir capítulo em voz alta" class="hidden fixed bottom-20 left-3 sm:left-5 z-30 h-11 px-3.5 rounded-full border border-theme text-white shadow-lg flex items-center gap-1.5 text-xs font-bold hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
+    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+    </svg>
+    <span>Ouvir</span>
+  </button>
+
+  <!-- Mini-player fixo do Modo TTS (aparece quando a leitura em voz alta está ativa) -->
+  <div id="ttsPlayerBar" class="hidden fixed bottom-16 left-0 right-0 z-30 px-2.5 sm:px-4 lg:px-6 pb-1.5">
+    <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto surface border border-theme rounded-2xl shadow-2xl px-3 py-2 flex items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+        <p id="ttsStatusLabel" class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: var(--accent);">Leitura em voz alta</p>
+        <p id="ttsRefLabel" class="text-xs font-bold truncate">Gênesis 1:1</p>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnTtsPrev" type="button" aria-label="Versículo anterior" title="Versículo anterior" class="w-9 h-9 rounded-xl border border-theme muted-bg flex items-center justify-center hover:opacity-85 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="btnTtsPlayPause" type="button" aria-label="Pausar ou continuar leitura" title="Pausar ou continuar leitura" class="w-10 h-10 rounded-xl text-white flex items-center justify-center hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
+          <svg id="iconTtsPlay" class="w-5 h-5 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="iconTtsPause" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button id="btnTtsNext" type="button" aria-label="Próximo versículo" title="Próximo versículo" class="w-9 h-9 rounded-xl border border-theme muted-bg flex items-center justify-center hover:opacity-85 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button id="btnTtsRate" type="button" aria-label="Velocidade da voz" title="Mudar velocidade da voz" class="h-9 px-2 rounded-xl border border-theme muted-bg text-xs font-bold hover:opacity-85 active:scale-95 transition">1.0x</button>
+        <button id="btnTtsClose" type="button" aria-label="Fechar leitura em voz alta" title="Fechar leitura em voz alta" class="w-9 h-9 rounded-xl border border-theme muted-bg font-bold text-sm flex items-center justify-center hover:opacity-85 active:scale-95 transition">✕</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     function escapeHtml(str) {
       return String(str ?? '')
@@ -704,36 +735,28 @@
       nvi: [
         './dados/pt_nvi.json',
         'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_nvi.json',
-        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_nvi.json',
-        'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/nvi.json',
-        'https://cdn.jsdelivr.net/gh/thiagobodruk/biblia@master/json/nvi.json'
-      ],
-      nbv: [
-        './dados/por-onbv.usfx.xml',
-        'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-onbv.usfx.xml',
-        'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-onbv.usfx.xml'
-      ],
-      aa: [
-        './dados/pt_aa.json',
-        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_aa.json',
-        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_aa.json',
-        'https://raw.githubusercontent.com/thiagobodruk/biblia/master/json/aa.json',
-        'https://cdn.jsdelivr.net/gh/thiagobodruk/biblia@master/json/aa.json'
-      ],
-      blv: [
-        './dados/por-blivre.usfx.xml',
-        'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-blivre.usfx.xml',
-        'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-blivre.usfx.xml'
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_nvi.json'
       ],
       acf: [
         './dados/pt_acf.json',
         'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_acf.json',
         'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_acf.json'
       ],
-      ara: [
-        './dados/pt_ara.json',
-        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_ara.json',
-        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_ara.json'
+      arc: [
+        './dados/pt_arc.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_arc.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_arc.json'
+      ],
+      nbv: [
+        './dados/por-onbv.usfx.xml',
+        'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-onbv.usfx.xml',
+        'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-onbv.usfx.xml'
+      ],
+      ar: [
+        './dados/pt_ar.json',
+        './dados/pt_almeida_recebida.json',
+        'https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_aa.json',
+        'https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/pt_aa.json'
       ]
     };
 
@@ -781,11 +804,10 @@
 
     const BIBLE_TRANSLATION_CREDITS = {
       nvi: 'NVI — Nova Versão Internacional • Direitos reservados à Biblica, Inc. / Sociedade Bíblica Internacional.',
-      nbv: 'NBV — Biblica® Open Nova Bíblia Viva (2007) • Licença aberta CC BY-SA 4.0.',
-      aa: 'AA — Almeida Revisada (Imprensa Bíblica) • Tradução: João Ferreira de Almeida.',
-      blv: 'BLV — Bíblia Livre (Almeida 1819, rev. 2018) • Texto base em domínio público; revisão sob licença aberta CC BY 4.0.',
-      acf: 'ACF — Almeida Corrigida Fiel • Tradução: João Ferreira de Almeida • Sociedade Bíblica Trinitariana do Brasil (SBTB).',
-      ara: 'ARA — Almeida Revista e Atualizada • Tradução: João Ferreira de Almeida • Sociedade Bíblica do Brasil (SBB).'
+      acf: 'ACF — Almeida Corrigida Fiel • Tradução: João Ferreira de Almeida • SBTB.',
+      arc: 'ARC — Almeida Revista e Corrigida • Tradução: João Ferreira de Almeida.',
+      nbv: 'NBV — Biblica® Nova Bíblia Viva (2007) • Licença aberta CC BY-SA 4.0.',
+      ar: 'AR — Almeida Recebida • Tradução baseada no Textus Receptus e na tradição de João Ferreira de Almeida.'
     };
 
     const HARPA_URLS = [
@@ -1195,7 +1217,7 @@
         renderBooksList(document.getElementById('bookFilterInput')?.value || '');
         renderChaptersGrid();
         renderChapter();
-        preloadAllDataOnStart();
+        setTimeout(preloadAllDataOnStart, 2500);
       } catch (err) {
         document.getElementById('loadingState').classList.add('hidden');
         document.getElementById('errorState').classList.remove('hidden');
@@ -1430,7 +1452,14 @@
             } catch (_) {}
           }
           if (!data) {
-            const resp = await fetch(url, { cache: 'default' });
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+            let resp;
+            try {
+              resp = await fetch(url, ctrl ? { cache: 'default', signal: ctrl.signal } : { cache: 'default' });
+            } finally {
+              if (timer) clearTimeout(timer);
+            }
             if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
             if (isXml) {
               const xmlText = await resp.text();
@@ -1812,11 +1841,10 @@
 
     const COMPARE_VERSIONS_META = [
       { key: 'nvi', label: 'NVI — Nova Versão Internacional' },
-      { key: 'nbv', label: 'NBV — Open Nova Bíblia Viva (2007)' },
-      { key: 'aa', label: 'AA — Almeida Revisada (Imprensa Bíblica)' },
-      { key: 'blv', label: 'BLV — Bíblia Livre (Almeida 1819, rev. 2018)' },
       { key: 'acf', label: 'ACF — Almeida Corrigida Fiel' },
-      { key: 'ara', label: 'ARA — Almeida Revista e Atualizada' }
+      { key: 'arc', label: 'ARC — Almeida Revista e Corrigida' },
+      { key: 'nbv', label: 'NBV — Nova Bíblia Viva (2007)' },
+      { key: 'ar', label: 'AR — Almeida Recebida' }
     ];
 
     function loadCompareSelectedVersions() {
@@ -2074,6 +2102,7 @@
       document.getElementById('btnNextChapter').disabled = isLast;
       savePosition();
       applyFontSize();
+      updateTtsFabVisibility();
 
       if (highlightVerseIdx >= 0) {
         setTimeout(() => {
@@ -2470,6 +2499,8 @@
       document.getElementById('btnNextChapter').disabled = idxInCache < 0 || idxInCache >= HARPA_CACHE.length - 1;
       savePosition();
       applyFontSize();
+      stopTts();
+      updateTtsFabVisibility();
     }
 
     function goPrevChapter() {
@@ -3130,6 +3161,237 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+
+    // --- Modo TTS (Leitura em Voz Alta) ---
+    const TTS_RATES = [0.75, 1.0, 1.25, 1.5];
+    const ttsState = {
+      active: false,
+      paused: false,
+      verseIdx: 0,
+      rate: parseFloat(localStorage.getItem('biblia_tts_rate') || '1.0') || 1.0,
+      sessionId: 0
+    };
+
+    const btnTtsFab = document.getElementById('btnTtsFab');
+    const ttsPlayerBar = document.getElementById('ttsPlayerBar');
+    const ttsStatusLabel = document.getElementById('ttsStatusLabel');
+    const ttsRefLabel = document.getElementById('ttsRefLabel');
+    const btnTtsPrev = document.getElementById('btnTtsPrev');
+    const btnTtsPlayPause = document.getElementById('btnTtsPlayPause');
+    const iconTtsPlay = document.getElementById('iconTtsPlay');
+    const iconTtsPause = document.getElementById('iconTtsPause');
+    const btnTtsNext = document.getElementById('btnTtsNext');
+    const btnTtsRate = document.getElementById('btnTtsRate');
+    const btnTtsClose = document.getElementById('btnTtsClose');
+
+    function getNativeTtsPlugin() {
+      const cap = window.Capacitor;
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      const plugin = cap && cap.Plugins && cap.Plugins.TextToSpeech;
+      return isNative && plugin && typeof plugin.speak === 'function' ? plugin : null;
+    }
+
+    function updateTtsFabVisibility() {
+      if (!btnTtsFab) return;
+      const shouldShow = currentMode === 'bible' && !ttsState.active;
+      btnTtsFab.classList.toggle('hidden', !shouldShow);
+    }
+
+    function syncTtsUi() {
+      if (!ttsPlayerBar) return;
+      ttsPlayerBar.classList.toggle('hidden', !ttsState.active);
+      updateTtsFabVisibility();
+      if (btnTtsRate) btnTtsRate.textContent = `${ttsState.rate.toFixed(ttsState.rate % 1 === 0 ? 1 : 2)}x`;
+      if (iconTtsPlay) iconTtsPlay.classList.toggle('hidden', !ttsState.paused);
+      if (iconTtsPause) iconTtsPause.classList.toggle('hidden', ttsState.paused);
+      if (ttsStatusLabel) {
+        ttsStatusLabel.textContent = ttsState.paused ? 'Pausado' : 'Lendo em voz alta';
+      }
+      const data = BIBLE_CACHE[state.version];
+      const book = data?.[state.bookIndex];
+      if (ttsRefLabel && book) {
+        ttsRefLabel.textContent = `${book.name} ${state.chapterIndex + 1}:${ttsState.verseIdx + 1}`;
+      }
+    }
+
+    function highlightTtsVerse(vIdx) {
+      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => {
+        el.classList.remove('highlight-verse');
+      });
+      const el = document.getElementById(`verse-${vIdx}`);
+      if (el) {
+        el.classList.add('highlight-verse');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function cancelSpeechEngines() {
+      const nativeTts = getNativeTtsPlugin();
+      if (nativeTts && typeof nativeTts.stop === 'function') {
+        nativeTts.stop().catch(() => {});
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+    }
+
+    function stopTts() {
+      ttsState.sessionId++;
+      ttsState.active = false;
+      ttsState.paused = false;
+      cancelSpeechEngines();
+      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => {
+        el.classList.remove('highlight-verse');
+      });
+      syncTtsUi();
+    }
+
+    async function speakCurrentVerse(mySession) {
+      if (!ttsState.active || ttsState.paused || mySession !== ttsState.sessionId) return;
+      const data = BIBLE_CACHE[state.version];
+      const book = data?.[state.bookIndex];
+      const verses = book?.chapters?.[state.chapterIndex] || [];
+      if (!book || !verses.length) {
+        stopTts();
+        return;
+      }
+
+      if (ttsState.verseIdx >= verses.length) {
+        // Avança automaticamente para o próximo capítulo
+        const hasNextChap = state.chapterIndex < book.chapters.length - 1;
+        const hasNextBook = state.bookIndex < data.length - 1;
+        if (hasNextChap || hasNextBook) {
+          goNextChapter();
+          ttsState.verseIdx = 0;
+          setTimeout(() => speakCurrentVerse(mySession), 250);
+        } else {
+          showToast('Leitura concluída');
+          stopTts();
+        }
+        return;
+      }
+
+      const text = String(verses[ttsState.verseIdx] || '').trim();
+      syncTtsUi();
+      highlightTtsVerse(ttsState.verseIdx);
+
+      const onFinished = () => {
+        if (!ttsState.active || ttsState.paused || mySession !== ttsState.sessionId) return;
+        ttsState.verseIdx++;
+        speakCurrentVerse(mySession);
+      };
+
+      const nativeTts = getNativeTtsPlugin();
+      if (nativeTts) {
+        try {
+          await nativeTts.speak({
+            text,
+            lang: 'pt-BR',
+            rate: ttsState.rate,
+            pitch: 1.0,
+            volume: 1.0
+          });
+          onFinished();
+          return;
+        } catch (_) {
+          // Fallback para Web Speech API abaixo se o plugin falhar
+        }
+      }
+
+      if (!('speechSynthesis' in window)) {
+        showToast('Leitura em voz alta não suportada neste aparelho');
+        stopTts();
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'pt-BR';
+        utter.rate = ttsState.rate;
+        utter.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const ptVoice = voices.find(v => /^pt[-_]BR/i.test(v.lang)) || voices.find(v => /^pt/i.test(v.lang));
+        if (ptVoice) utter.voice = ptVoice;
+        utter.onend = onFinished;
+        utter.onerror = () => {
+          if (mySession === ttsState.sessionId && !ttsState.paused) {
+            ttsState.paused = true;
+            syncTtsUi();
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        showToast('Não foi possível iniciar a leitura em voz alta');
+        stopTts();
+      }
+    }
+
+    function startTts(startIdx = 0) {
+      if (currentMode !== 'bible' || !BIBLE_CACHE[state.version]) return;
+      ttsState.sessionId++;
+      ttsState.active = true;
+      ttsState.paused = false;
+      ttsState.verseIdx = Math.max(0, startIdx);
+      cancelSpeechEngines();
+      syncTtsUi();
+      speakCurrentVerse(ttsState.sessionId);
+    }
+
+    function toggleTtsPlayPause() {
+      if (!ttsState.active) {
+        startTts(ttsState.verseIdx);
+        return;
+      }
+      if (ttsState.paused) {
+        ttsState.paused = false;
+        ttsState.sessionId++;
+        syncTtsUi();
+        speakCurrentVerse(ttsState.sessionId);
+      } else {
+        ttsState.paused = true;
+        ttsState.sessionId++;
+        cancelSpeechEngines();
+        syncTtsUi();
+      }
+    }
+
+    btnTtsFab?.addEventListener('click', () => startTts(0));
+    btnTtsPlayPause?.addEventListener('click', toggleTtsPlayPause);
+    btnTtsClose?.addEventListener('click', stopTts);
+    btnTtsPrev?.addEventListener('click', () => {
+      if (!ttsState.active) return;
+      ttsState.verseIdx = Math.max(0, ttsState.verseIdx - 1);
+      if (ttsState.paused) {
+        syncTtsUi();
+        highlightTtsVerse(ttsState.verseIdx);
+      } else {
+        startTts(ttsState.verseIdx);
+      }
+    });
+    btnTtsNext?.addEventListener('click', () => {
+      if (!ttsState.active) return;
+      const verses = BIBLE_CACHE[state.version]?.[state.bookIndex]?.chapters?.[state.chapterIndex] || [];
+      if (ttsState.verseIdx < verses.length - 1) {
+        ttsState.verseIdx++;
+      }
+      if (ttsState.paused) {
+        syncTtsUi();
+        highlightTtsVerse(ttsState.verseIdx);
+      } else {
+        startTts(ttsState.verseIdx);
+      }
+    });
+    btnTtsRate?.addEventListener('click', () => {
+      const idx = TTS_RATES.indexOf(ttsState.rate);
+      ttsState.rate = TTS_RATES[(idx + 1) % TTS_RATES.length];
+      localStorage.setItem('biblia_tts_rate', String(ttsState.rate));
+      if (ttsState.active && !ttsState.paused) {
+        startTts(ttsState.verseIdx);
+      } else {
+        syncTtsUi();
+      }
+    });
 
     try {
       toggleScrollTopBtn();
