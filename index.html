@@ -464,24 +464,36 @@
             </div>
           </div>
         </div>
+
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
               </svg>
-              <span class="font-bold text-sm sm:text-base">Notas da Versão — v1.8</span>
+              <span class="font-bold text-sm sm:text-base">Notificações de Versículos</span>
             </span>
             <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted space-y-1.5 leading-relaxed">
-            <p class="font-bold text-[var(--text-main)]">Novidades da v1.8:</p>
-            <p>• <strong>Seletor de fonte na aba lateral:</strong> o seletor de cor da página foi removido do menu lateral (já disponível na barra superior) e substituído pelo controle de <strong>Tamanho da fonte (A- / A+)</strong>.</p>
-            <p>• <strong>Fonte global na leitura e busca:</strong> o ajuste de tamanho da fonte agora altera todo o texto do app (incluindo resultados de pesquisa, modais e dicionário), mantendo o menu lateral com tamanho fixo.</p>
-            <p class="pt-1.5 font-bold text-[var(--text-main)]">Base da v1.7:</p>
-            <p>• Notificações de versículos, dicionário / significado de palavras, comparação de versões aprimorada, seletor rápido de capítulo, busca pela letra da Harpa e retomada automática.</p>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-3 text-xs sm:text-sm">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <span class="font-semibold">Receber versículos</span>
+              <input id="toggleVerseNotifications" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
+            </label>
+            <div class="flex items-center justify-between gap-3">
+              <label for="selectVerseNotifInterval" class="font-semibold text-muted">Frequência</label>
+              <select id="selectVerseNotifInterval" class="px-2.5 py-1.5 rounded-xl border border-theme surface text-xs sm:text-sm font-semibold focus:outline-none">
+                <option value="4">A cada 4 horas</option>
+                <option value="8">A cada 8 horas</option>
+                <option value="12">A cada 12 horas</option>
+                <option value="24">Diariamente (24h)</option>
+              </select>
+            </div>
+            <button id="btnTestVerseNotification" type="button" class="w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
+              Enviar notificação de teste
+            </button>
           </div>
         </div>
 
@@ -1487,7 +1499,7 @@
             return data;
           }
         } catch (err) {
-          lastErr = err;
+          lastErr = err;  
         }
       }
 
