@@ -1248,9 +1248,9 @@
         try {
           await sharePlugin.share({ title, text: payload, dialogTitle: 'Compartilhar com...' });
           return;
-        } catch (_) {
-          // Usuário cancelou ou plugin falhou; evita copiar sem querer se foi cancelamento
-          return;
+        } catch (err) {
+          const msg = String(err?.message || err || '').toLowerCase();
+          if (msg.includes('cancel') || msg.includes('dismiss') || msg.includes('abort')) return;
         }
       }
 
@@ -1260,7 +1260,7 @@
           await navigator.share({ title, text: payload });
           return;
         } catch (err) {
-          if (err && err.name === 'AbortError') return;
+          if (err && (err.name === 'AbortError' || /cancel|dismiss/i.test(String(err.message || '')))) return;
         }
       }
 
