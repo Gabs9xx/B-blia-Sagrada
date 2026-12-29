@@ -200,6 +200,20 @@
       transform: rotate(180deg);
     }
 
+    #searchBarWrap {
+      transition: transform 0.25s ease, opacity 0.2s ease, max-height 0.25s ease, margin 0.25s ease;
+      max-height: 80px;
+      overflow: hidden;
+    }
+
+    #searchBarWrap.search-hidden {
+      opacity: 0;
+      max-height: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -454,21 +468,40 @@
           </button>
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-3 text-xs sm:text-sm">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="font-semibold">Receber versículos</span>
+              <span class="font-semibold">Receber notificações de versículos</span>
               <input id="toggleVerseNotifications" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
             </label>
-            <div class="flex items-center justify-between gap-3">
-              <label for="selectVerseNotifInterval" class="font-semibold text-muted">Frequência</label>
-              <select id="selectVerseNotifInterval" class="px-2.5 py-1.5 rounded-xl border border-theme surface text-xs sm:text-sm font-semibold focus:outline-none">
-                <option value="4">A cada 4 horas</option>
-                <option value="8">A cada 8 horas</option>
-                <option value="12">A cada 12 horas</option>
-                <option value="24">Diariamente (24h)</option>
-              </select>
-            </div>
+            <p class="text-[11px] text-muted leading-snug">
+              Ative para receber versículos bíblicos periodicamente, mesmo com o aplicativo fechado no Android (APK).
+            </p>
             <button id="btnTestVerseNotification" type="button" class="w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
               Enviar notificação de teste
             </button>
+          </div>
+        </div>
+
+        <!-- Leitura em Voz Alta (TTS) -->
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Leitura em Voz Alta (TTS)</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-2.5 text-xs sm:text-sm">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <span class="font-semibold">Leitura contínua (avançar capítulo)</span>
+              <input id="toggleTtsContinuous" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
+            </label>
+            <p class="text-[11px] text-muted leading-snug">
+              Quando ativado, ao terminar um capítulo o app passa automaticamente para o próximo.
+            </p>
           </div>
         </div>
 
@@ -495,6 +528,35 @@
               <p>• <strong>Leitura confortável</strong> com 4 temas (Claro, Escuro, Rosa e Amarelo), ajuste de fonte, busca rápida e favoritos.</p>
             </div>
             <p class="pt-1">Desenvolvido com carinho por <strong>Gabriel Araújo</strong> • Versão <strong>1.8</strong></p>
+          </div>
+        </div>
+
+        <!-- Notas da Versão -->
+        <div class="border-b border-theme">
+          <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
+            <span class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span class="font-bold text-sm sm:text-base">Notas da Versão</span>
+            </span>
+            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2.5">
+            <div class="space-y-1">
+              <p class="font-bold text-[var(--text-main)]">Versão 1.8 (Atual)</p>
+              <p>• <strong>Notificações automáticas:</strong> agendamento diário no APK Android para enviar versículos mesmo com o app fechado.</p>
+              <p>• <strong>Ouvir a partir de qualquer versículo:</strong> novo botão <strong>Ouvir</strong> ao tocar em um versículo (junto com Comparar e Significado).</p>
+              <p>• <strong>Modo "Sem Distração":</strong> a barra de busca se oculta ao rolar para baixo e reaparece ao rolar para cima, dando mais espaço para a leitura.</p>
+              <p>• <strong>Modo TTS (Leitura em Voz Alta):</strong> mini-player com controle de velocidade (0.75x a 1.5x), pausa, avançar/voltar versículo e leitura contínua.</p>
+            </div>
+            <div class="space-y-1 pt-1 border-t border-theme">
+              <p class="font-bold text-[var(--text-main)]">Versão 1.7</p>
+              <p>• Ícone nativo de notificação (<code>ic_stat_biblia</code>) e barras do Android na cor do tema.</p>
+              <p>• Transições suaves entre capítulos e menu lateral mais fluido.</p>
+            </div>
           </div>
         </div>
 
@@ -615,9 +677,13 @@
         </button>
       </div>
 
-      <div id="compareTabsBar" class="grid grid-cols-2 gap-1.5 pt-3 pb-2">
+      <div id="compareTabsBar" class="grid grid-cols-3 gap-1.5 pt-3 pb-2">
         <button id="tabCompareView" type="button" class="sidebar-tab active py-1.5 rounded-xl border border-theme font-bold text-xs sm:text-sm transition">Comparar</button>
         <button id="tabDictView" type="button" class="sidebar-tab py-1.5 rounded-xl border border-theme font-bold text-xs sm:text-sm transition">Significado</button>
+        <button id="btnCompareListenFromHere" type="button" class="py-1.5 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm transition hover:opacity-85 active:scale-95 flex items-center justify-center gap-1" style="color: var(--accent);">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
+          <span>Ouvir</span>
+        </button>
       </div>
 
       <div id="compareModalBody" class="flex-1 overflow-y-auto py-2 space-y-2.5"></div>
@@ -790,7 +856,7 @@
       favorites: loadFavoritesSafely(),
       harpaChorusMode: localStorage.getItem('harpa_chorus_mode') || 'all',
       notifEnabled: localStorage.getItem('biblia_notif_enabled') === '1',
-      notifIntervalHours: parseInt(localStorage.getItem('biblia_notif_interval') || '4', 10) || 4
+      ttsContinuous: localStorage.getItem('biblia_tts_continuous') !== '0'
     };
 
     const BIBLE_TRANSLATION_CREDITS = {
@@ -2023,7 +2089,7 @@
       });
     }
 
-    function renderHymn(h) {
+    function renderHymn(h, autoPlay = false) {
       stopCurrentHymnAudio();
       currentMode = 'harpa';
       currentHymnNumber = h.num;
@@ -2114,13 +2180,38 @@
             seekEl.value = String((audio.currentTime / audio.duration) * 100);
           }
         });
-        audio.addEventListener('ended', () => { statusEl.textContent = 'Finalizado'; seekEl.value = '0'; syncPlayIcons(); });
+        audio.addEventListener('ended', () => {
+          statusEl.textContent = 'Finalizado';
+          seekEl.value = '0';
+          syncPlayIcons();
+          if (HARPA_CACHE) {
+            const idx = HARPA_CACHE.findIndex(x => x.num === h.num);
+            if (idx >= 0 && idx < HARPA_CACHE.length - 1) {
+              const nextHymn = HARPA_CACHE[idx + 1];
+              renderHymn(nextHymn, true);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }
+        });
         audio.addEventListener('error', () => { statusEl.textContent = 'Erro ao carregar áudio deste hino'; syncPlayIcons(); });
         seekEl.addEventListener('input', () => {
           if (isFinite(audio.duration) && audio.duration > 0) {
             audio.currentTime = (parseFloat(seekEl.value) / 100) * audio.duration;
           }
         });
+
+        if (autoPlay) {
+          setTimeout(() => {
+            statusEl.textContent = 'Carregando áudio...';
+            audio.play().then(() => {
+              statusEl.textContent = 'Tocando agora';
+              syncPlayIcons();
+            }).catch(() => {
+              statusEl.textContent = 'Pronto para tocar';
+              syncPlayIcons();
+            });
+          }, 150);
+        }
       }
 
       const headerActions = document.createElement('div');
@@ -2440,6 +2531,19 @@
 
     document.getElementById('tabCompareView')?.addEventListener('click', () => switchCompareTab('compare'));
     document.getElementById('tabDictView')?.addEventListener('click', () => switchCompareTab('dict'));
+    document.getElementById('btnCompareListenFromHere')?.addEventListener('click', () => {
+      const targetBookIdx = compareState.bookIdx;
+      const targetChapIdx = compareState.chapIdx;
+      const targetVerseIdx = compareState.verseIdx;
+      document.getElementById('compareModal')?.classList.add('hidden');
+      setComparePickerVisible(false);
+      if (state.bookIndex !== targetBookIdx || state.chapterIndex !== targetChapIdx) {
+        state.bookIndex = targetBookIdx;
+        state.chapterIndex = targetChapIdx;
+        renderChapter(targetVerseIdx);
+      }
+      startTts(targetVerseIdx);
+    });
     document.getElementById('btnDictSearch')?.addEventListener('click', () => runDictLookup(document.getElementById('dictSearchInput')?.value || ''));
     document.getElementById('dictSearchInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); runDictLookup(e.target.value); }
@@ -2520,7 +2624,8 @@
     document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
     document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
 
-    // --- Notificações de Versículos ---
+    // --- Notificações de Versículos (fixas: 06:00, 12:00, 18:00 e 00:00) ---
+    const FIXED_NOTIF_HOURS = [6, 12, 18, 0];
     let verseNotifTimer = null;
 
     function pickRandomVerseRef() {
@@ -2637,25 +2742,97 @@
       }
     }
 
-    function scheduleVerseNotifications() {
+    function getNextScheduledDates(daysAhead = 7) {
+      const now = new Date();
+      const dates = [];
+      for (let d = 0; d <= daysAhead; d++) {
+        for (const h of FIXED_NOTIF_HOURS) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, h, 0, 0, 0);
+          if (dt.getTime() > now.getTime() + 60 * 1000) {
+            dates.push(dt);
+          }
+        }
+      }
+      dates.sort((a, b) => a.getTime() - b.getTime());
+      return dates.slice(0, daysAhead * FIXED_NOTIF_HOURS.length);
+    }
+
+    async function scheduleVerseNotifications() {
       bindNotificationClickHandlers();
-      clearInterval(verseNotifTimer);
+      clearTimeout(verseNotifTimer);
       verseNotifTimer = null;
+
+      const cap = window.Capacitor;
+      const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+
+      // No APK Android, cancela os agendamentos antigos e agenda os próximos 7 dias (06h, 12h, 18h, 00h)
+      if (isNative && localNotif && typeof localNotif.schedule === 'function') {
+        try {
+          if (typeof localNotif.getPending === 'function' && typeof localNotif.cancel === 'function') {
+            const pending = await localNotif.getPending();
+            if (pending && Array.isArray(pending.notifications) && pending.notifications.length) {
+              const idsToCancel = pending.notifications
+                .filter(n => n.id >= 900000 && n.id <= 901000)
+                .map(n => ({ id: n.id }));
+              if (idsToCancel.length) await localNotif.cancel({ notifications: idsToCancel });
+            }
+          }
+          if (!state.notifEnabled) return;
+          await ensureNativeNotifChannel();
+          let perm = await localNotif.checkPermissions();
+          if (perm && perm.display !== 'granted') perm = await localNotif.requestPermissions();
+          if (!perm || perm.display !== 'granted') return;
+
+          const dates = getNextScheduledDates(7);
+          const notifications = [];
+          for (let i = 0; i < dates.length; i++) {
+            const ref = pickRandomVerseRef();
+            if (!ref) continue;
+            const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
+            const fullText = String(ref.text || '').trim();
+            const body = fullText.length > 160 ? fullText.slice(0, 157) + '...' : fullText;
+            notifications.push({
+              id: 900001 + i,
+              title,
+              body,
+              largeBody: fullText,
+              summaryText: 'Bíblia Sagrada',
+              channelId: 'versiculos_diarios',
+              smallIcon: 'ic_stat_biblia',
+              iconColor: '#0284c7',
+              schedule: { at: dates[i], allowWhileIdle: true },
+              extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+            });
+          }
+          if (notifications.length) {
+            await localNotif.schedule({ notifications });
+          }
+          return;
+        } catch (_) {}
+      }
+
+      // Fallback para navegador/PWA (enquanto a aba estiver aberta)
       if (!state.notifEnabled) return;
-      const ms = state.notifIntervalHours * 60 * 60 * 1000;
-      const last = parseInt(localStorage.getItem('biblia_notif_last_sent') || '0', 10) || 0;
-      if (Date.now() - last >= ms) setTimeout(() => sendVerseNotification(false), 3000);
-      verseNotifTimer = setInterval(() => sendVerseNotification(false), ms);
+      const nextDates = getNextScheduledDates(1);
+      if (nextDates.length) {
+        const delay = Math.max(5000, nextDates[0].getTime() - Date.now());
+        verseNotifTimer = setTimeout(() => {
+          sendVerseNotification(false);
+          scheduleVerseNotifications();
+        }, delay);
+      }
     }
 
     const toggleVerseNotifEl = document.getElementById('toggleVerseNotifications');
-    const selectVerseNotifIntervalEl = document.getElementById('selectVerseNotifInterval');
     const btnTestVerseNotifEl = document.getElementById('btnTestVerseNotification');
 
     if (toggleVerseNotifEl) {
       toggleVerseNotifEl.checked = state.notifEnabled;
       toggleVerseNotifEl.addEventListener('change', async () => {
-        if (toggleVerseNotifEl.checked && 'Notification' in window && Notification.permission !== 'granted') {
+        const cap = window.Capacitor;
+        const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+        if (!isNative && toggleVerseNotifEl.checked && 'Notification' in window && Notification.permission !== 'granted') {
           const perm = await Notification.requestPermission();
           if (perm !== 'granted') {
             toggleVerseNotifEl.checked = false;
@@ -2665,25 +2842,32 @@
         }
         state.notifEnabled = toggleVerseNotifEl.checked;
         localStorage.setItem('biblia_notif_enabled', state.notifEnabled ? '1' : '0');
-        scheduleVerseNotifications();
+        await scheduleVerseNotifications();
         showToast(state.notifEnabled ? 'Notificações ativadas' : 'Notificações desativadas');
-      });
-    }
-
-    if (selectVerseNotifIntervalEl) {
-      selectVerseNotifIntervalEl.value = String(state.notifIntervalHours);
-      selectVerseNotifIntervalEl.addEventListener('change', () => {
-        state.notifIntervalHours = parseInt(selectVerseNotifIntervalEl.value, 10) || 4;
-        localStorage.setItem('biblia_notif_interval', String(state.notifIntervalHours));
-        scheduleVerseNotifications();
-        showToast(`Frequência: a cada ${state.notifIntervalHours}h`);
       });
     }
 
     if (btnTestVerseNotifEl) btnTestVerseNotifEl.addEventListener('click', () => sendVerseNotification(true));
 
+    // Modo "Sem Distração" (oculta a barra de busca ao rolar para baixo)
     const btnScrollTop = document.getElementById('btnScrollTop');
-    function toggleScrollTopBtn() { if (btnScrollTop) btnScrollTop.classList.toggle('hidden', window.scrollY < 260); }
+    const searchBarWrapEl = document.getElementById('searchBarWrap');
+    let lastScrollY = window.scrollY;
+    function toggleScrollTopBtn() {
+      const y = window.scrollY;
+      if (btnScrollTop) btnScrollTop.classList.toggle('hidden', y < 260);
+      if (searchBarWrapEl && currentMode === 'bible') {
+        const isTypingSearch = document.activeElement === searchInputEl || (searchInputEl && searchInputEl.value.trim().length > 0);
+        if (isTypingSearch || y < 60) {
+          searchBarWrapEl.classList.remove('search-hidden');
+        } else if (y > lastScrollY + 12) {
+          searchBarWrapEl.classList.add('search-hidden');
+        } else if (y < lastScrollY - 12) {
+          searchBarWrapEl.classList.remove('search-hidden');
+        }
+      }
+      lastScrollY = y;
+    }
     window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
     btnScrollTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -2708,12 +2892,21 @@
     const btnTtsNext = document.getElementById('btnTtsNext');
     const btnTtsRate = document.getElementById('btnTtsRate');
     const btnTtsClose = document.getElementById('btnTtsClose');
+    const toggleTtsContinuousEl = document.getElementById('toggleTtsContinuous');
+
+    if (toggleTtsContinuousEl) {
+      toggleTtsContinuousEl.checked = state.ttsContinuous;
+      toggleTtsContinuousEl.addEventListener('change', () => {
+        state.ttsContinuous = toggleTtsContinuousEl.checked;
+        localStorage.setItem('biblia_tts_continuous', state.ttsContinuous ? '1' : '0');
+        showToast(state.ttsContinuous ? 'Leitura contínua ativada' : 'Parará ao fim do capítulo');
+      });
+    }
 
     function getNativeTtsPlugin() {
       const cap = window.Capacitor;
-      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
       const plugin = cap && cap.Plugins && cap.Plugins.TextToSpeech;
-      return isNative && plugin && typeof plugin.speak === 'function' ? plugin : null;
+      return plugin && typeof plugin.speak === 'function' ? plugin : null;
     }
 
     function updateTtsFabVisibility() {
@@ -2762,7 +2955,7 @@
       if (!book || !verses.length) { stopTts(); return; }
 
       if (ttsState.verseIdx >= verses.length) {
-        if (state.chapterIndex < book.chapters.length - 1 || state.bookIndex < data.length - 1) {
+        if (state.ttsContinuous && (state.chapterIndex < book.chapters.length - 1 || state.bookIndex < data.length - 1)) {
           goNextChapter();
           ttsState.verseIdx = 0;
           setTimeout(() => speakCurrentVerse(mySession), 250);
