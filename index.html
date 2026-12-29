@@ -127,7 +127,6 @@
       line-height: 1.75;
     }
 
-    /* Acompanha o tamanho de fonte selecionado nos textos de leitura, busca e modais, sem distorcer títulos maiores ou o menu lateral */
     #searchInput,
     #searchResults p:not(.uppercase),
     #compareModalBody p,
@@ -194,7 +193,6 @@
       border-radius: 9999px;
     }
 
-    /* Acordeão de Configurações */
     .accordion-chevron {
       transition: transform 0.2s ease;
     }
@@ -202,7 +200,6 @@
       transform: rotate(180deg);
     }
 
-    /* Tela de abertura animada (Splash Screen) */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -226,12 +223,6 @@
     .splash-icon-frame {
       width: min(390px, 84vw);
       height: min(520px, 68vh);
-      border-radius: 0;
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      overflow: visible;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -242,30 +233,12 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 0;
       display: block;
     }
 
-    .splash-title {
-      display: none;
-    }
-
     @keyframes splashPopSlow {
-      0% {
-        opacity: 0;
-        transform: scale(0.82);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes splashFadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      0% { opacity: 0; transform: scale(0.82); }
+      100% { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
@@ -443,11 +416,12 @@
       </div>
 
       <div class="flex-1 overflow-y-auto mt-1">
+        <!-- Tema / Cor da Página -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a1 1 0 010 2.828l-8.486 8.485M7 17h.01"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Tema / Cor da Página</span>
             </span>
@@ -465,6 +439,7 @@
           </div>
         </div>
 
+        <!-- Notificações de Versículos -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
@@ -497,6 +472,7 @@
           </div>
         </div>
 
+        <!-- Sobre este app -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
@@ -513,7 +489,8 @@
             <p><strong>Bíblia Sagrada e Harpa Cristã</strong> nasceu com o objetivo de oferecer uma <strong>distribuição gratuita, sem anúncios e fácil de utilizar</strong> para a leitura diária da Palavra de Deus e o louvor.</p>
             <p><strong>O que você encontra aqui:</strong></p>
             <div class="space-y-1">
-              <p>• <strong>6 versões da Bíblia</strong> (NVI, NBV, AA, BLV, ACF e ARA) com comparação lado a lado ao tocar em qualquer versículo;</p>
+              <p>• <strong>5 versões da Bíblia</strong> (NVI, ACF, ARC, NBV e AR) com comparação lado a lado ao tocar em qualquer versículo;</p>
+              <p>• <strong>Modo TTS</strong> (leitura em voz alta) para ouvir qualquer capítulo com destaque sincronizado;</p>
               <p>• <strong>Harpa Cristã completa</strong> (640 hinos) com letra, áudio em streaming e controles na tela bloqueada;</p>
               <p>• <strong>Leitura confortável</strong> com 4 temas (Claro, Escuro, Rosa e Amarelo), ajuste de fonte, busca rápida e favoritos.</p>
             </div>
@@ -521,6 +498,7 @@
           </div>
         </div>
 
+        <!-- Termos de Uso -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
@@ -543,6 +521,7 @@
           </div>
         </div>
 
+        <!-- Política de Privacidade -->
         <div>
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
@@ -704,7 +683,7 @@
     <span>Ouvir</span>
   </button>
 
-  <!-- Mini-player fixo do Modo TTS (aparece quando a leitura em voz alta está ativa) -->
+  <!-- Mini-player fixo do Modo TTS -->
   <div id="ttsPlayerBar" class="hidden fixed bottom-16 left-0 right-0 z-30 px-2.5 sm:px-4 lg:px-6 pb-1.5">
     <div class="w-full max-w-3xl lg:max-w-5xl xl:max-w-6xl mx-auto surface border border-theme rounded-2xl shadow-2xl px-3 py-2 flex items-center justify-between gap-2">
       <div class="min-w-0 flex-1">
@@ -891,9 +870,7 @@
         currentAudioEl = null;
       }
       if ('mediaSession' in navigator) {
-        try {
-          navigator.mediaSession.playbackState = 'none';
-        } catch (_) {}
+        try { navigator.mediaSession.playbackState = 'none'; } catch (_) {}
       }
     }
 
@@ -947,16 +924,13 @@
       }
       const colors = THEME_COLORS[theme] || THEME_COLORS.light;
       let metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) {
-        metaTheme.remove();
-      }
+      if (metaTheme) metaTheme.remove();
       metaTheme = document.createElement('meta');
       metaTheme.name = 'theme-color';
       metaTheme.content = colors.bar;
       document.head.appendChild(metaTheme);
       document.documentElement.style.colorScheme = colors.scheme;
 
-      // Sincroniza cor e estilo da barra de status no APK Android (Capacitor)
       const capStatusBar = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
       if (capStatusBar && typeof capStatusBar.setBackgroundColor === 'function') {
         capStatusBar.setBackgroundColor({ color: colors.bar }).catch(() => {});
@@ -968,7 +942,6 @@
       });
     }
 
-    // Cria o canal nativo "Versículos Diários" no Android para integração total com o sistema
     async function ensureNativeNotifChannel() {
       const cap = window.Capacitor;
       const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
@@ -1443,9 +1416,7 @@
 
       let cache = null;
       if ('caches' in window) {
-        try {
-          cache = await caches.open('biblia-versoes-v1');
-        } catch (_) {}
+        try { cache = await caches.open('biblia-versoes-v1'); } catch (_) {}
       }
 
       let lastErr = new Error(`Falha ao carregar ${ver.toUpperCase()}`);
@@ -1478,18 +1449,14 @@
               data = parseUsfxToBibleJson(xmlText);
               if (cache && Array.isArray(data) && data.length > 0) {
                 try {
-                  await cache.put(url, new Response(xmlText, {
-                    headers: { 'Content-Type': 'application/xml' }
-                  }));
+                  await cache.put(url, new Response(xmlText, { headers: { 'Content-Type': 'application/xml' } }));
                 } catch (_) {}
               }
             } else {
               data = await resp.json();
               if (cache && Array.isArray(data) && data.length > 0) {
                 try {
-                  await cache.put(url, new Response(JSON.stringify(data), {
-                    headers: { 'Content-Type': 'application/json' }
-                  }));
+                  await cache.put(url, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } }));
                 } catch (_) {}
               }
             }
@@ -1499,7 +1466,7 @@
             return data;
           }
         } catch (err) {
-          lastErr = err;  
+          lastErr = err;
         }
       }
 
@@ -1520,179 +1487,21 @@
       'amor': 'Dedicação altruísta e compromisso de buscar o bem do próximo; na Bíblia, a própria essência de Deus.',
       'luz': 'Símbolo da presença de Deus, da verdade, da santidade e da orientação espiritual.',
       'trevas': 'Ausência de luz; símbolo do pecado, da ignorância espiritual ou do afastamento de Deus.',
-      'terra': 'O mundo físico habitado pela humanidade, criado por Deus.',
-      'céus': 'O firmamento, o espaço visível ou a morada espiritual de Deus.',
       'pecado': 'Errar o alvo; qualquer pensamento, palavra ou ação contrária à vontade e à santidade de Deus.',
       'perdão': 'Ato de cancelar uma dívida ou ofensa, restaurando o relacionamento por meio da graça.',
       'salvação': 'Libertação do pecado e da condenação espiritual, concedida por Deus em Jesus Cristo.',
-      'justificação': 'Ato pelo qual Deus declara justo o pecador arrependido, mediante a fé em Cristo.',
-      'santificação': 'Processo contínuo de ser separado para Deus e transformado à semelhança de Cristo.',
-      'arrependimento': 'Mudança sincera de mente e atitude, abandonando o pecado e voltando-se para Deus.',
       'evangelho': 'Boa notícia da salvação em Jesus Cristo, sua morte e ressurreição.',
-      'apóstolo': 'Enviado ou mensageiro comissionado por Jesus para anunciar o evangelho.',
-      'discípulo': 'Seguidor e aprendiz de Jesus que procura viver conforme os seus ensinamentos.',
-      'parábola': 'História simples do cotidiano usada por Jesus para ensinar uma verdade espiritual profunda.',
-      'tabernáculo': 'Tenda sagrada e móvel usada pelo povo de Israel no deserto como lugar de adoração a Deus.',
-      'altar': 'Estrutura elevada usada para oferecer sacrifícios, adoração e consagração a Deus.',
-      'expiação': 'Cobertura ou reparação da culpa do pecado diante de Deus, cumprida plenamente por Cristo.',
-      'anátema': 'Algo ou alguém solenemente consagrado à destruição, maldição ou separação total por rejeitar a Deus.',
-      'bênção': 'Favor, proteção e prosperidade espiritual concedidos por Deus.',
-      'glória': 'A manifestação visível da majestade, grandeza, santidade e esplendor de Deus.',
-      'oração': 'Comunhão e diálogo sincero com Deus em adoração, gratidão, confissão e súplica.',
-      'efata': 'Aramaico (effatha, Marcos 7:34): "Abre-te!". Ordem de Jesus ao curar um homem surdo e com dificuldade de fala.',
-      'efatá': 'Aramaico (effatha, Marcos 7:34): "Abre-te!". Ordem de Jesus ao curar um homem surdo e com dificuldade de fala.',
-      'talita': 'Aramaico (talitha cumi, Marcos 5:41): "Menina, levanta-te!", palavra de Jesus ao ressuscitar a filha de Jairo.',
-      'abba': 'Aramaico (Romanos 8:15; Gálatas 4:6): "Pai" ou "Paizinho", expressão de intimidade filial e confiança.',
-      'amem': 'Hebreu/Grego (amen): "Assim seja", "verdadeiramente" ou "é firme/fiel". Encerra orações e declarações solenes.',
-      'amém': 'Hebreu/Grego (amen): "Assim seja", "verdadeiramente" ou "é firme/fiel". Encerra orações e declarações solenes.',
-      'aleluia': 'Hebreu (hallelujah, Apocalipse 19): "Louvai a Yahweh / Louvai ao Senhor".',
-      'hosana': 'Hebreu/Aramaico (hoshia-na, Mateus 21:9): "Salva agora, rogamos!", aclamação messiânica.',
-      'maranata': 'Aramaico (marana tha, 1 Coríntios 16:22): "O Senhor vem!" ou "Vem, Senhor!".',
-      'corba': 'Aramaico (qorban, Marcos 7:11): "Oferta consagrada a Deus", usada para isentar bens de uso comum.',
-      'corbã': 'Aramaico (qorban, Marcos 7:11): "Oferta consagrada a Deus", usada para isentar bens de uso comum.',
-      'raca': 'Aramaico (reqa, Mateus 5:22): termo pejorativo de desprezo ("vazio", "tolo" ou "imbecil").',
-      'eli': 'Hebreu/Aramaico (Salmo 22:1; Mateus 27:46): "Meu Deus".',
-      'lema': 'Aramaico (lama, Mateus 27:46): "Por que?".',
-      'sabactani': 'Aramaico (shabaqtani, Mateus 27:46): "Me abandonaste / me desamparaste".',
-      'golgota': 'Aramaico (gulgalta, João 19:17): "Lugar da Caveira" ou "Calvário".',
-      'cefas': 'Aramaico (kepha, João 1:42): "Rocha" ou "Pedra" (equivalente a Pedro).',
-      'messias': 'Hebreu (mashiach) / Grego (messias): "Ungido", título do Rei e Salvador prometido por Deus.',
-      'cristo': 'Grego (christos, equivalente a Messias): "O Ungido".',
-      'elohim': 'Hebreu: plural majestático para "Deus", ressaltando poder criador e soberania.',
-      'yahweh': 'Hebreu (YHWH): nome próprio da aliança de Deus com Israel ("Eu Sou o que Sou").',
-      'jeova': 'Transliteração tradicional em português do tetragrama hebraico YHWH com vogais de Adonai.',
-      'adonai': 'Hebreu: "Meu Senhor", título de reverência usado por Israel no lugar do nome sagrado.',
-      'el shaddai': 'Hebreu: "Deus Todo-Poderoso" ou "Deus suficiente".',
-      'shalom': 'Hebreu: paz integral, plenitude, saúde, justiça e reconciliação com Deus.',
-      'hesed': 'Hebreu: benignidade leal, amor constante, misericórdia e fidelidade à aliança.',
-      'torah': 'Hebreu: "Instrução" ou "Lei", os cinco primeiros livros da Bíblia (Pentateuco).',
-      'sabbath': 'Hebreu (shabbat): "Descanso" ou "Sábado", dia separado para repouso e adoração.',
-      'shema': 'Hebreu (Deuteronômio 6:4): "Ouve!" — confissão central do monoteísmo de Israel.',
-      'agape': 'Grego (agape): amor incondicional, sacrificial e movido pela vontade de buscar o bem do outro.',
-      'logos': 'Grego (logos, João 1:1): "Palavra", "Verbo" ou razão eterna de Deus encarnada em Cristo.',
-      'ekklesia': 'Grego (ekklesia): "Assembleia" ou "chamados para fora" — a Igreja.',
-      'paraclito': 'Grego (parakletos, João 14:16): "Consolador", "Advogado" ou "Aquele chamado para estar ao lado" (Espírito Santo).',
-      'euangelion': 'Grego: "Boa notícia" ou "Evangelho".',
-      'charis': 'Grego: "Graça", favor imerecido e dom de Deus.',
-      'pneuma': 'Grego: "Espírito", "sopro" ou "vento".',
-      'psyche': 'Grego: "Alma", vida consciente ou mente.',
-      'soma': 'Grego: "Corpo" físico ou unidade integral da pessoa.',
-      'metanoia': 'Grego: "Arrependimento", mudança profunda de mente, direção e propósito.',
-      'soteria': 'Grego: "Salvação", libertação e preservação.',
-      'dikaiosyne': 'Grego: "Justiça" ou retidão diante de Deus.',
-      'kerygma': 'Grego: "Proclamação" ou pregação apostólica.',
-      'didache': 'Grego: "Ensino" ou doutrina.',
-      'martys': 'Grego: "Testemunha" (de onde vem "mártir").',
-      'presbyteros': 'Grego: "Presbítero" ou ancião.',
-      'episkopos': 'Grego: "Bispo" ou supervisor.',
-      'diakonos': 'Grego: "Servo" ou ministro (diácono).',
-      'anathema': 'Grego (1 Coríntios 16:22): "Consagrado à destruição" ou maldição/separação solene.'
+      'oração': 'Comunhão e diálogo sincero com Deus em adoração, gratidão, confissão e súplica.'
     };
 
     function stripDiacritics(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     }
 
     function isWordInGlossary(word) {
       const norm = stripDiacritics(word).replace(/[^a-z0-9]/g, '');
       if (!norm) return false;
       return Object.keys(BIBLE_GLOSSARY).some(k => stripDiacritics(k) === norm);
-    }
-
-    function buildWordCandidates(rawWord) {
-      const original = String(rawWord || '').toLowerCase().trim();
-      if (!original) return [];
-
-      const baseOriginal = original.replace(/-(me|te|se|nos|vos|o|a|os|as|lo|la|los|las|lhe|lhes)$/i, '');
-      const clean = stripDiacritics(baseOriginal).replace(/[^a-z0-9]/g, '');
-      const set = new Set();
-
-      const add = (w) => {
-        const t = String(w || '').toLowerCase().trim();
-        if (t && t.length >= 2) set.add(t);
-        const n = stripDiacritics(t).replace(/[^a-z0-9]/g, '');
-        if (n && n.length >= 2) set.add(n);
-      };
-
-      add(original);
-      add(baseOriginal);
-      add(clean);
-
-      const irregulars = {
-        sou: 'ser', es: 'ser', era: 'ser', foram: 'ser', foi: 'ser', seja: 'ser', sejao: 'ser', sendo: 'ser', sido: 'ser',
-        estou: 'estar', esta: 'estar', estava: 'estar', estiveram: 'estar', esteve: 'estar', esteja: 'estar',
-        tenho: 'ter', tem: 'ter', tinha: 'ter', tiveram: 'ter', teve: 'ter', tenha: 'ter', tendo: 'ter', tido: 'ter',
-        faco: 'fazer', faz: 'fazer', fez: 'fazer', fizeram: 'fazer', fazia: 'fazer', fara: 'fazer', feito: 'fazer',
-        digo: 'dizer', diz: 'dizer', disse: 'dizer', disseram: 'dizer', dizia: 'dizer', dira: 'dizer', dito: 'dizer',
-        vou: 'ir', vai: 'ir', vao: 'ir', ia: 'ir', iam: 'ir', ido: 'ir',
-        venho: 'vir', vem: 'vir', veio: 'vir', vieram: 'vir', vinha: 'vir', vira: 'vir', vindo: 'vir',
-        dou: 'dar', da: 'dar', dao: 'dar', deu: 'dar', deram: 'dar', dava: 'dar', dado: 'dar',
-        vejo: 'ver', ve: 'ver', viu: 'ver', viram: 'ver', via: 'ver', visto: 'ver',
-        ouco: 'ouvir', ouve: 'ouvir', ouviu: 'ouvir', ouviram: 'ouvir', ouvia: 'ouvir', ouvido: 'ouvir',
-        sei: 'saber', sabe: 'saber', soube: 'saber', souberam: 'saber', sabia: 'saber',
-        posso: 'poder', pode: 'poder', pude: 'poder', puderam: 'poder', podia: 'poder',
-        quero: 'querer', quer: 'querer', quis: 'querer', quiseram: 'querer', queria: 'querer',
-        trago: 'trazer', traz: 'trazer', trouxe: 'trazer', trouxeram: 'trazer', trazia: 'trazer',
-        ponho: 'por', poe: 'por', pos: 'por', puseram: 'por', punha: 'por', posto: 'por',
-        caiu: 'cair', sairam: 'sair', saiu: 'sair', creu: 'crer', creram: 'crer',
-        morreu: 'morrer', viveu: 'viver', escreveu: 'escrever', nasceram: 'nascer', nasceu: 'nascer'
-      };
-      if (irregulars[clean]) add(irregulars[clean]);
-
-      const verbSuffixes = [
-        ['aremos', 'ar'], ['eremos', 'er'], ['iremos', 'ir'],
-        ['areis', 'ar'],  ['ereis', 'er'],  ['ireis', 'ir'],
-        ['arao', 'ar'],   ['erao', 'er'],   ['irao', 'ir'],
-        ['aria', 'ar'],   ['eria', 'er'],   ['iria', 'ir'],
-        ['ariam', 'ar'],  ['eriam', 'er'],  ['iriam', 'ir'],
-        ['aras', 'ar'],   ['eras', 'er'],   ['iras', 'ir'],
-        ['arei', 'ar'],   ['erei', 'er'],   ['irei', 'ir'],
-        ['avamos', 'ar'], ['iamos', 'er'],  ['iamos', 'ir'],
-        ['avam', 'ar'],   ['iam', 'er'],    ['iam', 'ir'],
-        ['ava', 'ar'],    ['ia', 'er'],     ['ia', 'ir'],
-        ['avas', 'ar'],   ['ias', 'er'],    ['ias', 'ir'],
-        ['aram', 'ar'],   ['eram', 'er'],   ['iram', 'ir'],
-        ['astes', 'ar'],  ['estes', 'er'],  ['istes', 'ir'],
-        ['aste', 'ar'],   ['este', 'er'],   ['iste', 'ir'],
-        ['asse', 'ar'],   ['esse', 'er'],   ['isse', 'ir'],
-        ['assem', 'ar'],  ['essem', 'er'],  ['issem', 'ir'],
-        ['assemos', 'ar'],['essemos', 'er'],['issemos', 'ir'],
-        ['amos', 'ar'],   ['emos', 'er'],   ['imos', 'ir'],
-        ['ou', 'ar'],     ['eu', 'er'],     ['iu', 'ir'],
-        ['ei', 'ar'],
-        ['ando', 'ar'],   ['endo', 'er'],   ['indo', 'ir'],
-        ['ados', 'ar'],   ['adas', 'ar'],   ['ado', 'ar'],  ['ada', 'ar'],
-        ['idos', 'er'],   ['idas', 'er'],   ['ido', 'er'],  ['ida', 'er'],
-        ['idos', 'ir'],   ['idas', 'ir'],   ['ido', 'ir'],  ['ida', 'ir'],
-        ['ais', 'ar'],    ['eis', 'er'],    ['is', 'ir'],
-        ['am', 'ar'],     ['em', 'er'],     ['em', 'ir'],
-        ['as', 'ar'],     ['es', 'er'],     ['es', 'ir'],
-        ['a', 'ar'],      ['e', 'er'],      ['e', 'ir'],
-        ['o', 'ar'],      ['o', 'er'],      ['o', 'ir']
-      ];
-
-      for (const [suf, rep] of verbSuffixes) {
-        if (clean.endsWith(suf) && clean.length - suf.length >= 2) {
-          add(clean.slice(0, -suf.length) + rep);
-        }
-      }
-
-      if (clean.endsWith('oes') && clean.length > 4) add(clean.slice(0, -3) + 'ao');
-      if (clean.endsWith('aes') && clean.length > 4) add(clean.slice(0, -3) + 'ao');
-      if (clean.endsWith('ais') && clean.length > 4) add(clean.slice(0, -3) + 'al');
-      if (clean.endsWith('eis') && clean.length > 4) add(clean.slice(0, -3) + 'el');
-      if (clean.endsWith('ois') && clean.length > 4) add(clean.slice(0, -3) + 'ol');
-      if (clean.endsWith('ns') && clean.length > 3)  add(clean.slice(0, -2) + 'm');
-      if (clean.endsWith('res') && clean.length > 4) add(clean.slice(0, -2));
-      if (clean.endsWith('zes') && clean.length > 4) add(clean.slice(0, -2));
-      if (clean.endsWith('s') && clean.length > 3)   add(clean.slice(0, -1));
-      if (clean.endsWith('a') && clean.length > 4)   add(clean.slice(0, -1) + 'o');
-
-      return Array.from(set);
     }
 
     async function fetchDicionarioAbertoWord(word) {
@@ -1714,66 +1523,14 @@
     async function lookupWordMeaning(rawWord) {
       const input = String(rawWord || '').trim();
       if (!input) return null;
-
-      const candidates = buildWordCandidates(input);
       const inputNorm = stripDiacritics(input).replace(/[^a-z0-9]/g, '');
-
-      for (const cand of candidates) {
-        const candNorm = stripDiacritics(cand);
-        for (const [k, v] of Object.entries(BIBLE_GLOSSARY)) {
-          if (stripDiacritics(k) === candNorm) {
-            return {
-              word: k,
-              fromWord: stripDiacritics(k) !== inputNorm ? input : '',
-              source: 'Dicionário Bíblico',
-              defs: [v]
-            };
-          }
+      for (const [k, v] of Object.entries(BIBLE_GLOSSARY)) {
+        if (stripDiacritics(k) === inputNorm) {
+          return { word: k, source: 'Dicionário Bíblico', defs: [v] };
         }
       }
-
-      for (const cand of candidates) {
-        const hit = await fetchDicionarioAbertoWord(cand);
-        if (hit) {
-          return {
-            word: hit.word,
-            fromWord: stripDiacritics(hit.word) !== inputNorm ? input : '',
-            source: 'Dicionário Online',
-            defs: hit.defs
-          };
-        }
-      }
-
-      const prefixes = [];
-      for (const cand of candidates) {
-        const n = stripDiacritics(cand).replace(/[^a-z]/g, '');
-        if (n.length >= 4 && !prefixes.includes(n.slice(0, 4))) prefixes.push(n.slice(0, 4));
-        if (n.length >= 3 && !prefixes.includes(n.slice(0, 3))) prefixes.push(n.slice(0, 3));
-      }
-
-      const candidateNormSet = new Set(candidates.map(c => stripDiacritics(c)));
-
-      for (const pref of prefixes.slice(0, 4)) {
-        try {
-          const res = await fetch(`https://api.dicionario-aberto.net/prefix/${encodeURIComponent(pref)}`);
-          if (!res.ok) continue;
-          const list = await res.json();
-          if (!Array.isArray(list)) continue;
-          const match = list.find(item => candidateNormSet.has(stripDiacritics(item.word || '')));
-          if (match && match.word) {
-            const hit = await fetchDicionarioAbertoWord(match.word);
-            if (hit) {
-              return {
-                word: hit.word,
-                fromWord: stripDiacritics(hit.word) !== inputNorm ? input : '',
-                source: 'Dicionário Online',
-                defs: hit.defs
-              };
-            }
-          }
-        } catch {}
-      }
-
+      const hit = await fetchDicionarioAbertoWord(input.toLowerCase());
+      if (hit) return { word: hit.word, source: 'Dicionário Online', defs: hit.defs };
       return null;
     }
 
@@ -1790,12 +1547,11 @@
         box.innerHTML = `<p class="text-sm text-muted">Não encontramos uma definição para <strong>${escapeHtml(w)}</strong>.</p>`;
         return;
       }
-      const fromHtml = result.fromWord ? ` <span class="text-xs text-muted font-normal">(de "${escapeHtml(result.fromWord)}")</span>` : '';
       const defsHtml = result.defs.slice(0, 4).map((d, i) => `<p class="text-sm leading-relaxed text-[var(--text-main)]">${result.defs.length > 1 ? `<strong>${i + 1}.</strong> ` : ''}${escapeHtml(d)}</p>`).join('');
       box.innerHTML = `
         <div class="space-y-1.5">
           <div class="flex items-start justify-between gap-2">
-            <p class="font-bold text-base text-[var(--text-main)]">${escapeHtml(result.word)}${fromHtml}</p>
+            <p class="font-bold text-base text-[var(--text-main)]">${escapeHtml(result.word)}</p>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface border border-theme shrink-0" style="color: var(--accent);">${escapeHtml(result.source)}</span>
           </div>
           <div class="space-y-1 pt-0.5">${defsHtml}</div>
@@ -1814,10 +1570,7 @@
       const unique = [];
       for (const w of rawTokens) {
         const key = stripDiacritics(w);
-        if (!seen.has(key)) {
-          seen.add(key);
-          unique.push(w);
-        }
+        if (!seen.has(key)) { seen.add(key); unique.push(w); }
       }
       unique.sort((a, b) => Number(isWordInGlossary(b)) - Number(isWordInGlossary(a)));
 
@@ -1912,9 +1665,7 @@
         input.className = 'w-4 h-4 accent-blue-600 shrink-0';
         input.addEventListener('change', () => {
           if (input.checked) {
-            if (!compareSelectedVersions.includes(v.key)) {
-              compareSelectedVersions.push(v.key);
-            }
+            if (!compareSelectedVersions.includes(v.key)) compareSelectedVersions.push(v.key);
           } else {
             if (compareSelectedVersions.length <= 1) {
               input.checked = true;
@@ -1923,9 +1674,7 @@
             }
             compareSelectedVersions = compareSelectedVersions.filter(k => k !== v.key);
           }
-          compareSelectedVersions = COMPARE_VERSIONS_META
-            .map(m => m.key)
-            .filter(k => compareSelectedVersions.includes(k));
+          compareSelectedVersions = COMPARE_VERSIONS_META.map(m => m.key).filter(k => compareSelectedVersions.includes(k));
         });
 
         const span = document.createElement('span');
@@ -2156,10 +1905,7 @@
               const keyNum = parseInt(String(k).replace(/\D+/g, ''), 10);
               const itemNum = parseInt(item?.numero ?? item?.num ?? item?.id ?? NaN, 10);
               const num = !isNaN(itemNum) && itemNum > 0 ? itemNum : keyNum;
-              return {
-                ...(item && typeof item === 'object' ? item : {}),
-                num
-              };
+              return { ...(item && typeof item === 'object' ? item : {}), num };
             });
 
         const byNum = new Map();
@@ -2177,9 +1923,7 @@
               coro: h.coro || h.refrao || '',
               autor: String(rawAuthor).trim()
             };
-            if (!byNum.has(h.num)) {
-              byNum.set(h.num, normalizedHymn);
-            }
+            if (!byNum.has(h.num)) byNum.set(h.num, normalizedHymn);
           });
 
         return Array.from(byNum.values()).sort((a, b) => a.num - b.num);
@@ -2194,10 +1938,7 @@
             cache = await caches.open('biblia-versoes-v1');
             for (const url of HARPA_URLS) {
               const cached = await cache.match(url);
-              if (cached) {
-                data = await cached.json();
-                break;
-              }
+              if (cached) { data = await cached.json(); break; }
             }
           } catch (_) {}
         }
@@ -2211,9 +1952,7 @@
                 data = fetched;
                 if (cache) {
                   try {
-                    await cache.put(url, new Response(JSON.stringify(fetched), {
-                      headers: { 'Content-Type': 'application/json' }
-                    }));
+                    await cache.put(url, new Response(JSON.stringify(fetched), { headers: { 'Content-Type': 'application/json' } }));
                   } catch (_) {}
                 }
                 break;
@@ -2349,21 +2088,15 @@
           iconPlay.classList.toggle('hidden', playing);
           iconPause.classList.toggle('hidden', !playing);
           if ('mediaSession' in navigator) {
-            try {
-              navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
-            } catch (_) {}
+            try { navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (_) {}
           }
         };
 
         btnPlay.addEventListener('click', async () => {
           if (audio.paused) {
             statusEl.textContent = 'Carregando áudio...';
-            try {
-              await audio.play();
-              statusEl.textContent = 'Tocando agora';
-            } catch (_) {
-              statusEl.textContent = 'Não foi possível reproduzir';
-            }
+            try { await audio.play(); statusEl.textContent = 'Tocando agora'; }
+            catch (_) { statusEl.textContent = 'Não foi possível reproduzir'; }
           } else {
             audio.pause();
             statusEl.textContent = 'Pausado';
@@ -2375,37 +2108,19 @@
           durEl.textContent = formatAudioTime(audio.duration);
           if (audio.paused) statusEl.textContent = 'Pronto para tocar';
         });
-
         audio.addEventListener('timeupdate', () => {
           curEl.textContent = formatAudioTime(audio.currentTime);
           if (isFinite(audio.duration) && audio.duration > 0) {
             seekEl.value = String((audio.currentTime / audio.duration) * 100);
           }
         });
-
-        audio.addEventListener('ended', () => {
-          statusEl.textContent = 'Finalizado';
-          seekEl.value = '0';
-          syncPlayIcons();
-        });
-
-        audio.addEventListener('error', () => {
-          statusEl.textContent = 'Erro ao carregar áudio deste hino';
-          syncPlayIcons();
-        });
-
+        audio.addEventListener('ended', () => { statusEl.textContent = 'Finalizado'; seekEl.value = '0'; syncPlayIcons(); });
+        audio.addEventListener('error', () => { statusEl.textContent = 'Erro ao carregar áudio deste hino'; syncPlayIcons(); });
         seekEl.addEventListener('input', () => {
           if (isFinite(audio.duration) && audio.duration > 0) {
             audio.currentTime = (parseFloat(seekEl.value) / 100) * audio.duration;
           }
         });
-      } else {
-        playerWrap.innerHTML = `
-          <div class="flex items-center gap-2 text-xs text-muted truncate">
-            <span class="inline-flex w-7 h-7 rounded-full items-center justify-center surface border border-theme shrink-0">♪</span>
-            <span class="font-semibold truncate">Áudio não configurado.</span>
-          </div>
-        `;
       }
 
       const headerActions = document.createElement('div');
@@ -2471,17 +2186,7 @@
           if (h.coro && shouldShowChorusAfterStanza(h.num, i, keys.length)) {
             const chorus = document.createElement('div');
             chorus.className = 'p-3 rounded-xl border border-theme muted-bg italic space-y-1';
-            const chorusLabel = document.createElement('p');
-            chorusLabel.className = 'text-xs font-bold uppercase tracking-wider';
-            chorusLabel.style.color = 'var(--accent)';
-            chorusLabel.textContent = 'Coro';
-
-            const chorusBody = document.createElement('p');
-            chorusBody.className = 'm-0 whitespace-pre-line';
-            chorusBody.innerHTML = formatSafeHymnText(h.coro);
-
-            chorus.appendChild(chorusLabel);
-            chorus.appendChild(chorusBody);
+            chorus.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Coro</p><p class="m-0 whitespace-pre-line">${formatSafeHymnText(h.coro)}</p>`;
             wrapper.appendChild(chorus);
           }
         });
@@ -2492,17 +2197,7 @@
       if (creditText) {
         const creditsFooter = document.createElement('div');
         creditsFooter.className = 'mt-6 pt-3 border-t border-theme text-xs text-muted space-y-1';
-        const label = document.createElement('p');
-        label.className = 'font-bold uppercase tracking-wider text-[10px]';
-        label.style.color = 'var(--accent)';
-        label.textContent = 'Créditos da Harpa Cristã';
-
-        const desc = document.createElement('p');
-        desc.className = 'italic leading-relaxed';
-        desc.textContent = creditText;
-
-        creditsFooter.appendChild(label);
-        creditsFooter.appendChild(desc);
+        creditsFooter.innerHTML = `<p class="font-bold uppercase tracking-wider text-[10px]" style="color: var(--accent);">Créditos da Harpa Cristã</p><p class="italic leading-relaxed">${escapeHtml(creditText)}</p>`;
         content.appendChild(creditsFooter);
       }
 
@@ -2518,20 +2213,13 @@
     function goPrevChapter() {
       if (currentMode === 'harpa' && HARPA_CACHE) {
         const idx = HARPA_CACHE.findIndex(x => x.num === currentHymnNumber);
-        if (idx > 0) {
-          renderHymn(HARPA_CACHE[idx - 1]);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (idx > 0) { renderHymn(HARPA_CACHE[idx - 1]); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         return;
       }
       const data = BIBLE_CACHE[state.version];
       if (!data) return;
-      if (state.chapterIndex > 0) {
-        state.chapterIndex--;
-      } else if (state.bookIndex > 0) {
-        state.bookIndex--;
-        state.chapterIndex = data[state.bookIndex].chapters.length - 1;
-      }
+      if (state.chapterIndex > 0) state.chapterIndex--;
+      else if (state.bookIndex > 0) { state.bookIndex--; state.chapterIndex = data[state.bookIndex].chapters.length - 1; }
       savePosition();
       renderChapter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2540,21 +2228,14 @@
     function goNextChapter() {
       if (currentMode === 'harpa' && HARPA_CACHE) {
         const idx = HARPA_CACHE.findIndex(x => x.num === currentHymnNumber);
-        if (idx >= 0 && idx < HARPA_CACHE.length - 1) {
-          renderHymn(HARPA_CACHE[idx + 1]);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (idx >= 0 && idx < HARPA_CACHE.length - 1) { renderHymn(HARPA_CACHE[idx + 1]); window.scrollTo({ top: 0, behavior: 'smooth' }); }
         return;
       }
       const data = BIBLE_CACHE[state.version];
       if (!data) return;
       const book = data[state.bookIndex];
-      if (state.chapterIndex < book.chapters.length - 1) {
-        state.chapterIndex++;
-      } else if (state.bookIndex < data.length - 1) {
-        state.bookIndex++;
-        state.chapterIndex = 0;
-      }
+      if (state.chapterIndex < book.chapters.length - 1) state.chapterIndex++;
+      else if (state.bookIndex < data.length - 1) { state.bookIndex++; state.chapterIndex = 0; }
       savePosition();
       renderChapter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2593,13 +2274,7 @@
             const fullRef = `${chapRef} ${vIdx + 1}`;
             const fullRefCompact = `${normBookCompact}${cIdx + 1}${vIdx + 1}`;
             const normVerse = normalizeSearchText(verse);
-            if (
-              normVerse.includes(q) ||
-              fullRef.includes(q) ||
-              chapRef === q ||
-              `${cIdx + 1} ${vIdx + 1}` === q ||
-              fullRefCompact === qCompact
-            ) {
+            if (normVerse.includes(q) || fullRef.includes(q) || chapRef === q || `${cIdx + 1} ${vIdx + 1}` === q || fullRefCompact === qCompact) {
               matches.push({ bIdx, bookName: book.name, cIdx, vIdx, verse });
               if (matches.length >= maxResults) break outer;
             }
@@ -2609,10 +2284,7 @@
 
       contentEl.classList.add('hidden');
       resultsEl.classList.remove('hidden');
-      const countText = matches.length >= maxResults
-        ? `${matches.length}+ resultado(s)`
-        : `${matches.length} resultado(s)`;
-      resultsEl.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-muted pb-2 border-b border-theme">${escapeHtml(countText)} em toda a Bíblia</p>`;
+      resultsEl.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-muted pb-2 border-b border-theme">${matches.length >= maxResults ? `${matches.length}+ resultado(s)` : `${matches.length} resultado(s)`} em toda a Bíblia</p>`;
 
       if (!matches.length) {
         resultsEl.innerHTML += `<p class="text-sm text-muted py-6 text-center">Nenhum versículo encontrado.</p>`;
@@ -2626,11 +2298,9 @@
         refP.className = 'text-xs font-bold';
         refP.style.color = 'var(--accent)';
         refP.textContent = `${m.bookName} ${m.cIdx + 1}:${m.vIdx + 1}`;
-
         const verseP = document.createElement('p');
         verseP.className = 'text-sm leading-snug';
         appendHighlightedText(verseP, m.verse, query);
-
         item.appendChild(refP);
         item.appendChild(verseP);
         item.addEventListener('click', () => {
@@ -2650,26 +2320,16 @@
     function openFavoritesModal() {
       const list = document.getElementById('favoritesList');
       list.innerHTML = '';
-
       document.querySelectorAll('.fav-filter-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.favFilter === favoritesFilter);
       });
 
       const filteredFavorites = state.favorites
         .map((f, idx) => ({ f, idx }))
-        .filter(({ f }) => {
-          if (favoritesFilter === 'bible') return f.type !== 'harpa';
-          if (favoritesFilter === 'harpa') return f.type === 'harpa';
-          return true;
-        });
+        .filter(({ f }) => favoritesFilter === 'bible' ? f.type !== 'harpa' : favoritesFilter === 'harpa' ? f.type === 'harpa' : true);
 
       if (!filteredFavorites.length) {
-        const emptyMsg = favoritesFilter === 'bible'
-          ? 'Nenhum versículo da Bíblia favoritado ainda.'
-          : favoritesFilter === 'harpa'
-            ? 'Nenhum hino da Harpa favoritado ainda.'
-            : 'Nenhum item favoritado ainda.';
-        list.innerHTML = `<p class="text-sm text-muted text-center py-8">${escapeHtml(emptyMsg)}</p>`;
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">Nenhum item favoritado ainda.</p>`;
       } else {
         filteredFavorites.forEach(({ f, idx }) => {
           const card = document.createElement('div');
@@ -2680,18 +2340,15 @@
 
           const topRow = document.createElement('div');
           topRow.className = 'flex items-center justify-between gap-2';
-
           const goBtn = document.createElement('button');
           goBtn.type = 'button';
           goBtn.className = 'text-xs font-bold hover:underline text-left';
           goBtn.style.color = 'var(--accent)';
           goBtn.textContent = titleLabel;
-
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'text-xs text-muted hover:opacity-80 shrink-0 px-1.5 py-0.5 rounded-lg';
           delBtn.textContent = 'Remover';
-
           const textEl = document.createElement('p');
           textEl.className = 'text-sm leading-snug cursor-pointer';
           textEl.textContent = f.text || '';
@@ -2713,9 +2370,7 @@
               state.bookIndex = f.bookIdx ?? 0;
               state.chapterIndex = f.chapIdx ?? 0;
               savePosition();
-              if (!BIBLE_CACHE[state.version]) {
-                await initBible();
-              }
+              if (!BIBLE_CACHE[state.version]) await initBible();
               renderBooksList(document.getElementById('bookFilterInput').value);
               renderChaptersGrid();
               renderChapter(f.verseIdx ?? -1);
@@ -2724,16 +2379,14 @@
 
           goBtn.addEventListener('click', goToFavorite);
           textEl.addEventListener('click', goToFavorite);
-
           delBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             state.favorites.splice(idx, 1);
             localStorage.setItem('biblia_favorites', JSON.stringify(state.favorites));
             updateFavoritesCount();
             openFavoritesModal();
-            if (currentMode === 'bible') {
-              renderChapter();
-            } else if (currentMode === 'harpa' && HARPA_CACHE) {
+            if (currentMode === 'bible') renderChapter();
+            else if (currentMode === 'harpa' && HARPA_CACHE) {
               const hymn = HARPA_CACHE.find(x => x.num === currentHymnNumber);
               if (hymn) renderHymn(hymn);
             }
@@ -2756,30 +2409,19 @@
     if (sidebarAppIconEl && logoPreviewModalEl) {
       sidebarAppIconEl.addEventListener('click', () => {
         const expandedLogo = document.getElementById('expandedAppIcon');
-        if (expandedLogo && !expandedLogo.src && sidebarAppIconEl.src) {
-          expandedLogo.src = sidebarAppIconEl.src;
-        }
+        if (expandedLogo && !expandedLogo.src && sidebarAppIconEl.src) expandedLogo.src = sidebarAppIconEl.src;
         logoPreviewModalEl.classList.remove('hidden');
       });
       logoPreviewModalEl.addEventListener('click', (e) => {
-        if (e.target === logoPreviewModalEl) {
-          logoPreviewModalEl.classList.add('hidden');
-        }
+        if (e.target === logoPreviewModalEl) logoPreviewModalEl.classList.add('hidden');
       });
     }
     if (btnCloseLogoPreviewEl && logoPreviewModalEl) {
-      btnCloseLogoPreviewEl.addEventListener('click', () => {
-        logoPreviewModalEl.classList.add('hidden');
-      });
+      btnCloseLogoPreviewEl.addEventListener('click', () => logoPreviewModalEl.classList.add('hidden'));
     }
 
-    // Configurações e Acordeão automático
-    document.getElementById('btnOpenSettings').addEventListener('click', () => {
-      document.getElementById('settingsModal').classList.remove('hidden');
-    });
-    document.getElementById('btnCloseSettingsModal').addEventListener('click', () => {
-      document.getElementById('settingsModal').classList.add('hidden');
-    });
+    document.getElementById('btnOpenSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('hidden'));
+    document.getElementById('btnCloseSettingsModal').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
     document.querySelectorAll('.accordion-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const expanded = btn.getAttribute('aria-expanded') === 'true';
@@ -2796,29 +2438,18 @@
       });
     });
 
-    // Abas Comparar / Significado
     document.getElementById('tabCompareView')?.addEventListener('click', () => switchCompareTab('compare'));
     document.getElementById('tabDictView')?.addEventListener('click', () => switchCompareTab('dict'));
-    document.getElementById('btnDictSearch')?.addEventListener('click', () => {
-      const val = document.getElementById('dictSearchInput')?.value || '';
-      runDictLookup(val);
-    });
+    document.getElementById('btnDictSearch')?.addEventListener('click', () => runDictLookup(document.getElementById('dictSearchInput')?.value || ''));
     document.getElementById('dictSearchInput')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        runDictLookup(e.target.value);
-      }
+      if (e.key === 'Enter') { e.preventDefault(); runDictLookup(e.target.value); }
     });
 
     document.getElementById('btnCompareSettings').addEventListener('click', () => {
       const picker = document.getElementById('compareVersionsPicker');
       const isHidden = picker ? picker.classList.contains('hidden') : true;
-      if (isHidden) {
-        renderCompareVersionsPicker();
-        setComparePickerVisible(true);
-      } else {
-        setComparePickerVisible(false);
-      }
+      if (isHidden) { renderCompareVersionsPicker(); setComparePickerVisible(true); }
+      else setComparePickerVisible(false);
     });
     document.getElementById('btnComparePickerDone')?.addEventListener('click', () => {
       saveCompareSelectedVersions();
@@ -2830,20 +2461,13 @@
       setComparePickerVisible(false);
     });
     document.getElementById('btnComparePrev').addEventListener('click', () => {
-      if (compareState.verseIdx > 0) {
-        openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx - 1, compareState.bookName);
-      }
+      if (compareState.verseIdx > 0) openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx - 1, compareState.bookName);
     });
     document.getElementById('btnCompareNext').addEventListener('click', () => {
-      const data = BIBLE_CACHE[state.version];
-      const verses = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx] || [];
-      if (compareState.verseIdx < verses.length - 1) {
-        openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx + 1, compareState.bookName);
-      }
+      const verses = BIBLE_CACHE[state.version]?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx] || [];
+      if (compareState.verseIdx < verses.length - 1) openCompareModal(compareState.bookIdx, compareState.chapIdx, compareState.verseIdx + 1, compareState.bookName);
     });
-    document.getElementById('btnCloseQuickChapter').addEventListener('click', () => {
-      document.getElementById('quickChapterModal').classList.add('hidden');
-    });
+    document.getElementById('btnCloseQuickChapter').addEventListener('click', () => document.getElementById('quickChapterModal').classList.add('hidden'));
     document.getElementById('btnQuickOpenBooks').addEventListener('click', () => {
       document.getElementById('quickChapterModal').classList.add('hidden');
       openSidebar();
@@ -2852,22 +2476,13 @@
 
     document.getElementById('btnHeaderFontDec').addEventListener('click', () => { state.fontSize -= 2; applyFontSize(); });
     document.getElementById('btnHeaderFontInc').addEventListener('click', () => { state.fontSize += 2; applyFontSize(); });
-
     document.getElementById('btnCycleTheme').addEventListener('click', () => {
-      const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
-      applyTheme(next);
+      applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length]);
     });
+    document.querySelectorAll('.theme-btn').forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice)));
 
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
-    });
-
-    document.getElementById('btnVersion').addEventListener('click', () => {
-      document.getElementById('versionModal').classList.remove('hidden');
-    });
-    document.getElementById('btnCloseVersionModal').addEventListener('click', () => {
-      document.getElementById('versionModal').classList.add('hidden');
-    });
+    document.getElementById('btnVersion').addEventListener('click', () => document.getElementById('versionModal').classList.remove('hidden'));
+    document.getElementById('btnCloseVersionModal').addEventListener('click', () => document.getElementById('versionModal').classList.add('hidden'));
     document.querySelectorAll('.version-choice').forEach(btn => {
       btn.addEventListener('click', async () => {
         state.version = btn.dataset.version;
@@ -2878,14 +2493,9 @@
     });
 
     document.getElementById('btnOpenFavorites').addEventListener('click', openFavoritesModal);
-    document.getElementById('btnCloseFavoritesModal').addEventListener('click', () => {
-      document.getElementById('favoritesModal').classList.add('hidden');
-    });
+    document.getElementById('btnCloseFavoritesModal').addEventListener('click', () => document.getElementById('favoritesModal').classList.add('hidden'));
     document.querySelectorAll('.fav-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        favoritesFilter = btn.dataset.favFilter || 'all';
-        openFavoritesModal();
-      });
+      btn.addEventListener('click', () => { favoritesFilter = btn.dataset.favFilter || 'all'; openFavoritesModal(); });
     });
 
     document.getElementById('tabBooks').addEventListener('click', () => switchSidebarTab('books'));
@@ -2898,23 +2508,19 @@
     let searchDebounceTimer = null;
     if (searchInputEl) {
       searchInputEl.addEventListener('input', (e) => {
-        const val = e.target.value;
         clearTimeout(searchDebounceTimer);
-        searchDebounceTimer = setTimeout(() => performSearch(val), 180);
+        searchDebounceTimer = setTimeout(() => performSearch(e.target.value), 180);
       });
     }
-    const btnClearSearchEl = document.getElementById('btnClearSearch');
-    if (btnClearSearchEl) {
-      btnClearSearchEl.addEventListener('click', () => {
-        if (searchInputEl) searchInputEl.value = '';
-        performSearch('');
-      });
-    }
+    document.getElementById('btnClearSearch')?.addEventListener('click', () => {
+      if (searchInputEl) searchInputEl.value = '';
+      performSearch('');
+    });
 
     document.getElementById('btnPrevChapter').addEventListener('click', goPrevChapter);
     document.getElementById('btnNextChapter').addEventListener('click', goNextChapter);
 
-    // --- Notificações de Versículos (4 em 4 horas ou diariamente) ---
+    // --- Notificações de Versículos ---
     let verseNotifTimer = null;
 
     function pickRandomVerseRef() {
@@ -2922,14 +2528,13 @@
       if (!data || !data.length) return null;
       const bIdx = Math.floor(Math.random() * data.length);
       const book = data[bIdx];
-      if (!book || !book.chapters || !book.chapters.length) return null;
+      if (!book?.chapters?.length) return null;
       const cIdx = Math.floor(Math.random() * book.chapters.length);
       const chap = book.chapters[cIdx];
-      if (!chap || !chap.length) return null;
+      if (!chap?.length) return null;
       const vIdx = Math.floor(Math.random() * chap.length);
       const text = chap[vIdx];
-      if (!text) return null;
-      return { bIdx, cIdx, vIdx, bookName: book.name, text };
+      return text ? { bIdx, cIdx, vIdx, bookName: book.name, text } : null;
     }
 
     function openVerseFromNotification(bIdx, cIdx, vIdx) {
@@ -2942,25 +2547,17 @@
         renderChaptersGrid();
         renderChapter(vIdx);
       };
-      if (BIBLE_CACHE[state.version]) {
-        go();
-      } else {
-        initBible().then(go);
-      }
+      if (BIBLE_CACHE[state.version]) go();
+      else initBible().then(go);
     }
 
     async function sendVerseNotification(manual = false) {
       const ref = pickRandomVerseRef();
-      if (!ref) {
-        if (manual) showToast('Aguarde a Bíblia carregar');
-        return;
-      }
-
+      if (!ref) { if (manual) showToast('Aguarde a Bíblia carregar'); return; }
       const title = `${ref.bookName} ${ref.cIdx + 1}:${ref.vIdx + 1} (${state.version.toUpperCase()})`;
       const fullText = String(ref.text || '').trim();
       const body = fullText.length > 160 ? fullText.slice(0, 157) + '...' : fullText;
 
-      // 1) Tenta notificação nativa via Capacitor (quando rodando no APK com plugin instalado)
       const cap = window.Capacitor;
       const localNotif = cap && cap.Plugins && cap.Plugins.LocalNotifications;
       const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
@@ -2968,36 +2565,21 @@
         try {
           await ensureNativeNotifChannel();
           let perm = await localNotif.checkPermissions();
-          if (perm && perm.display !== 'granted') {
-            perm = await localNotif.requestPermissions();
-          }
-          if (!perm || perm.display !== 'granted') {
-            if (manual) showToast('Permissão de notificação negada no Android');
-            return;
-          }
+          if (perm && perm.display !== 'granted') perm = await localNotif.requestPermissions();
+          if (!perm || perm.display !== 'granted') { if (manual) showToast('Permissão de notificação negada no Android'); return; }
           await localNotif.schedule({
             notifications: [{
-              title,
-              body,
-              largeBody: fullText,
-              summaryText: 'Bíblia Sagrada',
-              channelId: 'versiculos_diarios',
-              smallIcon: 'ic_stat_biblia',
-              iconColor: '#0284c7',
-              id: Math.floor(Date.now() % 2147483647),
-              extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
+              title, body, largeBody: fullText, summaryText: 'Bíblia Sagrada',
+              channelId: 'versiculos_diarios', smallIcon: 'ic_stat_biblia', iconColor: '#0284c7',
+              id: Math.floor(Date.now() % 2147483647), extra: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
             }]
           });
           localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
           if (manual) showToast('Notificação enviada');
           return;
-        } catch (err) {
-          if (manual) showToast(`Erro no Android: ${err?.message || 'falha ao agendar'}`);
-          return;
-        }
+        } catch (err) { if (manual) showToast(`Erro no Android: ${err?.message || 'falha ao agendar'}`); return; }
       }
 
-      // 2) No Web / PWA, tenta Service Worker registrado ou pronto
       if ('serviceWorker' in navigator) {
         try {
           const reg = (await navigator.serviceWorker.getRegistration()) || (await Promise.race([
@@ -3007,77 +2589,28 @@
           if (reg && typeof reg.showNotification === 'function') {
             if ('Notification' in window && Notification.permission !== 'granted') {
               const perm = await Notification.requestPermission();
-              if (perm !== 'granted') {
-                if (manual) showToast('Permissão de notificação negada');
-                return;
-              }
+              if (perm !== 'granted') { if (manual) showToast('Permissão de notificação negada'); return; }
             }
-            await reg.showNotification(title, {
-              body: fullText,
-              tag: 'biblia-versiculo-diario',
-              renotify: true,
-              data: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx }
-            });
+            await reg.showNotification(title, { body: fullText, tag: 'biblia-versiculo-diario', renotify: true, data: { bIdx: ref.bIdx, cIdx: ref.cIdx, vIdx: ref.vIdx } });
             localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
             if (manual) showToast('Notificação enviada');
             return;
           }
-        } catch (err) {
-          if (manual && (!('Notification' in window) || Notification.permission === 'denied')) {
-            showToast(`Notificação bloqueada: ${err?.message || 'verifique o navegador'}`);
-            return;
-          }
-        }
+        } catch (_) {}
       }
 
-      // 3) Fallback para Notification API direta
-      if (!('Notification' in window)) {
-        if (manual) {
-          showToast(
-            cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()
-              ? 'Adicione @capacitor/local-notifications para notificações no APK'
-              : 'Notificações não suportadas neste navegador'
-          );
-        }
-        return;
-      }
-
-      if (Notification.permission === 'denied') {
-        if (manual) showToast('Notificações bloqueadas nas configurações do site/app');
-        return;
-      }
-
+      if (!('Notification' in window)) { if (manual) showToast('Notificações não suportadas neste navegador'); return; }
+      if (Notification.permission === 'denied') { if (manual) showToast('Notificações bloqueadas nas configurações do site/app'); return; }
       if (Notification.permission !== 'granted') {
         const perm = await Notification.requestPermission();
-        if (perm !== 'granted') {
-          if (manual) showToast('Permissão de notificação negada');
-          return;
-        }
+        if (perm !== 'granted') { if (manual) showToast('Permissão de notificação negada'); return; }
       }
-
       try {
-        const notif = new Notification(title, {
-          body: fullText,
-          tag: 'biblia-versiculo-diario',
-          renotify: true
-        });
-        notif.onclick = () => {
-          try { window.focus(); } catch (_) {}
-          openVerseFromNotification(ref.bIdx, ref.cIdx, ref.vIdx);
-          notif.close();
-        };
+        const notif = new Notification(title, { body: fullText, tag: 'biblia-versiculo-diario', renotify: true });
+        notif.onclick = () => { try { window.focus(); } catch (_) {} openVerseFromNotification(ref.bIdx, ref.cIdx, ref.vIdx); notif.close(); };
         localStorage.setItem('biblia_notif_last_sent', String(Date.now()));
         if (manual) showToast('Notificação enviada');
-      } catch (err) {
-        if (manual) {
-          const isMobileWeb = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-          showToast(
-            isMobileWeb
-              ? 'No Android/Web, notificações exigem Service Worker ativo em HTTPS'
-              : `Não foi possível exibir: ${err?.message || 'erro do navegador'}`
-          );
-        }
-      }
+      } catch (err) { if (manual) showToast(`Não foi possível exibir: ${err?.message || 'erro do navegador'}`); }
     }
 
     function bindNotificationClickHandlers() {
@@ -3088,26 +2621,17 @@
         localNotif.addListener('localNotificationActionPerformed', (event) => {
           const extra = event?.notification?.extra;
           if (!extra) return;
-          const bIdx = parseInt(extra.bIdx, 10);
-          const cIdx = parseInt(extra.cIdx, 10);
-          const vIdx = parseInt(extra.vIdx, 10);
-          if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
-            openVerseFromNotification(bIdx, cIdx, vIdx);
-          }
+          const bIdx = parseInt(extra.bIdx, 10), cIdx = parseInt(extra.cIdx, 10), vIdx = parseInt(extra.vIdx, 10);
+          if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) openVerseFromNotification(bIdx, cIdx, vIdx);
         });
       }
-
       if ('serviceWorker' in navigator && !window.__verseSwMessageBound) {
         window.__verseSwMessageBound = true;
         navigator.serviceWorker.addEventListener('message', (event) => {
           const data = event?.data;
           if (data && data.type === 'OPEN_VERSE') {
-            const bIdx = parseInt(data.bIdx, 10);
-            const cIdx = parseInt(data.cIdx, 10);
-            const vIdx = parseInt(data.vIdx, 10);
-            if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) {
-              openVerseFromNotification(bIdx, cIdx, vIdx);
-            }
+            const bIdx = parseInt(data.bIdx, 10), cIdx = parseInt(data.cIdx, 10), vIdx = parseInt(data.vIdx, 10);
+            if (!Number.isNaN(bIdx) && !Number.isNaN(cIdx) && !Number.isNaN(vIdx)) openVerseFromNotification(bIdx, cIdx, vIdx);
           }
         });
       }
@@ -3120,9 +2644,7 @@
       if (!state.notifEnabled) return;
       const ms = state.notifIntervalHours * 60 * 60 * 1000;
       const last = parseInt(localStorage.getItem('biblia_notif_last_sent') || '0', 10) || 0;
-      if (Date.now() - last >= ms) {
-        setTimeout(() => sendVerseNotification(false), 3000);
-      }
+      if (Date.now() - last >= ms) setTimeout(() => sendVerseNotification(false), 3000);
       verseNotifTimer = setInterval(() => sendVerseNotification(false), ms);
     }
 
@@ -3158,21 +2680,12 @@
       });
     }
 
-    if (btnTestVerseNotifEl) {
-      btnTestVerseNotifEl.addEventListener('click', () => sendVerseNotification(true));
-    }
+    if (btnTestVerseNotifEl) btnTestVerseNotifEl.addEventListener('click', () => sendVerseNotification(true));
 
     const btnScrollTop = document.getElementById('btnScrollTop');
-    function toggleScrollTopBtn() {
-      if (!btnScrollTop) return;
-      btnScrollTop.classList.toggle('hidden', window.scrollY < 260);
-    }
+    function toggleScrollTopBtn() { if (btnScrollTop) btnScrollTop.classList.toggle('hidden', window.scrollY < 260); }
     window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
-    if (btnScrollTop) {
-      btnScrollTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
+    btnScrollTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     // --- Modo TTS (Leitura em Voz Alta) ---
     const TTS_RATES = [0.75, 1.0, 1.25, 1.5];
@@ -3205,8 +2718,7 @@
 
     function updateTtsFabVisibility() {
       if (!btnTtsFab) return;
-      const shouldShow = currentMode === 'bible' && !ttsState.active;
-      btnTtsFab.classList.toggle('hidden', !shouldShow);
+      btnTtsFab.classList.toggle('hidden', !(currentMode === 'bible' && !ttsState.active));
     }
 
     function syncTtsUi() {
@@ -3216,35 +2728,21 @@
       if (btnTtsRate) btnTtsRate.textContent = `${ttsState.rate.toFixed(ttsState.rate % 1 === 0 ? 1 : 2)}x`;
       if (iconTtsPlay) iconTtsPlay.classList.toggle('hidden', !ttsState.paused);
       if (iconTtsPause) iconTtsPause.classList.toggle('hidden', ttsState.paused);
-      if (ttsStatusLabel) {
-        ttsStatusLabel.textContent = ttsState.paused ? 'Pausado' : 'Lendo em voz alta';
-      }
-      const data = BIBLE_CACHE[state.version];
-      const book = data?.[state.bookIndex];
-      if (ttsRefLabel && book) {
-        ttsRefLabel.textContent = `${book.name} ${state.chapterIndex + 1}:${ttsState.verseIdx + 1}`;
-      }
+      if (ttsStatusLabel) ttsStatusLabel.textContent = ttsState.paused ? 'Pausado' : 'Lendo em voz alta';
+      const book = BIBLE_CACHE[state.version]?.[state.bookIndex];
+      if (ttsRefLabel && book) ttsRefLabel.textContent = `${book.name} ${state.chapterIndex + 1}:${ttsState.verseIdx + 1}`;
     }
 
     function highlightTtsVerse(vIdx) {
-      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => {
-        el.classList.remove('highlight-verse');
-      });
+      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => el.classList.remove('highlight-verse'));
       const el = document.getElementById(`verse-${vIdx}`);
-      if (el) {
-        el.classList.add('highlight-verse');
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      if (el) { el.classList.add('highlight-verse'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
 
     function cancelSpeechEngines() {
       const nativeTts = getNativeTtsPlugin();
-      if (nativeTts && typeof nativeTts.stop === 'function') {
-        nativeTts.stop().catch(() => {});
-      }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-      }
+      if (nativeTts && typeof nativeTts.stop === 'function') nativeTts.stop().catch(() => {});
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     }
 
     function stopTts() {
@@ -3252,9 +2750,7 @@
       ttsState.active = false;
       ttsState.paused = false;
       cancelSpeechEngines();
-      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => {
-        el.classList.remove('highlight-verse');
-      });
+      document.querySelectorAll('#chapterContent .highlight-verse').forEach(el => el.classList.remove('highlight-verse'));
       syncTtsUi();
     }
 
@@ -3263,16 +2759,10 @@
       const data = BIBLE_CACHE[state.version];
       const book = data?.[state.bookIndex];
       const verses = book?.chapters?.[state.chapterIndex] || [];
-      if (!book || !verses.length) {
-        stopTts();
-        return;
-      }
+      if (!book || !verses.length) { stopTts(); return; }
 
       if (ttsState.verseIdx >= verses.length) {
-        // Avança automaticamente para o próximo capítulo
-        const hasNextChap = state.chapterIndex < book.chapters.length - 1;
-        const hasNextBook = state.bookIndex < data.length - 1;
-        if (hasNextChap || hasNextBook) {
+        if (state.chapterIndex < book.chapters.length - 1 || state.bookIndex < data.length - 1) {
           goNextChapter();
           ttsState.verseIdx = 0;
           setTimeout(() => speakCurrentVerse(mySession), 250);
@@ -3296,18 +2786,10 @@
       const nativeTts = getNativeTtsPlugin();
       if (nativeTts) {
         try {
-          await nativeTts.speak({
-            text,
-            lang: 'pt-BR',
-            rate: ttsState.rate,
-            pitch: 1.0,
-            volume: 1.0
-          });
+          await nativeTts.speak({ text, lang: 'pt-BR', rate: ttsState.rate, pitch: 1.0, volume: 1.0 });
           onFinished();
           return;
-        } catch (_) {
-          // Fallback para Web Speech API abaixo se o plugin falhar
-        }
+        } catch (_) {}
       }
 
       if (!('speechSynthesis' in window)) {
@@ -3327,10 +2809,7 @@
         if (ptVoice) utter.voice = ptVoice;
         utter.onend = onFinished;
         utter.onerror = () => {
-          if (mySession === ttsState.sessionId && !ttsState.paused) {
-            ttsState.paused = true;
-            syncTtsUi();
-          }
+          if (mySession === ttsState.sessionId && !ttsState.paused) { ttsState.paused = true; syncTtsUi(); }
         };
         window.speechSynthesis.speak(utter);
       } catch (_) {
@@ -3351,10 +2830,7 @@
     }
 
     function toggleTtsPlayPause() {
-      if (!ttsState.active) {
-        startTts(ttsState.verseIdx);
-        return;
-      }
+      if (!ttsState.active) { startTts(ttsState.verseIdx); return; }
       if (ttsState.paused) {
         ttsState.paused = false;
         ttsState.sessionId++;
@@ -3374,35 +2850,21 @@
     btnTtsPrev?.addEventListener('click', () => {
       if (!ttsState.active) return;
       ttsState.verseIdx = Math.max(0, ttsState.verseIdx - 1);
-      if (ttsState.paused) {
-        syncTtsUi();
-        highlightTtsVerse(ttsState.verseIdx);
-      } else {
-        startTts(ttsState.verseIdx);
-      }
+      if (ttsState.paused) { syncTtsUi(); highlightTtsVerse(ttsState.verseIdx); }
+      else startTts(ttsState.verseIdx);
     });
     btnTtsNext?.addEventListener('click', () => {
       if (!ttsState.active) return;
       const verses = BIBLE_CACHE[state.version]?.[state.bookIndex]?.chapters?.[state.chapterIndex] || [];
-      if (ttsState.verseIdx < verses.length - 1) {
-        ttsState.verseIdx++;
-      }
-      if (ttsState.paused) {
-        syncTtsUi();
-        highlightTtsVerse(ttsState.verseIdx);
-      } else {
-        startTts(ttsState.verseIdx);
-      }
+      if (ttsState.verseIdx < verses.length - 1) ttsState.verseIdx++;
+      if (ttsState.paused) { syncTtsUi(); highlightTtsVerse(ttsState.verseIdx); }
+      else startTts(ttsState.verseIdx);
     });
     btnTtsRate?.addEventListener('click', () => {
-      const idx = TTS_RATES.indexOf(ttsState.rate);
-      ttsState.rate = TTS_RATES[(idx + 1) % TTS_RATES.length];
+      ttsState.rate = TTS_RATES[(TTS_RATES.indexOf(ttsState.rate) + 1) % TTS_RATES.length];
       localStorage.setItem('biblia_tts_rate', String(ttsState.rate));
-      if (ttsState.active && !ttsState.paused) {
-        startTts(ttsState.verseIdx);
-      } else {
-        syncTtsUi();
-      }
+      if (ttsState.active && !ttsState.paused) startTts(ttsState.verseIdx);
+      else syncTtsUi();
     });
 
     try {
@@ -3424,12 +2886,9 @@
       }
       scheduleVerseNotifications();
     } catch (_) {
-      const splash = document.getElementById('splashScreen');
-      if (splash) splash.remove();
-      const loading = document.getElementById('loadingState');
-      const errEl = document.getElementById('errorState');
-      if (loading) loading.classList.add('hidden');
-      if (errEl) errEl.classList.remove('hidden');
+      document.getElementById('splashScreen')?.remove();
+      document.getElementById('loadingState')?.classList.add('hidden');
+      document.getElementById('errorState')?.classList.remove('hidden');
     }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
