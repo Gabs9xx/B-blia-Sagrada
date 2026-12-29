@@ -434,12 +434,12 @@
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a1 1 0 010 2.828l-8.486 8.485M7 17h.01"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Tema / Cor da Página</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
@@ -457,19 +457,19 @@
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Notificações de Versículos</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-3 text-xs sm:text-sm">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <span class="font-semibold">Receber notificações de versículos</span>
-              <input id="toggleVerseNotifications" type="checkbox" checked class="w-5 h-5 accent-blue-600 shrink-0" />
+              <input id="toggleVerseNotifications" type="checkbox" checked class="w-5 h-5 shrink-0" style="accent-color: var(--accent);" />
             </label>
             <p class="text-[11px] text-muted leading-snug">
               Desative para não receber versículos aleatoriamente.
@@ -480,24 +480,23 @@
           </div>
         </div>
 
-        <!-- Leitura em Voz Alta (TTS) -->
         <!-- Manter tela acesa (Wake Lock) -->
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Manter Tela Acesa</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
           <div class="accordion-content hidden pb-3.5 pl-8 pr-2 space-y-2.5 text-xs sm:text-sm">
             <label class="flex items-center justify-between gap-3 cursor-pointer">
               <span class="font-semibold">Impedir que a tela apague</span>
-              <input id="toggleWakeLock" type="checkbox" class="w-5 h-5 accent-blue-600 shrink-0" />
+              <input id="toggleWakeLock" type="checkbox" class="w-5 h-5 shrink-0" style="accent-color: var(--accent);" />
             </label>
             <p class="text-[11px] text-muted leading-snug">
               Ideal para leitura longa ou para acompanhar a letra dos hinos da Harpa Cristã sem bloquear a tela.
@@ -509,12 +508,12 @@
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Sobre este app</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
@@ -535,12 +534,12 @@
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Notas da Versão</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
@@ -552,11 +551,6 @@
               <p>• <strong>Modo "Sem Distração":</strong> a barra de busca se oculta ao rolar para baixo e reaparece ao rolar para cima, dando mais espaço para a leitura.</p>
               <p>• <strong>Modo TTS (Leitura em Voz Alta):</strong> mini-player com controle de velocidade (0.75x a 1.5x), pausa, avançar/voltar versículo e leitura contínua.</p>
             </div>
-            <div class="space-y-1 pt-1 border-t border-theme">
-              <p class="font-bold text-[var(--text-main)]">Versão 1.7</p>
-              <p>• Ícone nativo de notificação (<code>ic_stat_biblia</code>) e barras do Android na cor do tema.</p>
-              <p>• Transições suaves entre capítulos e menu lateral mais fluido.</p>
-            </div>
           </div>
         </div>
 
@@ -564,12 +558,12 @@
         <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Termos de Uso</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
@@ -579,24 +573,24 @@
             <p><strong>3. Direitos autorais e créditos:</strong> Os textos bíblicos e os hinos da Harpa Cristã pertencem aos seus respectivos autores, tradutores e sociedades bíblicas (como Biblica, SBB e SBTB), cujos créditos são exibidos ao final de cada capítulo e hino.</p>
             <p><strong>4. Recursos offline e áudios:</strong> O app armazena textos e preferências localmente no seu aparelho para facilitar o acesso. Os áudios da Harpa Cristã são transmitidos pela internet em streaming (sem botão de download offline no aplicativo).</p>
             <p><strong>5. Atualizações e disponibilidade:</strong> O aplicativo é fornecido "como está", podendo receber melhorias, correções e ajustes de conteúdo a qualquer momento, sem prejuízo do seu uso gratuito.</p>
-            <p><strong>6. Contato:</strong> Em caso de dúvidas, sugestões ou solicitações relacionadas aos créditos de conteúdo, entre em contato com o responsável pelo projeto (<strong>Gabriel Araújo</strong>).</p>
+            <p><strong>6. Contato:</strong> Em caso de dúvidas, sugestões ou solicitações relacionadas aos créditos de conteúdo, entre em contato com o responsável pelo projeto (<strong>Gabriel Araújo</strong>) pelo e-mail <a href="mailto:Gabs9xx.dev@gmail.com" class="underline font-semibold" style="color: var(--accent);">Gabs9xx.dev@gmail.com</a>.</p>
           </div>
         </div>
 
         <!-- Política de Privacidade -->
-        <div>
+        <div class="border-b border-theme">
           <button type="button" class="accordion-btn w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 transition" aria-expanded="false">
             <span class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
               </svg>
               <span class="font-bold text-sm sm:text-base">Política de Privacidade</span>
             </span>
-            <svg class="accordion-chevron w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="accordion-chevron w-4 h-4 shrink-0" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div class="accordion-content hidden pb-3.5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2">
+          <div class="accordion-content hidden pb-5 pl-8 pr-2 text-xs sm:text-sm text-muted leading-relaxed space-y-2">
             <p>Este aplicativo não coleta dados pessoais, não exibe anúncios e não utiliza rastreamento de terceiros. Preferências (tema, fonte, versão, última posição), favoritos e cache de leitura ficam salvos localmente no seu aparelho.</p>
             <p>As notificações de versículos são geradas localmente no navegador/dispositivo quando ativadas por você; o áudio da Harpa Cristã é transmitido em streaming.</p>
           </div>
@@ -683,15 +677,6 @@
         <button id="btnCompareListenFromHere" type="button" class="py-1.5 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm transition hover:opacity-85 active:scale-95 flex items-center justify-center gap-1" style="color: var(--accent);">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
           <span>Ouvir</span>
-        </button>
-      </div>
-
-      <div id="compareCardActions" class="pb-2">
-        <button id="btnShareVerseCard" type="button" class="w-full py-2 px-3 rounded-xl border border-theme muted-bg font-bold text-xs sm:text-sm hover:opacity-85 active:scale-95 transition flex items-center justify-center gap-2" style="color: var(--accent);">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-          <span>Compartilhar como imagem</span>
         </button>
       </div>
 
@@ -1255,108 +1240,45 @@
 
     async function shareVerse(title, text) {
       const payload = `${text}\n\n— ${title}`;
-      if (navigator.share) {
+      const cap = window.Capacitor;
+      const sharePlugin = cap && cap.Plugins && cap.Plugins.Share;
+
+      // 1. Tenta o plugin nativo do Capacitor (APK Android), se disponível
+      if (sharePlugin && typeof sharePlugin.share === 'function') {
+        try {
+          await sharePlugin.share({ title, text: payload, dialogTitle: 'Compartilhar com...' });
+          return;
+        } catch (_) {
+          // Usuário cancelou ou plugin falhou; evita copiar sem querer se foi cancelamento
+          return;
+        }
+      }
+
+      // 2. Tenta a Web Share API nativa do navegador/Android WebView
+      if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title, text: payload });
           return;
-        } catch (_) {}
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
       }
+
+      // 3. Fallback: copia para a área de transferência
       try {
-        await navigator.clipboard.writeText(payload);
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(payload);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = payload;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
         showToast('Copiado para a área de transferência');
       } catch (_) {
         showToast('Não foi possível compartilhar');
-      }
-    }
-
-    async function shareVerseAsImage(refText, verseText) {
-      try {
-        const size = 1080;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-
-        // Fundo em degradê alinhado à identidade visual do app
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#0c2b6b');
-        grad.addColorStop(0.5, '#075985');
-        grad.addColorStop(1, '#06b6d4');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
-
-        // Moldura interna sutil
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(56, 56, size - 112, size - 112);
-
-        // Quebra de linhas do versículo
-        const maxWidth = size - 200;
-        const fontSize = verseText.length > 260 ? 36 : verseText.length > 160 ? 44 : 52;
-        ctx.font = `italic 400 ${fontSize}px Georgia, "Times New Roman", serif`;
-        ctx.fillStyle = '#ffffff';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        const words = String(verseText || '').split(/\s+/);
-        const lines = [];
-        let line = '';
-        for (const w of words) {
-          const test = line ? `${line} ${w}` : w;
-          if (ctx.measureText(test).width > maxWidth && line) {
-            lines.push(line);
-            line = w;
-          } else {
-            line = test;
-          }
-        }
-        if (line) lines.push(line);
-
-        const lineHeight = fontSize * 1.42;
-        const totalHeight = lines.length * lineHeight;
-        let y = (size / 2) - (totalHeight / 2) - 24;
-
-        lines.forEach(l => {
-          ctx.fillText(l, size / 2, y);
-          y += lineHeight;
-        });
-
-        // Referência
-        ctx.font = 'bold 34px Georgia, "Times New Roman", serif';
-        ctx.fillStyle = '#fde68a';
-        ctx.fillText(`— ${refText}`, size / 2, Math.min(size - 150, y + 48));
-
-        // Rodapé do app
-        ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
-        ctx.fillText('Bíblia Sagrada e Harpa Cristã', size / 2, size - 96);
-
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        if (!blob) throw new Error('Falha ao gerar imagem');
-
-        const fileName = 'versiculo-biblia-harpa.png';
-        const file = new File([blob], fileName, { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: refText,
-            text: `${verseText} — ${refText}`
-          });
-          return;
-        }
-
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        showToast('Imagem salva na galeria/downloads');
-      } catch (err) {
-        showToast('Não foi possível gerar a imagem');
       }
     }
 
@@ -2675,16 +2597,6 @@
       state.chapterIndex = targetChapIdx;
       renderChapter(targetVerseIdx);
       startTts(targetVerseIdx);
-    });
-    document.getElementById('btnShareVerseCard')?.addEventListener('click', () => {
-      const data = BIBLE_CACHE[state.version];
-      const text = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx]?.[compareState.verseIdx] || '';
-      if (!text) {
-        showToast('Não foi possível ler o versículo');
-        return;
-      }
-      const ref = `${compareState.bookName} ${compareState.chapIdx + 1}:${compareState.verseIdx + 1} (${state.version.toUpperCase()})`;
-      shareVerseAsImage(ref, text);
     });
 
     const toggleWakeLockEl = document.getElementById('toggleWakeLock');
