@@ -1676,29 +1676,39 @@
       if (input) input.value = w;
       box.innerHTML = `<p class="text-sm text-muted">Buscando significado de <strong>${escapeHtml(w)}</strong>...</p>`;
       const result = await lookupWordMeaning(w);
+      const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(`significado biblico de ${w}`)}`;
       if (!result) {
-        box.innerHTML = `<p class="text-sm text-muted">Não encontramos uma definição para <strong>${escapeHtml(w)}</strong>.</p>`;
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            <p class="text-sm text-muted">Não encontramos uma definição local para <strong>${escapeHtml(w)}</strong>.</p>
+            <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white hover:opacity-90 active:scale-95 transition" style="background-color: var(--accent);">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+              <span>Pesquisar "${escapeHtml(w)}" online</span>
+            </a>
+          </div>
+        `;
         return;
       }
       const defsHtml = result.defs.slice(0, 4).map((d, i) => `<p class="text-sm leading-relaxed text-[var(--text-main)]">${result.defs.length > 1 ? `<strong>${i + 1}.</strong> ` : ''}${escapeHtml(d)}</p>`).join('');
       box.innerHTML = `
-        <div class="space-y-1.5">
+        <div class="space-y-2">
           <div class="flex items-start justify-between gap-2">
             <p class="font-bold text-base text-[var(--text-main)]">${escapeHtml(result.word)}</p>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface border border-theme shrink-0" style="color: var(--accent);">${escapeHtml(result.source)}</span>
           </div>
           <div class="space-y-1 pt-0.5">${defsHtml}</div>
+          <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold underline pt-1" style="color: var(--accent);">
+            Pesquisar mais detalhes online →
+          </a>
         </div>
       `;
     }
 
-    function renderDictVerseWords() {
+    function renderDictWordsFromText(text) {
       const wrap = document.getElementById('dictVerseWords');
       if (!wrap) return;
       wrap.innerHTML = '';
-      const data = BIBLE_CACHE[state.version];
-      const text = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx]?.[compareState.verseIdx] || '';
-      const rawTokens = text.split(/\s+/).map(t => t.replace(/^[^a-zA-ZÀ-ÿ]+|[^a-zA-ZÀ-ÿ-]+$/g, '')).filter(w => w.length >= 3);
+      const rawTokens = String(text || '').split(/\s+/).map(t => t.replace(/^[^a-zA-ZÀ-ÿ]+|[^a-zA-ZÀ-ÿ-]+$/g, '')).filter(w => w.length >= 3);
       const seen = new Set();
       const unique = [];
       for (const w of rawTokens) {
@@ -1722,6 +1732,70 @@
         btn.addEventListener('click', () => runDictLookup(word));
         wrap.appendChild(btn);
       });
+    }
+
+    function renderDictVerseWords() {
+      const data = BIBLE_CACHE[state.version];
+      const text = data?.[compareState.bookIdx]?.chapters?.[compareState.chapIdx]?.[compareState.verseIdx] || '';
+      renderDictWordsFromText(text);
+    }
+
+    function openHymnDictModal(h) {
+      const modal = document.getElementById('compareModal');
+      const title = document.getElementById('compareModalTitle');
+      const tabsBar = document.getElementById('compareTabsBar');
+      const navFooter = document.getElementById('compareNavFooter');
+      const btnSettings = document.getElementById('btnCompareSettings');
+      const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+
+      title.textContent = `Significado — ${formatHymnNumber(h.num)} ${cleanTitle}`;
+      if (btnSettings) btnSettings.classList.add('hidden');
+      if (tabsBar) tabsBar.classList.add('hidden');
+      if (navFooter) navFooter.classList.add('hidden');
+
+      setComparePickerVisible(false);
+      document.getElementById('compareModalBody')?.classList.add('hidden');
+      document.getElementById('dictModalBody')?.classList.remove('hidden');
+
+      const parts = [];
+      if (h.coro) parts.push(String(h.coro).replace(/<br\s*\/?>/gi, ' '));
+      if (h.verses) Object.values(h.verses).forEach(v => parts.push(String(v).replace(/<br\s*\/?>/gi, ' ')));
+      renderDictWordsFromText(parts.join(' '));
+
+      const box = document.getElementById('dictResultBox');
+      if (box) box.innerHTML = 'Toque em uma palavra do hino acima ou pesquise um termo para ver o significado.';
+      const input = document.getElementById('dictSearchInput');
+      if (input) input.value = '';
+
+      modal.classList.remove('hidden');
+    }
+
+    function openHymnSectionDictModal(h, sectionLabel, sectionText) {
+      const modal = document.getElementById('compareModal');
+      const title = document.getElementById('compareModalTitle');
+      const tabsBar = document.getElementById('compareTabsBar');
+      const navFooter = document.getElementById('compareNavFooter');
+      const btnSettings = document.getElementById('btnCompareSettings');
+      const cleanTitle = (h.hino || '').replace(/^\d+\s*-\s*/, '');
+
+      title.textContent = `${formatHymnNumber(h.num)} ${cleanTitle} — ${sectionLabel}`;
+      if (btnSettings) btnSettings.classList.add('hidden');
+      if (tabsBar) tabsBar.classList.add('hidden');
+      if (navFooter) navFooter.classList.add('hidden');
+
+      setComparePickerVisible(false);
+      document.getElementById('compareModalBody')?.classList.add('hidden');
+      document.getElementById('dictModalBody')?.classList.remove('hidden');
+
+      const cleanText = String(sectionText || '').replace(/<br\s*\/?>/gi, ' ');
+      renderDictWordsFromText(cleanText);
+
+      const box = document.getElementById('dictResultBox');
+      if (box) box.innerHTML = 'Toque em uma palavra acima ou pesquise um termo para ver o significado.';
+      const input = document.getElementById('dictSearchInput');
+      if (input) input.value = '';
+
+      modal.classList.remove('hidden');
     }
 
     function switchCompareTab(tab) {
@@ -1835,6 +1909,12 @@
       const modal = document.getElementById('compareModal');
       const title = document.getElementById('compareModalTitle');
       const body = document.getElementById('compareModalBody');
+      const btnSettings = document.getElementById('btnCompareSettings');
+      const tabsBar = document.getElementById('compareTabsBar');
+      const navFooter = document.getElementById('compareNavFooter');
+      if (btnSettings) btnSettings.classList.remove('hidden');
+      if (tabsBar) tabsBar.classList.remove('hidden');
+      if (navFooter) navFooter.classList.remove('hidden');
       title.textContent = `${bookName} ${chapIdx + 1}:${verseIdx + 1}`;
       body.innerHTML = `<p class="text-sm text-muted text-center py-6">Carregando versões...</p>`;
       updateCompareNavButtons();
@@ -2315,6 +2395,13 @@
         shareVerse(`${h.num} - ${cleanTitle} (Harpa Cristã)`, parts.join('\n\n'));
       });
 
+      const dictHymnBtn = document.createElement('button');
+      dictHymnBtn.className = 'p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border border-theme muted-bg text-muted hover:opacity-80 active:scale-95 transition shrink-0';
+      dictHymnBtn.title = 'Significado das palavras do hino';
+      dictHymnBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>`;
+      dictHymnBtn.addEventListener('click', () => openHymnDictModal(h));
+
+      headerActions.appendChild(dictHymnBtn);
       headerActions.appendChild(favBtn);
       headerActions.appendChild(shareBtn);
       header.appendChild(playerWrap);
@@ -2334,8 +2421,10 @@
           numSpan.textContent = k;
 
           const p = document.createElement('p');
-          p.className = 'flex-1 m-0 whitespace-pre-line';
+          p.className = 'flex-1 m-0 whitespace-pre-line cursor-pointer';
+          p.title = 'Toque para ver o significado das palavras';
           p.innerHTML = formatSafeHymnText(h.verses[k]);
+          p.addEventListener('click', () => openHymnSectionDictModal(h, `Estrofe ${k}`, h.verses[k]));
 
           stanza.appendChild(numSpan);
           stanza.appendChild(p);
@@ -2343,8 +2432,10 @@
 
           if (h.coro && shouldShowChorusAfterStanza(h.num, i, keys.length)) {
             const chorus = document.createElement('div');
-            chorus.className = 'p-3 rounded-xl border border-theme muted-bg italic space-y-1';
+            chorus.className = 'p-3 rounded-xl border border-theme muted-bg italic space-y-1 cursor-pointer';
+            chorus.title = 'Toque para ver o significado das palavras';
             chorus.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Coro</p><p class="m-0 whitespace-pre-line">${formatSafeHymnText(h.coro)}</p>`;
+            chorus.addEventListener('click', () => openHymnSectionDictModal(h, 'Coro', h.coro));
             wrapper.appendChild(chorus);
           }
         });
