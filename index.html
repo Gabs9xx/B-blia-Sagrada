@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -1243,10 +1243,14 @@
       const cap = window.Capacitor;
       const sharePlugin = cap && cap.Plugins && cap.Plugins.Share;
 
-      // 1. Tenta o plugin nativo do Capacitor (APK Android), se disponível
+      // 1. Plugin nativo do Capacitor (@capacitor/share) — abre a bandeja do Android
       if (sharePlugin && typeof sharePlugin.share === 'function') {
         try {
-          await sharePlugin.share({ title, text: payload, dialogTitle: 'Compartilhar com...' });
+          await sharePlugin.share({
+            title,
+            text: payload,
+            dialogTitle: 'Compartilhar com...'
+          });
           return;
         } catch (err) {
           const msg = String(err?.message || err || '').toLowerCase();
@@ -1254,7 +1258,7 @@
         }
       }
 
-      // 2. Tenta a Web Share API nativa do navegador/Android WebView
+      // 2. Web Share API nativa (navegador / PWA / Android WebView moderno)
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title, text: payload });
@@ -1264,7 +1268,14 @@
         }
       }
 
-      // 3. Fallback: copia para a área de transferência
+      // 3. No app Android sem o plugin instalado, avisa em vez de apenas copiar
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      if (isNative) {
+        showToast('Atualize o APK com @capacitor/share para abrir o menu');
+        return;
+      }
+
+      // 4. Fallback apenas para navegador desktop sem suporte a compartilhamento
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(payload);
